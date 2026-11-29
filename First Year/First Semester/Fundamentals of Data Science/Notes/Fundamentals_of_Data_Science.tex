@@ -1065,7 +1065,7 @@ However, since feature maps typically carry multiple channels, a sequence of con
 Concerning convolutions, a special case occurs when using a $\displaystyle (1 \times 1)$ kernel, which mixes channels independently at each pixel using a total of $\displaystyle C_{\text{out}} \cdot C_{\text{in}} \cdot K_h \cdot K_w + C_{\text{out}}$ parameters, assuming bias terms are considered.
 \subsection{Pooling methods}
 A pooling layer aggregates local responses to downsample the output of a convolution. \newline
-Common pooling methods include max pooling, which retains strongest response within each patch, or average pooling, which computes the average response for each patch.
+Common pooling methods include max pooling, which retains the strongest response within each patch, or average pooling, which computes the average response for each patch.
 \subsection{Introducing stride and dilation}
 Kernel traversal is typically controlled by the following hyperparameters:
 \begin{enumerate}
@@ -1112,7 +1112,7 @@ For this reason, the ResNet model introduces residual blocks where the model lea
     \caption{Residual connections in the ResNet model.}
     \label{fig:resnet}
 \end{figure}
-\noindent Assuming the dimensions and channels are preserved during a convolution, it is sufficient to use a parameter free identity transformation $\displaystyle y = x + F(x)$. \newline
+\noindent Assuming the dimensions and channels are preserved during a convolution, it is sufficient to use a parameter-free identity transformation $\displaystyle y = x + F(x)$. \newline
 On the other hand, if the dimensions and/or channels are modified during a convolution, a linear transformation $\displaystyle y = W_sx + F(x)$ is used instead.
 \subsection{Positional channels}
 Whenever absolute positions provide useful information, it is possible to append (normalized) coordinate channels to perform location-dependent predictions, although introducing this information typically results in the loss of translation invariance. \newline
@@ -1633,24 +1633,49 @@ The Molloy-Reed model is defined as a ``stub matching'' model because it creates
 \end{figure}
 \subsection{The Monte Carlo Markov chain algorithm}
 The Monte Carlo Markov chain algorithm aims to sample networks that follow a specified degree sequence but do not contain neither self-loops nor multiple edges. \newline
-In particular, this algorithm typically works on a graph created by the Havel-Hakimi algorithm, which determines whether a given degree sequence is ``graphical'', meaning that there exists as single graph that satisfies it. \newline
+In particular, this algorithm typically works on a graph created by the Havel-Hakimi algorithm, which determines whether a given degree sequence is ``graphical'', meaning that there exists a simple graph that satisfies it. \newline
 Assuming the nodes of the graph are decreasingly sorted by degree in an array $\displaystyle L$, the Havel-Hakimi algorithm recursively picks the vertex $\displaystyle v_i$ with the currently highest degree and connects it to the $\displaystyle k_i$ vertices located immediately to its right in the array, ultimately setting $\displaystyle k_i = 0$. \newline
 Next, the degrees of the chosen nodes are decreased by $\displaystyle 1$ and any node with degree equal to zero gets removed from the array. \newline
 This procedure goes on until all nodes have degree equal to zero, meaning that the degree sequence is graphical, or $\displaystyle k_i > i - 1$, which means that the algorithm fails because there are not enough nodes left for $\displaystyle i$ to connect to.
+\begin{examplebox}[Instances of the Havel-Hakimi algorithm]
+    It is possible to prove that the degree sequence $\displaystyle \mathbf{k} = \begin{pmatrix}
+        4 & 4 & 2 & 2 & 2 & 2 \\
+    \end{pmatrix}$ is graphical because one has
+    \begin{align*}
+        \begin{pmatrix}
+            4 & 4 & 2 & 2 & 2 & 2 \\
+        \end{pmatrix} &\to \begin{pmatrix}
+            0 & 3 & 1 & 1 & 1 & 2 \\
+        \end{pmatrix} \\
+        \begin{pmatrix}
+            3 & 2 & 1 & 1 & 1 \\
+        \end{pmatrix}0 &\to \begin{pmatrix}
+            0 & 1 & 0 & 0 & 1 \\
+        \end{pmatrix}0 \\
+        \begin{pmatrix}
+            1 & 1 \\
+        \end{pmatrix}0 \text{ } 0 \text{ } 0 \text{ } 0 &\to \begin{pmatrix}
+            0 & 0 \\
+        \end{pmatrix}0 \text{ } 0 \text{ } 0 \text{ } 0
+    \end{align*}
+    By contrast, the degree sequence $\displaystyle \mathbf{k} = \begin{pmatrix}
+        6 & 2 & 1 & 1 & 1 & 1 \\
+    \end{pmatrix}$ is not graphical because the first node does not have enough neighbours to connect to, meaning that the algorithm fails on the first step.
+\end{examplebox}
+\noindent Generally speaking, the Monte Carlo Markov chain algorithm starts from a graph $\displaystyle G_0$, which exhibits some target structural properties and satisfies the desired degree sequence $\displaystyle \mathbf{k}$, and repeatedly applies a simple function $\displaystyle g: G_t \to G_{t + 1}$ to create a sequence of graphs $\displaystyle G_0, \dots, G_t$ where each term depends exclusively on the previous one. \newline
+In fact, the function turns a generic graph $\displaystyle G_t$ into the next term $\displaystyle G_{t + 1}$ using the ``double edge swap'' technique, which consists of choosing a random pair of edges $\displaystyle (u, v)$ and $\displaystyle (x, y)$ and creating a new network by replacing the chosen edges either with pair $\displaystyle (u, x)$ and $\displaystyle (v, y)$ or with pair $\displaystyle (u, y)$ and $\displaystyle (v, x)$. \newline
+In particular, if the resulting graph $\displaystyle G_{t + 1}$ does not satisfy the required structural properties, the algorithm goes back to graph $\displaystyle G_t$ and repeats the double edge swap on another pair of edges.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{images/mcmc.png}
+    \caption{An idea of the double edge swap technique.}
+    \label{fig:mcmc}
+\end{figure}
+\noindent Since this technique incrementally randomizes connections while preserving the desired degree sequence, it is possible to prove empirically that the algorithm creates a network that is independent from the starting graph after about $\displaystyle 20|E|$ edge swaps, after which new consecutive swaps can be made about every $\displaystyle 2|E|$ steps.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/monte_carlo_configuration.png}
     \caption{Examples of networks from the Monte Carlo Markov chain algorithm.}
     \label{fig:mcmc_config}
 \end{figure}
-\noindent Generally speaking, the Monte Carlo Markov chain algorithm starts from a graph $\displaystyle G_0$, which exhibit some target structural properties and satisfies the desired degree sequence $\displaystyle \mathbf{k}$, and repeatedly applies a simple function $\displaystyle g: G_t \to G_{t + 1}$ to create a sequence of graphs $\displaystyle G_0, \dots, G_t$ where each term depends exclusively on the previous one. \newline
-In fact, the function turns a generic graph $\displaystyle G_t$ into the next term $\displaystyle G_{t + 1}$ using the ``double edge swap'' technique, which consists of choosing a random pair of edges $\displaystyle (u, v)$ and $\displaystyle (x, y)$ and creating a new network by replacing the chosen edges either with pair $\displaystyle (u, x)$ and $\displaystyle (v, y)$ or with pair $\displaystyle (u, y)$ and $\displaystyle (v, x)$. \newline
-In particular, if the resulting graph $\displaystyle G_{t + 1}$ does not satisfy the required structural properties, the algorithm goes back to graph $\displaystyle G_t$ and repeats the double edge swap on another pair of edges.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{images/mcmc.png}
-    \caption{An idea of the double edge swap technique.}
-    \label{fig:mcmc}
-\end{figure}
-\noindent Since this technique incrementally randomizes connections while preserving the desired degree sequence, it is possible to prove empirically that the algorithm creates a network that is independent from the starting graph after about $\displaystyle 20|E|$ edge swaps, after which new consecutive swaps can be made about every $\displaystyle 2|E|$ steps.
 \end{document}

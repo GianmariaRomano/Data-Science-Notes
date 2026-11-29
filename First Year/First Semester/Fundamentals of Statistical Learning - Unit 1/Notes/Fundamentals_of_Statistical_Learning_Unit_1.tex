@@ -2128,17 +2128,17 @@ Overall, an estimator is said to be unbiased if $\displaystyle bias(\hat{\theta}
         MSE(\hat{\theta}_n) = \mathbb{E}((\hat{\theta}_n - \theta)^2)
             &= \mathbb{E}((\hat{\theta}_n - \theta + \mathbb{E}(\hat{\theta}_n) - \mathbb{E}(\hat{\theta}_n))^2) \\
             &= \mathbb{E}(((\hat{\theta}_n - \mathbb{E}(\hat{\theta}_n)) + (\mathbb{E}(\hat{\theta}_n) - \theta))^2) \\
-            &= \mathbb{V}(\hat{\theta}_n) + (bias(\hat{\theta}_n))^2
+            &= \mathbb{V}(\hat{\theta}_n) + bias^2(\hat{\theta}_n)
     \end{align*}
     For instance, given an observation from a model $\displaystyle X \sim \mathcal{N}(\theta, 1)$, estimating the parameter using $\displaystyle \hat{\theta}_1 = X$ and $\displaystyle \hat{\theta}_2 = 3$ results in
-    \[R_{\theta}(\hat{\theta}_1) \stackrel{bias(\hat{\theta}_1) = 0}{=} \mathbb{V}(X) = 1 \quad R_{\theta}(\hat{\theta}_2) \stackrel{\mathbb{V}(\hat{\theta}_2) = 0}{=} (bias(\hat{\theta}_2))^2 = (3 - \theta)^2\]
+    \[R_{\theta}(\hat{\theta}_1) \stackrel{bias(\hat{\theta}_1) = 0}{=} \mathbb{V}(X) = 1 \quad R_{\theta}(\hat{\theta}_2) \stackrel{\mathbb{V}(\hat{\theta}_2) = 0}{=} bias^2(\hat{\theta}_2)) = (3 - \theta)^2\]
     These results reveal that neither estimator dominates the other uniformly over $\displaystyle \mathbb{R}$.
 \end{examplebox}
 \noindent In particular, an estimator is said to be ``risk consistent'' if $\displaystyle R_{\theta}(\hat{\theta}_n) \to 0$ as $\displaystyle n \to +\infty$, which also implies that the estimator converges in probability to the true parameter $\displaystyle \theta$. \newline
 Moreover, an estimator is said to be ``asymptotically normal'' if
 \[\frac{\hat{\theta}_n - \theta}{se(\hat{\theta}_n)} \rightsquigarrow \mathcal{N}(0, 1)\]
 \subsection{Using point estimation to estimate a distribution}
-One of the main applications of point estimations consists of estimating a cumulative distribution function $\displaystyle F_X$ starting from an independent and identically distributed sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$. \newline
+One of the main applications of point estimation consists of estimating a cumulative distribution function $\displaystyle F_X$ starting from an independent and identically distributed sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$. \newline
 In general, the empirical cumulative distribution function $\displaystyle \hat{F}_n$ is formally defined as a cumulative distribution function that places equal mass for each data point in the sample, meaning that
 \[\hat{F}_n(x) = \frac{1}{n}\sum_{i = 1}^n \mathbb{I}(X_i \leq x) \text{, where $\mathbb{I}(X_i \leq x) \sim Ber(F_X(x)) \text{ } \forall X_i \in \mathbf{X}_n$.}\]
 When considering the pointwise formulation of the problem, the model aims to learn a single parameter
@@ -2148,7 +2148,7 @@ It is possible to observe that, by its definition, an empirical cumulative distr
 For this reason, the empirical cumulative distribution function is consistent in squared loss because, using the bias-variance decomposition, one has
 \begin{align*}
     R_{\theta}(\hat{\theta}_n^{(0)}) = \mathbb{E}((\hat{\theta}_n^{(0)} - \theta)^2)
-        &= \mathbb{V}(\hat{\theta}_n^{(0)}) + (bias(\hat{\theta}_n^{(0)}))^2 \\
+        &= \mathbb{V}(\hat{\theta}_n^{(0)}) + bias^2(\hat{\theta}_n^{(0)}) \\
         &= \frac{n\mathbb{V}(\mathbb{I}(X \leq x_0))}{n^2} = \frac{F_X(x_0)(1 - F_X(x_0))}{n} \xrightarrow{n \to +\infty} 0
 \end{align*}
 Moreover, the pointwise estimator converges in probability to the true parameter because, for any threshold $\displaystyle t > 0$, one has

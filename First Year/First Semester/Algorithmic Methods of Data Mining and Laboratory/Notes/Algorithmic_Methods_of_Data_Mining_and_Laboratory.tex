@@ -223,8 +223,8 @@ In particular, an algorithm is evaluated based on its correctness, which determi
     Consider an algorithm that finds the maximum value in an array of $\displaystyle n$ elements:
     \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \KwData{An array $\displaystyle A$ of size $\displaystyle n$}
-        \KwResult{$\displaystyle \max(A)$}
+        \KwData{An array $\displaystyle A$ of size $\displaystyle n$.}
+        \KwResult{$\displaystyle \max(A)$.}
     
         $m \gets A[1]$\;
         \For{$i \gets 1$ \KwTo $n$}{
@@ -265,8 +265,8 @@ Since algorithm efficiency often depends on the code or machine that is used, it
     The following algorithm computes the prefix sum for an array of $\displaystyle n$ elements:
     \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \KwData{An array $\displaystyle A$ of size $\displaystyle n$}
-        \KwResult{An array $\displaystyle S$ of size $\displaystyle n$ such that $S[i] = \sum_{k = 1}^i A[k]$}
+        \KwData{An array $\displaystyle A$ of size $\displaystyle n$.}
+        \KwResult{An array $\displaystyle S$ of size $\displaystyle n$ such that $S[i] = \sum_{k = 1}^i A[k]$.}
     
         $n \gets len(A)$\;
         \For{$i \gets 1$ \KwTo $n$}{
@@ -282,8 +282,8 @@ Since algorithm efficiency often depends on the code or machine that is used, it
     For this reason, one can opt for an alternative algorithm that re-uses a previously computed prefix $\displaystyle S[i - 1]$ to compute $\displaystyle S[i]$ in constant time.
     \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \KwData{An array $\displaystyle A$ of size $\displaystyle n$}
-        \KwResult{An array $\displaystyle S$ of size $\displaystyle n$ such that $S[i] = \sum_{k = 1}^i A[k]$}
+        \KwData{An array $\displaystyle A$ of size $\displaystyle n$.}
+        \KwResult{An array $\displaystyle S$ of size $\displaystyle n$ such that $S[i] = \sum_{k = 1}^i A[k]$.}
     
         $n \gets len(A)$\;
         $S[1] \gets A[1]$\;
@@ -306,8 +306,8 @@ In some cases, it is possible to solve a problem using a recursive algorithm, wh
     It is possible to compute a generic term of the Fibonacci sequence using a recursive algorithm.
     \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \KwData{A non-negative integer $\displaystyle n$}
-        \KwResult{The $\displaystyle n^{th}$ element of the Fibonacci sequence}
+        \KwData{A non-negative integer $\displaystyle n$.}
+        \KwResult{The $\displaystyle n^{th}$ element of the Fibonacci sequence.}
         
         \If{$n \leq 1$}{
             \Return{$1$}\;
@@ -331,8 +331,8 @@ In some cases, it is possible to solve a problem using a recursive algorithm, wh
     Since the recursive solution runs in exponential time, it can be more convenient to opt for a trivial constant-time algorithm based on Binet's formula or for a linear-time iterative algorithm.
     \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \KwData{A non-negative integer $\displaystyle n$}
-        \KwResult{The $\displaystyle n^{th}$ element of the Fibonacci sequence}
+        \KwData{A non-negative integer $\displaystyle n$.}
+        \KwResult{The $\displaystyle n^{th}$ element of the Fibonacci sequence.}
         
         \If{$n \leq 1$}{
             \Return{$1$}\;
@@ -355,8 +355,8 @@ Mergesort is a ``divide-et-impera'' algorithm that recursively splits an array i
 
 \begin{algorithm}[H]
     \caption{The Mergesort algorithm.}
-    \KwData{An array $\displaystyle A$}
-    \KwResult{A sorted permutation of $\displaystyle A$}
+    \KwData{An array $\displaystyle A$.}
+    \KwResult{A sorted permutation of $\displaystyle A$.}
     
     $n \gets len(A)$\;
     \If{$n \leq 1$}{
@@ -392,8 +392,8 @@ Quicksort is a randomized ``divide-et-impera'' algorithm that randomly selects a
 
 \begin{algorithm}[H]
     \caption{The Quicksort algorithm.}
-    \KwData{An array $\displaystyle A$}
-    \KwResult{A sorted permutation of $\displaystyle A$}
+    \KwData{An array $\displaystyle A$.}
+    \KwResult{A sorted permutation of $\displaystyle A$.}
     
     $n \gets len(A)$\;
     \If{$n \leq 1$}{
@@ -976,7 +976,7 @@ Since this algorithm explores a graph level-by-level starting from a chosen sour
     $\displaystyle dist[s] \gets 0$\;
     \While{$\displaystyle Q$ is not empty}{
         $\displaystyle v \gets Q.dequeue()$\;
-        \For{each neighbour $\displaystyle u$ of $\displaystyle v$}{
+        \ForEach{neighbour $\displaystyle u$ of $\displaystyle v$}{
             \If{not $\displaystyle explored[u]$}{
                 $\displaystyle Q.enqueue(u)$\;
                 $\displaystyle explored[u] \gets True$\;
@@ -1003,7 +1003,7 @@ Since this algorithm starts from a source node and visits each path as deeply as
         $\displaystyle v \gets S.pop()$\;
         \If{not $\displaystyle explored[v]$}{
             $\displaystyle explored[v] \gets True$\;
-            \For{each neighbour $\displaystyle u$ of $\displaystyle v$}{
+            \ForEach{neighbour $\displaystyle u$ of $\displaystyle v$}{
                 \If{not $\displaystyle explored[u]$}{
                     $\displaystyle explored[u] \gets True$\;
                 }
