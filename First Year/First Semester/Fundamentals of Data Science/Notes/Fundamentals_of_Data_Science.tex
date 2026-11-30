@@ -1197,11 +1197,105 @@ Since an autoregressive model predicts each token based on the previously observ
 Assuming each word $\displaystyle j$ can be described using its probability $\displaystyle p_j$ and a one-hot encoding $\displaystyle y_j$, it is possible to train an autoregressive model using the cross-entropy loss function
 \[\mathcal{L} = -\sum_{j = 1}^V y_j\ln(p_j) \text{, which takes only the contribution from the observed term.}\]
 Since causal convolutional models and recurrent neural networks have limited receptive fields, an autoregressive model typically makes use of causal attention, which dynamically weighs past and current tokens during each prediction.
+
+\chapter{Transformer models}
+\section{The attention mechanism}
+A decoder-only transformer predicts the next element in a sequence using a prefix containing the elements it has observed so far, representing data as a sequence of tokens.
+\begin{examplebox}[Tokenizing an image]
+    Splitting an RGB image of size $\displaystyle 32 \times 32$ using non-overlapping patches of size $\displaystyle 8 \times 8$ produces $\displaystyle 16$ tokens that will be flattened and stored in a dedicated table.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\linewidth]{images/image_tokenizing.png}
+        \caption{Extracting tokens from an RGB image.}
+        \label{fig:image_tokenizing}
+    \end{figure}
+\end{examplebox}
+\noindent Rather than combining tokens using fixed positional weights, a transformer uses an ``attention mix'' that dynamically computes weights based on the current input.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{images/autoregression.png}
+    \includegraphics[width=0.4\linewidth]{images/autoregression.png}
     \caption{Comparing the causal attention mechanism to other sequence models.}
     \label{fig:autoregression}
+\end{figure}
+\noindent In general, the attention mechanism treats a receiving token as a query $\displaystyle \mathbf{q}_j$ and a source token as a key $\displaystyle \mathbf{k}_i$: comparing queries and keys yields a similarity score $\displaystyle s_i = \mathbf{q}_j^T\mathbf{k}_i$ that is normalized into a non-negative weight, resulting in
+\[a_i = \frac{e^{s_i}}{\sum_{m = 1}^K e^{s_m}} \text{, eventually using a temperature parameter to control the distribution.}\]
+After computing the attention weights, the output is ultimately given by
+\[y = \sum_{m = 1}^K a_m\mathbf{v}_m\]
+In particular, if the queries, keys and values come from the same sequence, this mechanism is known as ``self-attention''. \newline
+From a broader perspective, a tokenizer splits an input sequence into atomic representations, such as characters or byte-pair units, that are given a unique identifier.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/examples_tokenization.png}
+    \caption{Applications of tokenization to sequential data.}
+    \label{fig:examples_tokenization}
+\end{figure}
+\noindent In particular, each token identifier retrieves a learned vector from an embedding table and stacks it into a design matrix $\displaystyle \mathbf{X}$ that is provided to the network to process the input sequence.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/token_embeddings.png}
+    \caption{Implementing token embeddings for text data.}
+    \label{fig:token_embeddings}
+\end{figure}
+\section{Causal decoders}
+Since, in a decoder-only architecture, the prediction at step $\displaystyle t$ can only depend on earlier or current tokens in the sequence, a causal mask $\displaystyle \mathbf{M}$ enforces autoregression by hiding future positions so that information can only flow forward through the network. \newline
+Therefore, for an input sequence with query matrix $\displaystyle \mathbf{Q}$, key matrix $\displaystyle \mathbf{K}$ and value matrix $\displaystyle \mathbf{V}$, scaled dot-product attention is formulated as
+\[\mathbf{Y} = \text{Softmax}_{\text{Row}}\Bigg(\frac{\mathbf{QK}^T}{\sqrt{d_K}} + \mathbf{M}\Bigg)\mathbf{V} \text{, where $\mathbf{M}$ sets scores for future entries to $-\infty$.}\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/spda.png}
+    \caption{An idea of the scaled dot-product attention mechanism.}
+    \label{fig:spda}
+\end{figure}
+\begin{examplebox}[Causal masking during next-word prediction]
+    Consider the sentence ``the lazy dog'': when predicting after ``lazy'', only ``the'' and ``lazy'' are available and contribute to the output, whereas ``dog'' is masked out. \newline
+    At the following step, ``dog'' also becomes available and contributes to the output.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.55\linewidth]{images/causal_mask.png}
+        \caption{Applying a causal mask to a text sequence.}
+        \label{fig:causal_mas}
+    \end{figure}
+\end{examplebox}
+\noindent From a broader perspective, a decoder layer pairs the attention mechanism with a multilayer perceptron and a residual connection, which carries (normalized) information forward.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/decoder_layer.png}
+    \caption{The structure of a single decoder layer.}
+    \label{fig:decoder_layer}
+\end{figure}
+\section{Multi-head (self-)attention}
+The multi-head (self-)attention mechanism runs $\displaystyle H$ attention heads in parallel, each using its own learned projections $\displaystyle \mathbf{W}_h^Q$, $\displaystyle \mathbf{W}_h^K$ and $\displaystyle \mathbf{W}_h^V$ to focus on different relationships or features within the same context.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images/mha.png}
+    \caption{Information captured by different attention heads within the same image.}
+    \label{fig:mha}
+\end{figure}
+\noindent For this reason, the individual outputs $\displaystyle \mathbf{Y}_1, \dots, \mathbf{Y}_H$ are concatenated along the feature axis before the final projection, resulting in
+\[\text{MHA}(\mathbf{X}) = \text{Concat}(\mathbf{Y}_1, \dots, \mathbf{Y}_H)\mathbf{W}^O\]
+\begin{examplebox}[Complementary attention heads in next-word prediction]
+    For a query at term ``dog'' in the input sentence ``the lazy dog'', one attention head may place most of its weight on ``dog'', while another head might give more importance to ``the'': concatenating and projecting with respect to $\displaystyle \mathbf{W}^O$ allows the model to combine more outputs in a single representation.
+\end{examplebox}
+\section{Positional encodings}
+One of the main issues of the (self-)attention mechanism lies in the fact that it is permutation equivariant, which means that swapping two tokens in an input sequence leaves the attention output unchanged.
+\begin{examplebox}[Permutation equivariance in text data]
+    Even though ``Anna called Ben'' and ``Ben called Anna'' have different meanings, the attention mechanism treats the two sequences as equal because they use the same tokens.
+\end{examplebox}
+\noindent For this reason, positional encoding provides information about token order using one of the following paradigms:
+\begin{itemize}
+    \item \textbf{Learned embeddings: }Add a learned position $\displaystyle \mathbf{p}_t$ to each embedding $\displaystyle \mathbf{e}_t$, resulting in $\displaystyle \mathbf{x}_t = \mathbf{e}_t + \mathbf{p}_t$.
+    \item \textbf{Sinusoidal encodings: }Use periodic sine and/or cosine waves across frequencies to encode sequence indices.
+    \item \textbf{Rotary embeddings: }Rotate query-key pairs by position-dependent angles so that their dot-product similarity depends exclusively on the relative offset between positions.
+\end{itemize}
+\section{Key-value caching}
+During autoregressive generation, new tokens are sampled one at a time and each new token must attend to all the tokens in the prefix. \newline
+Since recomputing keys and values for each token at each step would be redundant, it is possible to introduce a ``key-value'' cache to store previously computed keys and values for earlier steps so that, at each step, the model only computes queries, keys and values for the new tokens and attends over the cached history. \newline
+However, since standard key-value caching becomes memory consuming for large sequences, many modern models use techniques such as grouped-query attention, which groups query heads by shared key-value projections, or multi-query attention, which uses a single shared key-value projection while keeping distinct query projections.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{images/kv_caching.png}
+    \caption{Examples of key-value caching mechanisms.}
+    \label{fig:kv_caching}
 \end{figure}
 
 \part{Network Science}
@@ -1581,7 +1675,7 @@ Moreover, by construction, the average degree of the resulting network is always
 In general, the coefficient $\displaystyle \alpha$ can be estimated through linear regression, although this approach may introduce a bias because the low-frequency region is in the tail of the degree distribution.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{images/barabasi_albert_linear_regression.png}
+    \includegraphics[width=0.45\linewidth]{images/barabasi_albert_linear_regression.png}
     \caption{Estimating a power law using linear regression.}
     \label{fig:ba_regression}
 \end{figure}
@@ -1601,7 +1695,7 @@ Under this setting, the probability that two nodes $\displaystyle i$ and $\displ
 \subsection{The Chung-Lu model}
 Assuming it is sufficient to resemble the target degree sequence $\displaystyle \mathbf{k}$ only in expectation, the Chung-Lu model allows to create a random graph using the same approach of the Erdős-Rényi model. \newline
 In fact, the probability that a node $\displaystyle i$ with degree $\displaystyle k_i = 1$ connects to a node $\displaystyle j$ with degree $\displaystyle k_j$ will be given by
-\[p_{i, j} = \frac{k_j}{2m - 1} \text{, provided $\max_{i \in V} k_i^2 < 2m$ to ensure $p_{i, j} \leq 1$.}\]
+\[p_{i, j} = \frac{k_j}{2|E| - 1} \text{, provided $\max_{i \in V} k_i^2 < 2|E|$ to ensure $p_{i, j} \leq 1$.}\]
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/chung_lu_configuration.png}
@@ -1615,32 +1709,38 @@ In fact, the probability that a node $\displaystyle i$ with degree $\displaystyl
 \end{cases}\]
 Overall, since the Chung-Lu model resembles the degree sequence only in expectation, it is possible to observe that the degree of a specific node $\displaystyle i$ across several instances of the network will follow a Poisson distribution with rate $\displaystyle \lambda = k_i$. \newline
 Furthermore, while the Chung-Lu model is normally considered for undirected graphs, it can be extended to create undirected networks by specifying both the in-degree sequence $\displaystyle \mathbf{k}_{\text{in}}$ and the out-degree sequence $\displaystyle \mathbf{k}_{\text{out}}$ and setting
-\[p_{i, j} \approx \frac{k_i^{\text{out}}k_j^{\text{in}}}{m}\]
+\[p_{i, j} \approx \frac{k_i^{\text{out}}k_j^{\text{in}}}{|E|}\]
 \subsection{The Molloy-Reed model}
-The Molloy-Reed model is defined as a ``stub matching'' model because it creates a network from an array $\displaystyle v$ of size $\displaystyle 2|E|$ where the index associated to node $\displaystyle k_i$ appears exactly $\displaystyle k_i$ times.
+The Molloy-Reed model is defined as a ``stub matching'' model because it creates a network from an array $\displaystyle v$ of size $\displaystyle 2|E|$ where the index associated to node $\displaystyle i$ appears exactly $\displaystyle k_i$ times.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{images/molloy_reed.png}
+    \includegraphics[width=0.4\linewidth]{images/molloy_reed.png}
     \caption{An idea of the Molloy-Reed model.}
     \label{fig:molloy_reed}
 \end{figure}
 \noindent In fact, since each entry of the array can be seen as a half-edge in the network, it is possible to choose a random permutation of the array to create a graph in which each pair of adjacent nodes in the permutation gets connected by an edge, eventually allowing self-loops or parallel edges as well.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\linewidth]{images/molloy_reed_configuration.png}
+    \includegraphics[width=0.4\linewidth]{images/molloy_reed_configuration.png}
     \caption{Examples of networks from the Molloy-Reed configuration model.}
     \label{fig:molloy_reed_config}
 \end{figure}
 \subsection{The Monte Carlo Markov chain algorithm}
-The Monte Carlo Markov chain algorithm aims to sample networks that follow a specified degree sequence but do not contain neither self-loops nor multiple edges. \newline
-In particular, this algorithm typically works on a graph created by the Havel-Hakimi algorithm, which determines whether a given degree sequence is ``graphical'', meaning that there exists a simple graph that satisfies it. \newline
+The Monte Carlo Markov chain algorithm aims to sample networks that follow a specified degree sequence but do not contain neither self-loops nor multiple edges.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/monte_carlo_configuration.png}
+    \caption{Examples of networks from the Monte Carlo Markov chain algorithm.}
+    \label{fig:mcmc_config}
+\end{figure}
+\noindent In particular, this algorithm typically works on a graph created by the Havel-Hakimi algorithm, which determines whether a given degree sequence is ``graphical'', meaning that there exists a simple graph that satisfies it. \newline
 Assuming the nodes of the graph are decreasingly sorted by degree in an array $\displaystyle L$, the Havel-Hakimi algorithm recursively picks the vertex $\displaystyle v_i$ with the currently highest degree and connects it to the $\displaystyle k_i$ vertices located immediately to its right in the array, ultimately setting $\displaystyle k_i = 0$. \newline
 Next, the degrees of the chosen nodes are decreased by $\displaystyle 1$ and any node with degree equal to zero gets removed from the array. \newline
 This procedure goes on until all nodes have degree equal to zero, meaning that the degree sequence is graphical, or $\displaystyle k_i > i - 1$, which means that the algorithm fails because there are not enough nodes left for $\displaystyle i$ to connect to.
 \begin{examplebox}[Instances of the Havel-Hakimi algorithm]
     It is possible to prove that the degree sequence $\displaystyle \mathbf{k} = \begin{pmatrix}
         4 & 4 & 2 & 2 & 2 & 2 \\
-    \end{pmatrix}$ is graphical because one has
+    \end{pmatrix}$ is graphical because
     \begin{align*}
         \begin{pmatrix}
             4 & 4 & 2 & 2 & 2 & 2 \\
@@ -1667,15 +1767,10 @@ In fact, the function turns a generic graph $\displaystyle G_t$ into the next te
 In particular, if the resulting graph $\displaystyle G_{t + 1}$ does not satisfy the required structural properties, the algorithm goes back to graph $\displaystyle G_t$ and repeats the double edge swap on another pair of edges.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.55\linewidth]{images/mcmc.png}
+    \includegraphics[width=0.45\linewidth]{images/mcmc.png}
     \caption{An idea of the double edge swap technique.}
     \label{fig:mcmc}
 \end{figure}
 \noindent Since this technique incrementally randomizes connections while preserving the desired degree sequence, it is possible to prove empirically that the algorithm creates a network that is independent from the starting graph after about $\displaystyle 20|E|$ edge swaps, after which new consecutive swaps can be made about every $\displaystyle 2|E|$ steps.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.5\linewidth]{images/monte_carlo_configuration.png}
-    \caption{Examples of networks from the Monte Carlo Markov chain algorithm.}
-    \label{fig:mcmc_config}
-\end{figure}
+
 \end{document}

@@ -1042,5 +1042,89 @@ For this reason, Dijkstra's algorithm aims to solve this problem by iteratively 
 \section{Finding minimum spanning trees}
 Given an undirected graph $\displaystyle G = (V, E)$, a spanning tree is a subgraph $\displaystyle G' = (V, E')$ that contains all nodes of $\displaystyle G$ and is a tree. \newline
 In particular, for a weighted graph, it is possible to define a minimum spanning tree as the spanning tree with minimum total cost.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/min_span_tree.png}
+    \caption{The minimum spanning tree of a weighted graph.}
+    \label{fig:min_span_tree}
+\end{figure}
+\noindent When finding minimum spanning trees, the cut property ensures that, for any partition of non-empty sets $\displaystyle (S, V \setminus S)$ of a connected and undirected weighted graph $\displaystyle G = (V, E)$, the minimum-weight edge crossing between the two sets must belong to some minimum spanning tree of $\displaystyle G$.
+\begin{proofbox}
+    Let $\displaystyle e$ be the minimum-weight edge crossing between the partition $\displaystyle (S, V \setminus S)$ and pick a minimum spanning tree $\displaystyle T$ of the graph $\displaystyle G = (V, E)$:
+    \begin{enumerate}
+        \item If $\displaystyle e \in T$, then the cut property is already satisfied.
+        \item If $\displaystyle e \notin T$, then adding $\displaystyle e$ to $\displaystyle T$ would result in a cycle because of another crossing edge $\displaystyle f \in T$. \newline
+        Therefore, let $\displaystyle T'$ be a new spanning tree obtained by replacing $\displaystyle f$ with $\displaystyle e$ and observe that, since $\displaystyle e$ is the minimum-weight edge crossing between the partition, one has
+        \[w(T') = w(T) - w(f) + w(e) \stackrel{w(e) \leq w(f)}{\leq} w(T) \Rightarrow \text{ $T'$ is a minimum spanning tree of $G$.}\]
+    \end{enumerate}
+\end{proofbox}
+\subsection{Prim's algorithm}
+Prim's algorithm is a greedy algorithm that picks a source node and constructs a minimum spanning tree using the cut property to ensure that the nodes are connected using the cheapest possible edges.
+
+\begin{algorithm}[H]
+    \caption{Prim's algorithm.}
+    \KwData{An undirected weighted graph $\displaystyle G = (V, E)$.}
+    \KwResult{A minimum spanning tree $\displaystyle T$ of $\displaystyle G$.}
+
+    Pick a node $\displaystyle s \in V$\;
+    $\displaystyle S \gets \{s\}$\;
+    $\displaystyle cut \gets min\text{-}heap(\{(\ell_{sv}, \{s, v\}) : (s, v) \in E\})$\;
+    \For{$\displaystyle i \gets 1, \dots, |V| - 1$}{
+        $\displaystyle (\ell_{uv}, \{u, v\}) \gets cut.removeMin()$\;
+        \ForEach{$\displaystyle z \in V \setminus \{u\}$ such that $\displaystyle (v, z) \in E$}{
+            \eIf{$\displaystyle z \in S$}{
+                $\displaystyle cut.remove((\ell_{vz}, \{v, z\}))$\;
+            }{
+                $\displaystyle cut.insert((\ell_{vz}, \{v, z\}))$\;
+            }
+            $\displaystyle S \gets S \cup \{v\}$\;
+            $\displaystyle T \gets T \cup \{\{u, v\}\}$\;
+        }
+    }
+    \Return{$T$}\;
+\end{algorithm}
+\noindent Overall, it is possible to prove that Prim's algorithm is guaranteed to return an optimal solution by the cut property. \newline
+Additionally, using a min-heap allows to bound the running time to $\displaystyle O(|E|\log(|E|))$, although, knowing that $\displaystyle |E| = O(|V|^2)$, this quantity can be reformulated as $\displaystyle O(|E|\log(|V|))$.
+\subsection{Kruskal's algorithm}
+Kruskal's algorithm is a greedy algorithm that gradually constructs a minimum spanning tree by iteratively choosing the cheapest available edge that does not create a cycle. \newline
+To detect cycles, Kruskal's algorithm makes use of the ``union-find'' data structure, which determines whether the endpoints of an edge belong to the same connected component, adding the edge if and only if its endpoints belong to different components, which are then merged.
+
+\begin{algorithm}[H]
+    \caption{Kruskal's algorithm.}
+    \KwData{An undirected weighted graph $\displaystyle G = (V, E)$.}
+    \KwResult{A minimum spanning tree $\displaystyle T$ of $\displaystyle G$.}
+
+    $\displaystyle T \gets \emptyset$\;
+    $\displaystyle S \gets V$\;
+    $\displaystyle Q \gets min\text{-}heap(\{(\ell_{sv}, \{s, v\}) : (s, v) \in E\})$\;
+    \For{$\displaystyle i \gets 1, \dots, |V| - 1$}{
+        $\displaystyle (\ell_{uv}, \{u, v\}) \gets Q.removeMin()$\;
+        \If{$\displaystyle Find(u) \neq Find(v)$}{
+            $\displaystyle T \gets T \cup \{\{u, v\}\}$\;
+            $\displaystyle Union(u, v)$\;
+        }
+    }
+    \Return{$T$}\;
+\end{algorithm}
+\noindent Overall, it is possible to prove that Kruskal's algorithm is guaranteed to return an optimal solution by the cut property. \newline
+Additionally, using a min-heap allows to bound the running time to $\displaystyle O(|E|\log(|E|))$, although, knowing that $\displaystyle |E| = O(|V|^2)$, this quantity can be reformulated as $\displaystyle O(|E|\log(|V|))$.
+\section{Node centrality metrics}
+Given an unweighted graph $\displaystyle G = (V, E)$, node centrality measures the importance of a chosen node within the graph. \newline
+In general, node centrality can be evaluated according to one of the following metrics:
+\begin{itemize}
+    \item \textbf{Degree: }The degree of a node denotes the number of connections that are incident to it, meaning that
+    \[d_u = |\{v \in V \setminus \{u\} : (u, v) \in E\}| \text{, assuming the graph is simple.}\]
+    For better interpretability, degree centrality is often normalized by the maximum possible degree, resulting in
+    \[d_{norm}(u) = \frac{d_u}{d_{\max}} = \frac{d_u}{|V| - 1}\]
+    \item \textbf{Closeness: }Closeness centrality measures how close a node is to the other nodes based on shortest paths between them. \newline
+    For this reason, closeness centrality is expressed as
+    \[Closeness(i) = \frac{|V| - 1}{\sum_{v \in V \setminus \{u\}} d_{u, v}}\]
+    If a network is not (strongly) connected, the harmonic closeness centrality metric considers $\displaystyle d_{u, v} = 0$ if no path between nodes $\displaystyle u$ and $\displaystyle v$ exists.
+    \item \textbf{Betweenness: }Betweenness centrality measures the extent to which a node can act as a bridge along the shortest paths between pairs of nodes. \newline
+    Assuming $\displaystyle \sigma_{st}$ denotes the number of shortest paths between nodes $\displaystyle s$ and $\displaystyle t$, with $\displaystyle \sigma_{st}(u)$ indicating the number of paths passing through node $\displaystyle u$, the betweenness centrality of a node is defined as
+    \[Betweenness(u) = \sum_{s \neq u \neq t} \frac{\sigma_{st}(u)}{\sigma_{st}}\]
+    For better interpretability, betweenness centrality is often normalized by dividing it by the number of possible pairs of other nodes, resulting in
+    \[Betweenness_{norm}(u) = \frac{2 \cdot Betweenness(u)}{(|V| - 1)(|V| - 2)}\]
+\end{itemize}
 
 \end{document}
