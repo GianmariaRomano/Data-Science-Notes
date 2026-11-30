@@ -48,6 +48,7 @@
 | November 23 | Graph exploration algorithms: Breadth-First Search, Depth-First Search. |
 | November 24 | Exercise session on graphs. |
 | November 26 | Dijkstra's algorithm and introduction to (minimum) spanning trees. |
+| November 30 | Finding minimum spanning trees in weighted graphs. |
 
 </details>
 
