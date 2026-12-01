@@ -49,6 +49,7 @@
 | November 24 | Exercise session on graphs. |
 | November 26 | Dijkstra's algorithm and introduction to (minimum) spanning trees. |
 | November 30 | Finding minimum spanning trees in weighted graphs. |
+| December 1 | Node centrality metrics and the PageRank algorithm. |
 
 </details>
 
