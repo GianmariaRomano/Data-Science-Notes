@@ -72,6 +72,7 @@
 
 % Packages for plotting graphs.
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
@@ -1028,7 +1029,7 @@ For this reason, Dijkstra's algorithm aims to solve this problem by iteratively 
     \ForEach{$\displaystyle (s, v) \in E$}{
         $\displaystyle len[v] \gets \ell_{sv}$\;
     }
-    \While{$\displaystyle uneqplored \neq \emptyset$}{
+    \While{$\displaystyle unexplored \neq \emptyset$}{
         $\displaystyle v = \arg\min_{u \in unexplored} len[u]$\;
         $\displaystyle unexplored \gets unexplored \setminus \{v\}$\;
         \ForEach{$\displaystyle (v, u) \in E \cap (\{v\} \times unexplored)$}{
@@ -1113,18 +1114,159 @@ Given an unweighted graph $\displaystyle G = (V, E)$, node centrality measures t
 In general, node centrality can be evaluated according to one of the following metrics:
 \begin{itemize}
     \item \textbf{Degree: }The degree of a node denotes the number of connections that are incident to it, meaning that
-    \[d_u = |\{v \in V \setminus \{u\} : (u, v) \in E\}| \text{, assuming the graph is simple.}\]
+    \[d_u = |\{v \in V \setminus \{u\} : \{u, v\} \in E\}| \text{, assuming the graph is simple and undirected.}\]
     For better interpretability, degree centrality is often normalized by the maximum possible degree, resulting in
-    \[d_{norm}(u) = \frac{d_u}{d_{\max}} = \frac{d_u}{|V| - 1}\]
+    \[Degree(u) = \frac{d_u}{d_{\max}} = \frac{d_u}{|V| - 1}\]
+    Moreover, this metric can be extended to directed graphs by defining the in-degree of a node, which denotes the number of edges pointing to it, and the out-degree of a node, which denotes the number of edges leaving from it, meaning that
+    \[d_u^{in} = |\{v \in V \setminus \{u\} : (v, u) \in E\}| \quad\quad d_u^{out} = |\{v \in V \setminus \{u\} : (u, v) \in E\}|\]
     \item \textbf{Closeness: }Closeness centrality measures how close a node is to the other nodes based on shortest paths between them. \newline
-    For this reason, closeness centrality is expressed as
-    \[Closeness(i) = \frac{|V| - 1}{\sum_{v \in V \setminus \{u\}} d_{u, v}}\]
+    For this better interpretability, closeness centrality is typically expressed as
+    \[Closeness(u) = \frac{|V| - 1}{\sum_{v \in V \setminus \{u\}} d_{u, v}}\]
     If a network is not (strongly) connected, the harmonic closeness centrality metric considers $\displaystyle d_{u, v} = 0$ if no path between nodes $\displaystyle u$ and $\displaystyle v$ exists.
     \item \textbf{Betweenness: }Betweenness centrality measures the extent to which a node can act as a bridge along the shortest paths between pairs of nodes. \newline
-    Assuming $\displaystyle \sigma_{st}$ denotes the number of shortest paths between nodes $\displaystyle s$ and $\displaystyle t$, with $\displaystyle \sigma_{st}(u)$ indicating the number of paths passing through node $\displaystyle u$, the betweenness centrality of a node is defined as
-    \[Betweenness(u) = \sum_{s \neq u \neq t} \frac{\sigma_{st}(u)}{\sigma_{st}}\]
-    For better interpretability, betweenness centrality is often normalized by dividing it by the number of possible pairs of other nodes, resulting in
-    \[Betweenness_{norm}(u) = \frac{2 \cdot Betweenness(u)}{(|V| - 1)(|V| - 2)}\]
+    Assuming $\displaystyle \Gamma_{st}$ denotes the number of shortest paths between nodes $\displaystyle s$ and $\displaystyle t$, with $\displaystyle \Gamma_{st}^u$ indicating the number of paths passing through node $\displaystyle u$, the betweenness centrality of a node is defined as
+    \[Betweenness(u) = \sum_{s \neq u \neq t} \frac{\Gamma_{st}^u}{\Gamma_{st}}\]
+    For better interpretability, betweenness centrality is often normalized by dividing it by the maximum possible betweenness, resulting in
+    \[Betweenness_{norm}(u) = \frac{2 \cdot Betweenness(u)}{(|V| - 1)(|V| - 2)} = \frac{2 \cdot \sum_{s \neq u \neq t} \frac{\Gamma_{st}^u}{\Gamma_{st}}}{(|V| - 1)(|V| - 2)}\]
 \end{itemize}
+\section{The PageRank algorithm}
+A web graph is a simple directed graph $\displaystyle G = (V, E)$ where each node represents a webpage and each edge $\displaystyle (i, j) \in E$ indicates a link from page $\displaystyle i$ to page $\displaystyle j$.
+
+\begin{tikzpicture}[
+    >={Stealth[length=6pt]},
+    vtx/.style={circle, draw, minimum size=0.95cm, font=\sffamily\bfseries},
+    edge/.style={draw, ->}
+]
+
+  \node[vtx] (n1) at (0, 3.2) {$1$};
+  \node[vtx] (n2) at (3.2, 2.2) {$2$};
+  \node[vtx] (n3) at (2.2, -1.2) {$3$};
+  \node[vtx] (n4) at (-1.8, -1.2) {$4$};
+  \node[vtx] (n5) at (-2.8, 2.2) {$5$};
+
+  \draw[edge] (n1) -- (n2);
+  \draw[edge] (n1) -- (n3);
+  \draw[edge] (n2) edge[bend left=15] (n3);
+  \draw[edge] (n2) -- (n4);
+  \draw[edge] (n2) -- (n5);
+  \draw[edge] (n3) edge[bend left=15] (n2);
+  \draw[edge] (n3) -- (n4);
+  \draw[edge] (n5) -- (n4);
+  \draw[edge] (n5) -- (n3);
+
+\end{tikzpicture}
+
+\noindent During search ranking, the PageRank algorithm aims to determine the importance of each webpage by combining query-independent page importance and query-dependent relevance, meaning that
+\[score(q, P) = \lambda\text{importance}(P) + (1 - \lambda)\text{relevance}(q, P)\]
+While early heuristics focused on each page's in-degree, which represents the number of links pointing towards it, search ranking can be misleading due to link spamming, which consists of creating many pages that point towards a target page to inflate its score. \newline
+For this reason, modern implementations of the PageRank algorithm weigh contributions from incoming links to ensure that
+\[score(j) \approx \sum_{(i, j) \in E} score(i)\]
+From a technical perspective, the PageRank algorithm is implemented as a ``random surfer'' model, where a user starts from a randomly chosen page and repeatedly follows a uniformly chosen outgoing link. \newline
+However, a pure random walk tends to be problematic when a web graph features sinks, which are nodes with no outgoing links, or unreachable disconnected nodes. \newline
+For this reason, the PageRank algorithm introduces a teleportation mechanism such that, at each step, the user selects a random node from $\displaystyle V$ with probability $\displaystyle \alpha$ or follows a random outgoing link with probability $\displaystyle 1 - \alpha$.
+\subsection{Formulating the PageRank algorithm using Markov chains}
+The PageRank algorithm is implemented as a discrete-time Markov chain over a state space $\displaystyle S = \{s_1, \dots, s_n\}$ that is governed using a transition probability matrix $\displaystyle \mathbf{P} \in [0, 1]^{n \times n}$ such that
+\[\mathbf{P}_{i, j} = \mathbb{P}(s_1 \to s_j) \text{ represents the probability of moving from $s_i$ to $s_j$.}\]
+In particular, a Markov chain is said to be ``memoryless'' because, at each step, the next state depends exclusively on the current state and not on what happened in the past.
+\begin{examplebox}[An idea of Markov chains]
+    Consider the following Markov chain:
+    
+    \begin{tikzpicture}[
+        >={Stealth[length=6pt]},
+        state/.style={circle, draw, minimum size=1.1cm, font=\sffamily\bfseries},
+        every edge/.style={draw, ->, font=\sffamily\small},
+        every loop/.style={->, looseness=6}
+    ]
+    
+      \node[state] (S1) at (0, 3) {$S_1$};
+      \node[state] (S2) at (4, 3) {$S_2$};
+      \node[state] (S3) at (4, 0) {$S_3$};
+      \node[state] (S4) at (0, 0) {$S_4$};
+    
+      \draw[->] (S1) edge[bend left=12] node[above] {$0.2$} (S2);
+      \draw[->] (S1) edge node[left] {$0.8$} (S4);
+      \draw[->] (S2) edge[loop right] node[right] {$0.4$} (S2);
+      \draw[->] (S2) edge node[right] {$0.6$} (S3);
+      \draw[->] (S3) edge[loop right] node[right] {$0.1$} (S3);
+      \draw[->] (S3) edge[bend left=12] node[below] {$0.4$} (S4);
+      \draw[->] (S3) edge node[above left, pos=0.6] {$0.5$} (S1);
+      \draw[->] (S4) edge[loop left] node[left] {$0.2$} (S4);
+      \draw[->] (S4) edge node[below right, pos=0.35] {$0.7$} (S2);
+      \draw[->] (S4) edge[bend left=12] node[above] {$0.1$} (S3);
+    
+    \end{tikzpicture}
+
+    \noindent This Markov chain can be summarized by the following transition probability matrix:
+    \[\mathbf{P} = \begin{pmatrix}
+        0 & 0.2 & 0 & 0.8 \\
+        0 & 0.4 & 0.6 & 0 \\
+        0.5 & 0 & 0.1 & 0.4 \\
+        0 & 0.7 & 0.1 & 0.2
+    \end{pmatrix}\]
+\end{examplebox}
+\noindent Assuming $\displaystyle \alpha = 0$, meaning that no teleportation is implemented, the transition probability matrix can be derived from the adjacency matrix of the Markov chain by setting
+\[\mathbf{P}_{RW_{i, j}} = \begin{cases}
+    \frac{\mathbf{A}_{i, j}}{d_i^{out}} &\quad\text{if $\mathbf{A}_{i, j} \neq 0$} \\
+    0 &\quad\text{otherwise} \\
+\end{cases} \text{, setting uniform jumps on sink rows.}\]
+If the algorithm allows teleporting with probability $\displaystyle \alpha$, the transition probability matrix is instead given by
+\[\mathbf{P} = \frac{\alpha}{|V|}\begin{pmatrix}
+    1 & 1 & \dots & 1 \\
+    1 & 1 & \dots & 1 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    1 & 1 & \dots & 1 \\
+\end{pmatrix} + (1 - \alpha)\mathbf{P}_{RW} \Rightarrow \mathbf{P}_{i, j} = \frac{\alpha}{|V|} + (1 - \alpha)\mathbf{P}_{RW_{i, j}}\]
+Therefore, let $\displaystyle \mathbf{q}^{(t)} = \begin{pmatrix}
+    q_1^{(t)} & \dots & q_n^{(t)} \\
+\end{pmatrix}$ be a probability (row) vector that represents the user's location distribution at time step $\displaystyle t$: after one step, the new probability vector is given by
+\[\mathbf{q}^{(t + 1)} = \mathbf{q}^{(t)}\mathbf{P} = (\mathbf{q}^{(t - 1)}\mathbf{P})\mathbf{P} = \mathbf{q}^{(t - 1)}\mathbf{P}^2 = \dots = \mathbf{q}^{(0)}\mathbf{P}^{(t + 1)}\]
+\begin{examplebox}[The evolution of a probability vector]
+    Consider the following Markov chain:
+
+    \begin{tikzpicture}[
+        >={Stealth[length=6pt]},
+        state/.style={circle, draw, minimum size=1.1cm, font=\sffamily\bfseries},
+        every edge/.style={draw, ->, font=\sffamily\small},
+        every loop/.style={->, looseness=6}
+    ]
+    
+      \node[state] (S1) at (0, 3) {$S_1$};
+      \node[state] (S2) at (4, 3) {$S_2$};
+      \node[state] (S3) at (4, 0) {$S_3$};
+      \node[state] (S4) at (0, 0) {$S_4$};
+    
+      \draw[->] (S1) edge[bend left=12] node[above] {$0.2$} (S2);
+      \draw[->] (S1) edge node[left] {$0.8$} (S4);
+      \draw[->] (S2) edge[loop right] node[right] {$0.4$} (S2);
+      \draw[->] (S2) edge node[right] {$0.6$} (S3);
+      \draw[->] (S3) edge[loop right] node[right] {$0.1$} (S3);
+      \draw[->] (S3) edge[bend left=12] node[below] {$0.4$} (S4);
+      \draw[->] (S3) edge node[above left, pos=0.6] {$0.5$} (S1);
+      \draw[->] (S4) edge[loop left] node[left] {$0.2$} (S4);
+      \draw[->] (S4) edge node[below right, pos=0.35] {$0.7$} (S2);
+      \draw[->] (S4) edge[bend left=12] node[above] {$0.1$} (S3);
+    
+    \end{tikzpicture}
+
+    \noindent Starting deterministically at state $\displaystyle S_2$, the state distribution evolves over two steps as:
+    \[\mathbf{q}^{(0)} = \begin{pmatrix}
+        0 & 1 & 0 & 0 \\
+    \end{pmatrix} \quad \mathbf{q}^{(1)} = \begin{pmatrix}
+        0 & 0.4 & 0.6 & 0 \\
+    \end{pmatrix} \quad \mathbf{q}^{(2)} = \begin{pmatrix}
+        0.3 & 0.16 & 0.42 & 0.12 \\
+    \end{pmatrix}\]
+\end{examplebox}
+\noindent By the Markov assumptions, it is possible to observe that the probability vector of a web graph always converges to the same scores, regardless of the chosen starting point. \newline
+Given a Markov chain with transition probability matrix $\displaystyle \mathbf{P}$, a probability vector $\displaystyle \mathbf{\pi} \in [0, 1]^{1 \times n}$ is said to represent a ``stationary distribution'' if $\displaystyle \mathbf{\pi P} = \mathbf{\pi}$. \newline
+In particular, if a Markov chain is irreducible, meaning that the corresponding graph is strongly connected, and aperiodic, meaning that no node goes back to itself on a fixed repeating schedule, then it has a unique stationary distribution $\displaystyle \mathbf{\pi}$ and the algorithm converges to $\displaystyle \mathbf{\pi}$ for any initial probability vector $\displaystyle \mathbf{q}^{(0)}$. \newline
+Therefore, assuming no node in a web graph is a sink, the PageRank score $\displaystyle \pi_i$ of page $\displaystyle i$ satisfies
+\begin{align*}
+    \pi_i = \mathbf{\pi P}^{(i)} = \sum_{j = 1}^n \mathbf{\pi}_j\mathbf{P}_{j, i}
+        &= \sum_{j = 1}^n \mathbf{\pi}_j\Bigg(\frac{\alpha}{|V|} + (1 - \alpha)\mathbf{P}_{RW_{j, i}}\Bigg) \\
+        &= \sum_{j = 1}^n \frac{\mathbf{\pi}_j\alpha}{|V|} + \sum_{j = 1}^n \mathbf{\pi}_j(1 - \alpha)\mathbf{P}_{RW_{j, i}} \\
+        &= \frac{\alpha}{|V|} + (1 - \alpha)\sum_{(j, i) \in E} \frac{\mathbf{\pi}_j}{d_i^{in}}
+\end{align*}
+Overall, it is possible to observe that increasing $\displaystyle \alpha$ accelerates convergence, although the resulting scores will be closer to a uniform distribution.
 
 \end{document}
