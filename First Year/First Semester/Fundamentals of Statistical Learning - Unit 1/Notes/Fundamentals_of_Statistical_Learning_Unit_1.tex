@@ -2088,7 +2088,7 @@ Therefore, the estimated probability density function will be given by
 
 \chapter{Statistical inference}
 \section{The purpose of statistical inference}
-Assuming information about a (non-)parametric model $\displaystyle X \sim F_X$ is acquired as a random independent and identically distributed sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$, the goal of statistical inference is to learn population features or parameters from data. \newline
+Assuming information about a (non-)parametric model $\displaystyle X \sim F_X$ is acquired as a random independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, the goal of statistical inference is to learn population features or parameters from data. \newline
 Common inference paradigms include frequentist inference, where a fixed unknown parameter is learned using a random procedure based on the sampling distribution of an estimator, or Bayesian inference, which focuses on analysing and updating the posterior distribution of an unknown random parameter starting from a prior belief. \newline
 Overall, statistical inference can be conducted using two main types of models:
 \begin{enumerate}
@@ -2097,11 +2097,11 @@ Overall, statistical inference can be conducted using two main types of models:
     However, if the assumptions are wrong, using a parametric model results in questionable results that are incorrect or miss important information.
 \end{enumerate}
 \section{Estimating a distribution}
-When learning a cumulative distribution function $\displaystyle F_X(x) = \mathbb{P}(X \leq x)$ from an independent and identically distributed sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$, a model can follow two possible strategies. \newline
+When learning a cumulative distribution function $\displaystyle F_X(x) = \mathbb{P}(X \leq x)$ from an independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, a model can follow two possible strategies. \newline
 In fact, this task can be posed as a pointwise problem, where the model fixes a point $\displaystyle x_0 \in \mathbb{R}$ and estimates the parameter $\displaystyle \theta^{(0)} = F_X(x_0)$, or as a uniform problem, where the model aims to learn a curve $\displaystyle \theta = F_X(x)$ from the space of all candidate cumulative distribution functions.
 \section{Point estimation}
-Point estimation aims to produce a single ``best guess'' of a population quantity using an independent and identically distributed sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$. \newline
-In general, a point estimator $\displaystyle \hat{\theta}_n = \hat{\theta}(\mathbf{X}_n)$ is a function of the random sample: before observing data, an estimator acts as a random variable with distribution $\displaystyle G_n$ and, after observing a realization $\displaystyle \mathbf{x}_n = \{x_1, \dots, x_n\}$ of the sample, the quantity $\displaystyle \hat{\theta}_n(\mathbf{x}_n)$ represents a point estimate of the target quantity. \newline
+Point estimation aims to produce a single ``best guess'' of a population quantity $\displaystyle \theta \in \Theta$ using an independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim F_X$. \newline
+In general, a point estimator $\displaystyle \hat{\theta}_n = \hat{\theta}(\mathcal{D}_n)$ is a function of the random sample: before observing data, an estimator acts as a random variable with distribution $\displaystyle G_n$ and, after observing a realization $\displaystyle \mathcal{D}_n = \{x_1, \dots, x_n\}$ of the sample, the quantity $\displaystyle \hat{\theta}_n(\mathcal{D}_n)$ represents a point estimate of the target quantity. \newline
 In particular, a point estimator is characterized by a bias, which measures how far the average estimate falls from the target quantity, and a standard error, which measures random sampling variability, that are defined as
 \[bias(\hat{\theta}_n) = \theta - \mathbb{E}(\hat{\theta}_n) \quad\quad\quad se(\hat{\theta}_n) = \sqrt{\mathbb{V}(\hat{\theta}_n)}\]
 Furthermore, since $\displaystyle \hat{\theta}_n \sim G_n$ is a function of an independent and identically distributed sample, it is possible to compute its mean and variance using the following approach:
@@ -2137,19 +2137,19 @@ Overall, an estimator is said to be unbiased if $\displaystyle bias(\hat{\theta}
 \noindent In particular, an estimator is said to be ``risk consistent'' if $\displaystyle R_{\theta}(\hat{\theta}_n) \to 0$ as $\displaystyle n \to +\infty$, which also implies that the estimator converges in probability to the true parameter $\displaystyle \theta$. \newline
 Moreover, an estimator is said to be ``asymptotically normal'' if
 \[\frac{\hat{\theta}_n - \theta}{se(\hat{\theta}_n)} \rightsquigarrow \mathcal{N}(0, 1)\]
-\subsection{Using point estimation to estimate a distribution}
-One of the main applications of point estimation consists of estimating a cumulative distribution function $\displaystyle F_X$ starting from an independent and identically distributed sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$. \newline
+\subsection{Using point estimation to learn a distribution}
+One of the main applications of point estimation consists of estimating a cumulative distribution function $\displaystyle F_X$ starting from an independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$. \newline
 In general, the empirical cumulative distribution function $\displaystyle \hat{F}_n$ is formally defined as a cumulative distribution function that places equal mass for each data point in the sample, meaning that
-\[\hat{F}_n(x) = \frac{1}{n}\sum_{i = 1}^n \mathbb{I}(X_i \leq x) \text{, where $\mathbb{I}(X_i \leq x) \sim Ber(F_X(x)) \text{ } \forall X_i \in \mathbf{X}_n$.}\]
+\[\hat{F}_n(x) = \frac{1}{n}\sum_{i = 1}^n \mathbb{I}(X_i \leq x) \text{, where $\mathbb{I}(X_i \leq x) \sim Ber(F_X(x)) \text{ } \forall X_i \in \mathcal{D}_n$.}\]
 When considering the pointwise formulation of the problem, the model aims to learn a single parameter
 \[\hat{\theta}_n^{(0)} = \hat{F}_n(x_0) = \frac{1}{n}\sum_{i = 1}^n \mathbb{I}(X_i \leq x_0) \in [0, 1] = \Theta\]
 It is possible to observe that, by its definition, an empirical cumulative distribution function is an unbiased estimator because
-\[\mathbb{E}(\hat{\theta}_n^{(0)}) \stackrel{\text{IID}}{=} \frac{n\mathbb{E}(\mathbb{I}(X \leq x))}{n} \stackrel{\mathbb{I}(X \leq x_0) \sim Ber(F_X(x_0))}{=} F_X(x_0) = \theta^{(0)} \Rightarrow bias(\hat{\theta}_n^{(0)}) = 0\]
+\[\mathbb{E}(\hat{\theta}_n^{(0)}) \stackrel{\text{IID}}{=} \frac{n\mathbb{E}(\mathbb{I}(X \leq x_0))}{n} \stackrel{\mathbb{I}(X \leq x_0) \sim Ber(F_X(x_0))}{=} F_X(x_0) = \theta^{(0)} \Rightarrow bias(\hat{\theta}_n^{(0)}) = 0\]
 For this reason, the empirical cumulative distribution function is consistent in squared loss because, using the bias-variance decomposition, one has
 \begin{align*}
     R_{\theta}(\hat{\theta}_n^{(0)}) = \mathbb{E}((\hat{\theta}_n^{(0)} - \theta)^2)
         &= \mathbb{V}(\hat{\theta}_n^{(0)}) + bias^2(\hat{\theta}_n^{(0)}) \\
-        &= \frac{n\mathbb{V}(\mathbb{I}(X \leq x_0))}{n^2} = \frac{F_X(x_0)(1 - F_X(x_0))}{n} \xrightarrow{n \to +\infty} 0
+        &= \frac{n\mathbb{V}(\mathbb{I}(X \leq x_0))}{n^2} = \frac{F_X(x_0)(1 - F_X(x_0))}{n} \leq \frac{1}{4n} \xrightarrow{n \to +\infty} 0
 \end{align*}
 Moreover, the pointwise estimator converges in probability to the true parameter because, for any threshold $\displaystyle t > 0$, one has
 \[\mathbb{P}(|\hat{F}_n(x_0) - F_X(x_0)| > t) \stackrel{\text{Chebyshev}}{\leq} \frac{\hat{F}_n(x_0)(1 - \hat{F}_n(x_0))}{nt^2} \stackrel{\text{Hoeffding}}{\leq} 2e^{-2nt^2}\]
@@ -2165,30 +2165,68 @@ This theorem implies that a discrete distribution is able to learn any distribut
     \caption{Learning a distribution using the empirical cumulative distribution function.}
     \label{fig:learn_ecdf}
 \end{figure}
-\noindent A quantitative interpretation of the Glivenko-Cantelli property is provided by the Dvoretzy-Kiefer-Wolfowitz inequality, which ensures that, for any threshold $\displaystyle t > 0$, one has
+\noindent A quantitative interpretation of the Glivenko-Cantelli property is provided by the Dvoretzky-Kiefer-Wolfowitz inequality, which ensures that, for any threshold $\displaystyle t > 0$, one has
 \[\mathbb{P}\Bigg(\sup_{x \in \mathbb{R}} |\hat{F}_n(x) - F_X(x)| > t\Bigg) \leq 2e^{-2nt^2} \text{ uniformly over $F_X$.}\]
 \section{Set estimation}
-Generally speaking, a set estimator for a vector parameter $\displaystyle \mathbf{\theta} \in \Theta \subseteq \mathbb{R}^k$ is a random set $\displaystyle C_n(\mathbf{X}_n) \subseteq \mathbb{R}^k$ that is a computed from a random sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\}$. \newline
-In particular, an interval estimator for a scalar parameter $\displaystyle \theta \in \mathbb{R}$ provides a range of plausible values using an interval that is bounded by functions of the data, meaning that
-\[C_n(\mathbf{X}_n) = [L(\mathbf{X}_n), U(\mathbf{X}_n)] \text{, with $L(\mathbf{X}_n) \leq U(\mathbf{X}_n)$ almost surely.}\]
-Since an ideal set estimator is small and contains the true parameter $\displaystyle \theta$, risk analysis is often conducted using one of the following loss functions:
-\[\mathcal{L}(\theta, C_n) = h(\text{vol}(C_n)) - \mathbb{I}(\theta \in C_n) \text{ or } \mathcal{L}(\theta, C_n) = h(\text{vol}(C_n)) + dist(\theta, C_n)\]
-Given an independent and identically distributed random sample $\displaystyle \mathbf{X}_n = \{X_1, \dots, X_n\} \sim F_X$, a confidence interval with coverage level $\displaystyle (1 - \alpha)$ is a random set $\displaystyle C_n(\alpha) = [L(\mathbf{X}_n), U(\mathbf{X}_n)]$ such that
+Set estimation aims to provide a set of plausible values for a population quantity $\displaystyle \theta \in \Theta$ from an independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim F_X$. \newline
+For instance, a confidence set with coverage level $\displaystyle (1 - \alpha)$ is a random set $\displaystyle C_n(\alpha)$ such that
 \[\mathbb{P}_{F_X}(\theta \in C_n(\alpha)) \ge 1 - \alpha \text{ uniformly over $\theta$.}\]
-In the context of frequentist inference, a confidence interval can be interpreted as a probability statement on the random procedure $\displaystyle C_n(\alpha)$ used to capture $\displaystyle \theta$ because, by repeating this procedure, the sequence of realizations of $\displaystyle C_n(\alpha)$ will contain $\displaystyle \theta$ at least $\displaystyle (1 - \alpha)$ of the time.
-\begin{examplebox}[Asymptotic pivoting]
-    Assuming an estimator $\displaystyle \hat{\theta}_n$ is asymptotically normal, meaning that $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, se^2(\hat{\theta}_n))$, define the quantity
-    \[z_{\frac{\alpha}{2}} = -Q_{\mathcal{N}}\bigg(\frac{\alpha}{2}\bigg) = Q_{\mathcal{N}}\bigg(1 - \frac{\alpha}{2}\bigg)\]
-    Standardizing the distribution allows to define a random variable whose distribution actually does not depend on $\displaystyle \theta$ because
-    \[Z = \frac{\hat{\theta}_n - \theta}{se(\hat{\theta}_n)} \stackrel{.}{\sim} \mathcal{N}(0, 1) \Rightarrow \mathbb{P}(|Z| \leq z_{\frac{\alpha}{2}}) = 1 - \alpha\]
-    Therefore, one can build a confidence interval by considering
+In the context of frequentist inference, a confidence set can be interpreted as a probability statement on the random procedure $\displaystyle C_n(\alpha)$ used to capture $\displaystyle \theta$ because, by repeating this procedure, the sequence of realizations of $\displaystyle C_n(\alpha)$ will contain $\displaystyle \theta$ at least $\displaystyle (1 - \alpha)$ of the time. \newline
+If $\displaystyle \theta \in \mathbb{R}$, it is possible to define a confidence interval with nominal level $\displaystyle (1 - \alpha)$ as a random set
+\[C_n(\alpha) = [L(\mathcal{D}_n), U(\mathcal{D}_n)] \text{, with $L(\mathcal{D}_n) \leq U(\mathcal{D}_n)$ almost surely.}\]
+In particular, a confidence interval is said to be ``honest'' if
+\[\mathbb{P}_{F_X}(\theta \in C_n(\alpha)) \ge 1 - \alpha \text{ uniformly over $\theta$ even for finite samples.}\]
+Assuming a point estimator $\displaystyle \hat{\theta}_n$ is asymptotically normal, meaning that $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, \hat{se}^2(\hat{\theta}_n))$, the studentized formulation of the central limit theorem allows to construct an asymptotic confidence interval for $\displaystyle \theta$ of type
+\[C_n^{(\mathcal{N})}(\alpha) = [\hat{\theta}_n - z_{\frac{\alpha}{2}}\hat{se}(\hat{\theta}_n), \hat{\theta}_n + z_{\frac{\alpha}{2}}\hat{se}(\hat{\theta}_n)]\]
+However, convergence of the coverage probability may not be uniform across all possible values of $\displaystyle \theta$.
+\begin{examplebox}[Constructing confidence intervals using asymptotic pivoting]
+    Suppose you want to estimate a parameter $\displaystyle \theta$ using an asymptotically normal point estimator
+    \[Z = \frac{\hat{\theta}_n - \theta}{\hat{se}(\hat{\theta}_n)} \stackrel{.}{\sim} \mathcal{N}(0, 1) \Rightarrow \mathbb{P}(|Z| \leq z_{1 - \frac{\alpha}{2}}) = 1 - \alpha\]
+    The studentized formulation of the central limit theorem allows to state that
     \begin{align*}
         1 - \alpha
-            &\stackrel{.}{\approx} \mathbb{P}\Bigg(\Bigg|\frac{\hat{\theta}_n - \theta}{se(\hat{\theta}_n)}\Bigg| \leq z_{\frac{\alpha}{2}}\Bigg) \\
-            &= \mathbb{P}(-\hat{\theta}_n - z_{\frac{\alpha}{2}}se(\hat{\theta}_n) \leq - \theta \leq -\hat{\theta}_n + z_{\frac{\alpha}{2}}se(\hat{\theta}_n)) \\
-            &= \mathbb{P}(\hat{\theta}_n - z_{\frac{\alpha}{2}}se(\hat{\theta}_n) \leq \theta \leq \hat{\theta}_n + z_{\frac{\alpha}{2}}se(\hat{\theta}_n))
+            &\stackrel{.}{\approx} \mathbb{P}\Bigg(\Bigg|\frac{\hat{\theta}_n - \theta}{\hat{se}(\hat{\theta}_n)}\Bigg| \leq z_{1 - \frac{\alpha}{2}}\Bigg) \\
+            &= \mathbb{P}(-\hat{\theta}_n - z_{1 - \frac{\alpha}{2}}\hat{se}(\hat{\theta}_n) \leq - \theta \leq -\hat{\theta}_n + z_{1 - \frac{\alpha}{2}}\hat{se}(\hat{\theta}_n)) \\
+            &= \mathbb{P}(\hat{\theta}_n - z_{1 - \frac{\alpha}{2}}\hat{se}(\hat{\theta}_n) \leq \theta \leq \hat{\theta}_n + z_{1 - \frac{\alpha}{2}}\hat{se}(\hat{\theta}_n))
     \end{align*}
-    This result suggests that the random set $\displaystyle C_n(\alpha) = [\hat{\theta}_n - z_{\frac{\alpha}{2}}se(\hat{\theta}_n), \hat{\theta}_n + z_{\frac{\alpha}{2}}se(\hat{\theta}_n)]$ can serve as an approximate $\displaystyle (1 - \alpha)$ confidence interval for $\displaystyle \theta$, but only asymptotically.
+    Therefore, the random set $\displaystyle C_n(\alpha) = [\hat{\theta}_n - z_{1 - \frac{\alpha}{2}}\hat{se}(\hat{\theta}_n), \hat{\theta}_n + z_{1 - \frac{\alpha}{2}}\hat{se}(\hat{\theta}_n)]$ is asymptotically a $\displaystyle (1 - \alpha)$ confidence interval, although it only works for large samples and not uniformly over $\displaystyle \theta$.
 \end{examplebox}
+\noindent For a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim F_X$, it is possible to construct a confidence interval for their sample mean $\displaystyle \overline{X}_n$ using concentration inequalities. \newline
+Assuming each random variable has finite mean $\displaystyle \mu$ and finite variance $\displaystyle \sigma^2$, it is possible to exploit Chebyshev's inequality to construct an exact confidence interval for $\displaystyle \overline{X}_n$ of type
+\[C_n^{(C)}(\alpha) = \Bigg[\overline{X}_n - \frac{\sigma}{\sqrt{n\alpha}}, \overline{X}_n + \frac{\sigma}{\sqrt{n\alpha}}\Bigg]\]
+Alternatively, if each random variable is (almost surely) bounded in the interval $\displaystyle [a, b]$, it is possible to use Hoeffding's inequality to construct an exact confidence interval for $\displaystyle \overline{X}_n$ of type
+\[C_n^{(H)}(\alpha) = \Bigg[\overline{X}_n - (b - a)\sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}, \overline{X}_n + (b - a)\sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}\Bigg]\]
+\begin{examplebox}[Exact confidence intervals for a sequence of Bernoulli random variables]
+    The sample mean of a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim Ber(p)$ satisfies
+    \[\mathbb{P}(|\overline{X}_n - p| > t) \stackrel{\text{Chebyshev}}{\leq} \frac{p(1 - p)}{nt^2} \leq \frac{1}{4nt^2} \stackrel{\text{Hoeffding}}{\leq} 2e^{-2nt^2}\]
+    It is possible to find the radius of an exact confidence interval by setting
+    \[\alpha = \frac{1}{4nt^2} \Leftrightarrow t_{\alpha}^{(C)} = \frac{1}{2\sqrt{n\alpha}} \text{ or } \alpha = 2e^{-2nt^2} \Leftrightarrow t_{\alpha}^{(H)} = \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}\]
+\end{examplebox}
+\subsection{Using set estimation to learn a distribution}
+Set estimation is often used to estimate a set of possible cumulative distribution functions using the empirical cumulative distribution function $\displaystyle \hat{F}_n$ starting from an independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$. \newline
+When considering the pointwise formulation of the problem, it is possible to construct an asymptotic or exact confidence interval for $\displaystyle \theta^{(0)} = F_X(x_0)$ by setting
+\begin{align*}
+    C_n^{(\mathcal{N})}(\alpha) &= \Bigg[\hat{\theta}_n^{(0)} - z_{\frac{\alpha}{2}}\sqrt{\frac{\hat{\theta}_n^{(0)}(1 - \hat{\theta}_n^{(0)})}{n}}, \hat{\theta}_n^{(0)} + z_{\frac{\alpha}{2}}\sqrt{\frac{\hat{\theta}_n^{(0)}(1 - \hat{\theta}_n^{(0)})}{n}}\Bigg] \\
+    C_n^{(H)}(\alpha) &= \Bigg[\hat{\theta}_n^{(0)} - \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}, \hat{\theta}_n^{(0)} + \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}\Bigg]
+\end{align*}
+When considering the uniform formulation of the problem, it is possible to find a confidence band for the entire curve $\displaystyle \theta = F_X(x)$ using the Dvoretzky-Kiefer-Wofolwitz as follows:
+\[\mathbb{P}\Bigg(\sup_{x \in \mathbb{R}} |\hat{F}_n(x) - F_X(x)| \leq t\Bigg) > 1 - \alpha \Leftrightarrow \alpha = 2e^{-2nt^2} \Leftrightarrow t_{\alpha} = \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}\]
+In fact, it is possible to construct a confidence interval such that
+\[\mathbb{P}(L(x) \leq F_X(x) \leq U(x) \text{ } \forall x \in \mathbb{R}) > 1 - \alpha \text{, with } \begin{cases}
+    L(x) = \max\{0, \hat{F}_n(x) - t_{\alpha}\} \\
+    U(x) = \min\{1, \hat{F}_n(x) + t_{\alpha}\} \\
+\end{cases}\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/ecdf_confidence_bands.png}
+    \caption{Confidence bands for an empirical cumulative distribution function.}
+    \label{fig:ecdf_confidence}
+\end{figure}
+\noindent Confidence bands for a cumulative distribution functions are often built using a grid of points $\displaystyle x_1, \dots, x_K$ with target values $\displaystyle \theta_j = F_X(x_j)$ in order to achieve simultaneous coverage, meaning that
+\[\mathbb{P}(\theta_j \in C_j(\alpha) \text{ } \forall j \in \{1, \dots, K\}) \ge 1 - \alpha\]
+However, evaluating multiple intervals increases the chance that at least one estimator misses the target value. \newline
+For this reason, the Bonferroni correction allows to set each interval's miscoverage probability to at most $\frac{\alpha}{K}$ in order to bound the probability that at least one interval does not capture the target parameter as follows:
+\[\mathbb{P}(\theta_j \in C_j(\alpha) \text{ for some } j) = \mathbb{P}\Bigg(\bigcup_{j = 1}^K \{\theta_j \in C_j(\alpha)\}\Bigg) \stackrel{\text{Boole}}{\leq} \sum_{j = 1}^K \mathbb{P}(\theta_j \in C_j(\alpha)) \leq \sum_{j = 1}^K \frac{\alpha}{K} = \alpha\]
+Overall, the Bonferroni correction approach is straightforward but more limited in application because, when estimating a cumulative distribution function, it tends to construct very large confidence intervals.
 
 \end{document}
