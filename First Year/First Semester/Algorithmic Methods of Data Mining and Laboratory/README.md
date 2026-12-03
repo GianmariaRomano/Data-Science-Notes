@@ -50,6 +50,7 @@
 | November 26 | Dijkstra's algorithm and introduction to (minimum) spanning trees. |
 | November 30 | Finding minimum spanning trees in weighted graphs. |
 | December 1 | Node centrality metrics and the PageRank algorithm. |
+| December 3 | Karger's algorithm for the minimum cut problem. |
 
 </details>
 
