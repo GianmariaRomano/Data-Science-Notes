@@ -56,6 +56,7 @@
 | November 26 | The configuration model: Chung-Lu, Molloy-Reed, Monte Carlo Markov Chains. |
 | November 27 | Sequence models. |
 | November 30 | Transformers. |
+| December 3 | Community detection algorithms. |
 
 </details>
 
