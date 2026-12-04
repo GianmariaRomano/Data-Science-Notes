@@ -52,6 +52,7 @@
 | November 27 | Introduction to set estimation via confidence intervals. |
 | December 2 | Confidence intervals. |
 | December 3 | Statistical functionals, Monte Carlo estimation and non-parametric bootstrapping. |
+| December 4 | Bootstrapping methods for confidence intervals. |
 
 </details>
 
