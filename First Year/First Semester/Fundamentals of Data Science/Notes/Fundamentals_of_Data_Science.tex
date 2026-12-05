@@ -1298,6 +1298,47 @@ However, since standard key-value caching becomes memory consuming for large seq
     \label{fig:kv_caching}
 \end{figure}
 
+\chapter{Transfer learning}
+\section{Domain adaptation}
+Adapting a pre-trained model to a new problem requires adapting the data domain, which describes the distribution of input data, from the source task, which represents what the model initially learned, to a new target task. \newline
+In particular, domain adaptation can follow a zero-shot setup, where the model is provided with instructions and class labels only, or a one-shot or few-shot setup, where the model is given a small number of labelled examples for each class.
+\begin{examplebox}[Domain adaptation in image recognition]
+    An image recognition model can be trained on labelled digits from the MNIST Handwriting Dataset and later evaluated in the UCI Optical Digits Handwriting Collection.
+\end{examplebox}
+\noindent Overall, pre-training a model focuses on extracting features, which represent numerical descriptions of an input, that can be reused to help the target head work on a new task starting from previously learned patterns.
+\section{Model adaptation}
+After a model has learned useful representations, it can be adapted to a new task in several ways. \newline
+For instance, freezing a model keeps the feature extractor's weights fixed and only trains the new output layer, making this approach useful to assess what information the source task makes available, whereas full fine-tuning allows to train both the pre-trained feature extractor and the new output layer. \newline
+When working with large model, low-rank adaptation keeps the original layer weights frozen and focuses on training a bottleneck branch whose output is added to the original layer output.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\linewidth]{images/lora.png}
+    \caption{The low-rank adaptation mechanism.}
+    \label{fig:lora}
+\end{figure}
+\noindent Moreover, it is also possible to inspect or steer the internal layers of a model. \newline
+In fact, the logit lens technique projects intermediate hidden states to analyse how the model's predictions change across layers, whereas the activation steering method adds a learned direction vector to shift the model's behaviour without retraining its weights.
+\begin{examplebox}[Knowledge distillation and prompting]
+    Knowledge distillation is a machine learning technique in which a teacher model produces soft probability targets over classes that a smaller student model can generalize across held-out data. \newline
+    On the other hand, prompting is a machine learning technique in which a fixed model works using instructions or visual cues while keeping its backbone frozen.
+\end{examplebox}
+\section{Data and pipeline adaptation}
+Whenever a prediction task remains unchanged during transfer learning, domain adaptation can map target data towards the source style or translate source examples into the target size. \newline
+Alternatively, if paired examples are not available, it is possible to opt for unpaired domain adaptation, which consists of pairing a style translator with a discriminator that is trained to distinguish between real and translated samples.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/data_adaptation.png}
+    \caption{Common data adaptation approaches.}
+    \label{fig:data_adaptation}
+\end{figure}
+\noindent Additional data adaptation methods include synthetic data generation, where a generator can sample variations from a specific class to create new training samples, and learned losses or optimizers, which measure similarities between reconstructions and targets. \newline
+Furthermore, pipeline adaptation methods include in-context learning, where the model adapts to a new task using examples from the current context, or meta-learning, where the model ``learns to learn'' rules to adapt to new tasks.
+\begin{examplebox}[Arbitrary labels in context]
+    A sentiment analysis model with frozen weights uses two arbitrary symbols $\displaystyle A$ and $\displaystyle B$ to classify the overall sentiment of an input. \newline
+    Assuming the examples ``Excellent phone $\displaystyle \to A$'' and ``Awful cable $\displaystyle \to B$'' are provided, the query ``I love it'' will point towards class label $\displaystyle A$. \newline
+    By contrast, if the labels for the two examples are swapped, the query will instead point towards class label $\displaystyle B$.
+\end{examplebox}
+
 \part{Network Science}
 
 \chapter{Understanding networks}
@@ -1374,7 +1415,7 @@ It is possible to represent the connections in a network using an adjacency matr
     ]
     g_from_matrix = ig.Graph.Adjacency(adj_matrix, mode=ig.ADJ_UNDIRECTED)
 \end{lstlisting}
-\noindent Additionally, by considering at the definition of an adjacency matrix, it is possible to state that a graph $\displaystyle G = (V, E)$ is undirected if and only if its adjacency matrix is symmetric, meaning that $\displaystyle A^T = A$.
+\noindent Additionally, by considering at the definition of an adjacency matrix, it is possible to state that a graph $\displaystyle G = (V, E)$ is undirected only if its adjacency matrix is symmetric, meaning that $\displaystyle A^T = A$.
 \subsection{Visualizing a network using an adjacency list}
 It is possible to summarize the connections in a network using an adjacency list that, for each vertex in the graph, stores a list of its direct neighbours.
 \begin{lstlisting}[
@@ -1392,7 +1433,7 @@ It is possible to summarize the connections in a network using an adjacency list
         [3, 4]
     ]
 \end{lstlisting}
-\noindent It should be noticed that adjacency lists are not compatible with the \texttt{igraph} library, meaning that a conversion into an edge list or an adjacency matrix is required in order to plot a graph.
+\noindent However, adjacency lists are not compatible with the \texttt{igraph} library, meaning that a conversion into an edge list or an adjacency matrix is required in order to plot the corresponding network.
 \section{Neighbourhoods and subgraphs}
 On a graph $\displaystyle G = (V, E)$, an adjacent vertex of a node $\displaystyle v \in V$ is any vertex that is connected to $\displaystyle v$ by an edge in the graph. \newline
 In particular, the neighbourhood of a vertex $\displaystyle v$ is a subgraph composed of all the vertices adjacent to $\displaystyle v$, sometimes including $\displaystyle v$ as well, and all the edges connecting these nodes.
@@ -1426,14 +1467,14 @@ The degree of a node denotes the number of connections that are incident to it.
     \item If $\displaystyle G = (V, E)$ is an undirected graph, the degree of a node is simply defined as
     \[k_i = \sum_j A_{ij} \text{, with } \sum_i k_i = 2|E|\]
     For this reason, the mean degree in an undirected network will be given by
-    \[\overline{k} = \frac{1}{|V|}\sum_i k_i = \frac{2|E|}{|V|}\]
+    \[\langle k \rangle = \frac{1}{|V|}\sum_i k_i = \frac{2|E|}{|V|}\]
     \item If $\displaystyle G = (V, E)$ is a directed graph, it is necessary to make a distinction between a node's in-degree, which denotes the number of incoming connections, and its out-degree, which denotes the number of outgoing connections.
     \begin{align*}
         k_i^{in} &= \sum_j A_{ji} \text{ and } k_i^{out} = \sum_j A_{ij} \text{, with } \sum_i k_i^{in} = \sum_i k_i^{out} = |E| \\
         k_i^{tot} &= k_i^{in} + k_i^{out} \text{, with } \sum_i k_i^{tot} = 2|E|
     \end{align*}
     Therefore, the mean degree in a directed network will be given by
-    \[\overline{k^{in}} = \frac{1}{|V|}\sum_i k_i^{in} = \frac{|E|}{|V|} = \frac{1}{|V|}\sum_i k_i^{out} = \overline{k^{out}}\]
+    \[\langle k^{in} \rangle = \frac{1}{|V|}\sum_i k_i^{in} = \frac{|E|}{|V|} = \frac{1}{|V|}\sum_i k_i^{out} = \langle k^{out} \rangle\]
 \end{itemize}
 \section{Weighted networks}
 A weighted network is defined as a graph $\displaystyle G = (V, E, w)$, where the function $\displaystyle w: E \to \mathbb{R}^+$ assigns a (positive) weight to each edge in the network.
@@ -1772,5 +1813,90 @@ In particular, if the resulting graph $\displaystyle G_{t + 1}$ does not satisfy
     \label{fig:mcmc}
 \end{figure}
 \noindent Since this technique incrementally randomizes connections while preserving the desired degree sequence, it is possible to prove empirically that the algorithm creates a network that is independent from the starting graph after about $\displaystyle 20|E|$ edge swaps, after which new consecutive swaps can be made about every $\displaystyle 2|E|$ steps.
+
+\chapter{Community detection}
+\section{The purpose of community detection}
+Given a network $\displaystyle G = (V, E)$, community detection aims to partition $\displaystyle V$ into $\displaystyle k$ groups such that nodes within the same community are densely connected to each other but sparsely connected to nodes in other communities. \newline
+However, since community detection is an $\displaystyle \mathbf{NP}$-hard problem, most algorithms rely on heuristic rules aimed at maximizing the modularity function. \newline
+In fact, modularity measures the quality of a partition by comparing the fraction of edges within communities against the expected fraction of edges in a null model with the same degree sequence, meaning that
+\[Q = \frac{1}{2|E|}\sum_i\sum_j \Bigg(A_{ij} - \frac{k_ik_j}{2|E|}\Bigg)\delta(c_i, c_j) \text{, where } \delta(c_i, c_j) = \begin{cases}
+  1 &\quad\text{if $i$ and $j$ are in the same community} \\
+  0 &\quad\text{otherwise} \\
+\end{cases}\]
+\begin{examplebox}[Computing modularity for a toy network]
+    A community detection algorithm splits a network into two communities.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.25\linewidth]{images/bowtie_communities.png}
+        \caption{Example of communities in a network.}
+        \label{fig:bowtie_communities}
+    \end{figure}
+    \noindent Performing computations using the network's adjacency matrix and degree sequence results in a modularity of $\displaystyle Q \approx 0.357$.
+\end{examplebox}
+\noindent When considering random networks, the modularity score tends to be close to zero because random models do not have a fixed structure, although it is still possible to create accidental communities.
+\section{The Girvan-Newman algorithm}
+The Girvan-Newman algorithm is a divisive hierarchical method that repeatedly removes the edge with the highest edge betweenness, also recomputing betweenness for the remaining edges, splitting the network into nested components that are visually represented by a dendrogram.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\linewidth]{images/dendrogram_community_split.png}
+    \caption{Visualizing communities using a dendrogram.}
+    \label{fig:dendrogram_community_split}
+\end{figure}
+\noindent In particular, the Girvan-Newman algorithm returns the community partition that, according to the dendrogram, maximizes the modularity function.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.35\linewidth]{images/modularity_gn.png}
+    \caption{How modularity changes using the Girvan-Newman algorithm.}
+    \label{fig:modularity_gn}
+\end{figure}
+\section{The Louvain method}
+The Louvain method is an agglomerative heuristic rule that greedily optimizes modularity in two repeating phases. \newline
+In fact, the algorithm starts with a local moving phase, where each node starts in its own community and moves to the community that yields the maximum positive gain in modularity. \newline
+Next, an aggregation step builds a new network where the nodes represents the communities found during the previous step and the edges reflect connections between and within communities. \newline
+This algorithm goes on until modularity cannot be improved anymore.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/modularity_louvain.png}
+    \caption{Communities and modularity across different runs of the Louvain method.}
+    \label{fig:modularity_louvain}
+\end{figure}
+\subsection{The Ensemble Louvain method}
+Since the Louvain method depends on local greedy choices, different runs on the same network can produce different partitions. \newline
+For this reason, the Ensemble Louvain method runs the algorithm multiple times and aggregates the resulting partitions to obtain a more stable structure. \newline
+Overall, the results of the Ensemble Louvain method can be summarized using a co-membership matrix, which reports the number of times a pair of nodes is assigned to the same community during the various runs, or a denoising matrix, where each entry of the co-membership matrix is set to $1$ only if it meets a chosen threshold.
+\section{The label propagation algorithm}
+The label propagation algorithm initializes every node with a unique community label and iteratively updates each node's label to the most frequent label among its neighbours, breaking eventual ties at random, until every node has a label shared by the majority of its neighbours. \newline
+In particular, this algorithm treats modularity as a sum over communities: if $L_c$ denotes the number of edges internal to community $c$ and $K_c$ represents the sum of degrees for the nodes in $c$, then
+\[Q = \sum_c \Bigg(\frac{L_c}{|E|} - \Bigg(\frac{K_c}{2|E|}\Bigg)^2\Bigg)\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/modularity_lp.png}
+    \caption{Communities and modularity across different runs of the label propagation algorithm.}
+    \label{fig:modularity_lp}
+\end{figure}
+\section{Limitations of the modularity maximization approach}
+In general, modularity maximization suffers from a "resolution limit" because it tends to create communities of size roughly $\displaystyle \sqrt{|E|}$, splitting larger communities in small networks and merging smaller communities in large networks. \newline
+For this reason, it is possible to adjust modularity using a resolution parameter $\displaystyle \lambda > 0$ such that
+$$Q(\lambda) = \sum_c \Bigg(\frac{L_c}{|E|} - \lambda\Bigg(\frac{K_c}{2|E|}\Bigg)^2\Bigg)$$
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/modularity_resolution.png}
+    \caption{How modularity changes depending on the resolution parameter.}
+    \label{fig:resolution}
+\end{figure}
+\noindent Another problem arises from the degeneracy of the modularity landscape, which contains many distinct partitions with modularity values close to the global maximum, hindering optimization. \newline
+For this reason, alternative community detection algorithms include:
+\begin{itemize}
+    \item \textbf{Infomap: }Minimize the map equation to find a compact description of a random walk.
+    \item \textbf{Stochastic block models: }Maximize network modularity under probabilistic assumptions.
+    \item \textbf{Stability algorithms: }Track how long a random walker stays within candidate communities across time scales.
+\end{itemize}
+Overall, no community detection algorithm is universally superior across the various possible tasks.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/algorithm_comparisons.png}
+    \caption{Different community detection algorithms on the ``Zachary Karate Club'' network.}
+    \label{fig:community_algos}
+\end{figure}
 
 \end{document}

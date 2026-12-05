@@ -198,8 +198,8 @@ According to this definition, a probability measure function $\displaystyle \mat
     \[F(x) = \prod_{i = 1}^d (x - a_i) \text{ and } G(x) = \sum_{i = 1}^d c_ix^i\]
     A simple way of checking whether $\displaystyle F(x) \equiv G(x)$ involves expanding $\displaystyle F(x)$ into its canonical form and compare the resulting coefficient with those of $\displaystyle G(x)$, although this algorithm would require performing $\displaystyle \Theta(d^2)$ operations. \newline
     Knowing that, for any randomly chosen point $\displaystyle x_0$, evaluating $\displaystyle F(x_0)$ and $\displaystyle G(x_0)$ requires $\displaystyle O(d)$ time, it is possible to cut down complexity using a randomized algorithm:
+    \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \caption{Randomized Algorithm for Polynomial Identities.}
         \KwData{$\displaystyle F(x), G(x)$}
         \KwResult{Whether $\displaystyle F(x) \equiv G(x)$.}
 
@@ -243,10 +243,10 @@ Boole's inequality states that, for every sequence of events $\displaystyle \{A_
 \noindent As a consequence to Boole's inequality, Bonferroni's inequality states that, for every sequence of events $\displaystyle \{A_1, \dots, A_n\}$, it must be the case that
 \[\mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg) \ge \sum_{i = 1}^n \mathbb{P}(A_i) - (n - 1)\]
 \begin{proofbox}
-    Reformulate the joint probability of the events using De Mrogan's laws.
+    Reformulate the joint probability of the events using De Morgan's laws.
     \begin{align*}
         \mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg)
-            &= 1 - \mathbb{P}\Bigg(\Bigg(\bigcap_{i = 1}^n A_i\Bigg)^C\Bigg) = \stackrel{\text{De Morgan}}{=} 1 - \mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i^C\Bigg) \\
+            &= 1 - \mathbb{P}\Bigg(\Bigg(\bigcap_{i = 1}^n A_i\Bigg)^C\Bigg) \stackrel{\text{De Morgan}}{=} 1 - \mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i^C\Bigg) \\
             &\stackrel{\text{Boole}}{\ge} 1 - \sum_{i = 1}^n \mathbb{P}(A_i^C) = 1 - \sum_{i = 1}^n (1 - \mathbb{P}(A_i)) \\
             &= 1 - \Bigg(\sum_{i = 1}^n 1 - \sum_{i = 1}^n \mathbb{P}(A_i)\Bigg) = \sum_{i = 1}^n \mathbb{P}(A_i) - (n - 1)
     \end{align*}
@@ -2063,7 +2063,7 @@ Let $\displaystyle \mathbf{X} \in \mathbb{R}^p$ be a random vector and define $\
 Assuming a continuous random variable follows an unknown probability distribution, several strategies allow to learn this distribution starting from a data sample $\displaystyle \mathcal{D}_n = \{x_1, \dots, x_n\}$ and plotting its behaviour. \newline
 For instance, a model can learn the probability density function of the distribution using a histogram. \newline
 In fact, on a support $\displaystyle S_X$, a histogram makes use of $\displaystyle n$ bins $\displaystyle \{B_1, \dots, B_n\}$, each with a fixed size $\displaystyle h$, to estimate the probability density function within each bin as
-\[\hat{f}_X(x) = \frac{1}{n|B_j|}\sum_{i = 1}^n \mathbf{1}(x_i \in B_j) \text{, where } \mathbf{1}(x_i \in B_j) = \begin{cases}
+\[\hat{f}_X(x) = \frac{1}{n|B_j|}\sum_{i = 1}^n \mathbb{I}(x_i \in B_j) \text{, where } \mathbb{I}(x_i \in B_j) = \begin{cases}
     1 &\quad\text{if $x_i \in B_j$} \\
     0 &\quad\text{otherwise} \\
 \end{cases}\]
@@ -2086,7 +2086,7 @@ Therefore, the estimated probability density function will be given by
 \end{figure}
 \noindent However, it should be noticed that, when performed on a distribution with a bounded support, kernel density estimation often results in the loss of information as some mass is placed outside of the support of the distribution.
 
-\chapter{Statistical inference}
+\chapter{Non-parametric inference}
 \section{The purpose of statistical inference}
 Assuming information about a (non-)parametric model $\displaystyle X \sim F_X$ is acquired as a random independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, the goal of statistical inference is to learn population features or parameters from data. \newline
 Common inference paradigms include frequentist inference, where a fixed unknown parameter is learned using a random procedure based on the sampling distribution of an estimator, or Bayesian inference, which focuses on analysing and updating the posterior distribution of an unknown random parameter starting from a prior belief. \newline
@@ -2228,5 +2228,147 @@ However, evaluating multiple intervals increases the chance that at least one es
 For this reason, the Bonferroni correction allows to set each interval's miscoverage probability to at most $\frac{\alpha}{K}$ in order to bound the probability that at least one interval does not capture the target parameter as follows:
 \[\mathbb{P}(\theta_j \in C_j(\alpha) \text{ for some } j) = \mathbb{P}\Bigg(\bigcup_{j = 1}^K \{\theta_j \in C_j(\alpha)\}\Bigg) \stackrel{\text{Boole}}{\leq} \sum_{j = 1}^K \mathbb{P}(\theta_j \in C_j(\alpha)) \leq \sum_{j = 1}^K \frac{\alpha}{K} = \alpha\]
 Overall, the Bonferroni correction approach is straightforward but more limited in application because, when estimating a cumulative distribution function, it tends to construct very large confidence intervals.
+\section{Statistical functionals}
+A statistical functional is any transformation $\displaystyle \theta = g(F_X)$ that is used to estimate some feature of a data generating process $\displaystyle F_X$. \newline
+In particular, any functional of type $g_r(F_X) = \int r(x) \ dF_X(x)$ is said to be linear because
+\[g_r(c_1F_X + c_2G_X) = c_1g_r(F_X) + c_2g_r(G_X)\]
+In general, a linear functional $\displaystyle \theta = g_r(F_X)$ can be estimated using a ``plug-in estimator'' $\displaystyle \hat{\theta}_n = g_r(\hat{F}_n)$ such that
+\[\hat{\theta}_n = g_r(\hat{F}_n) = \int r(x) \ d\hat{F}_n(x) = \frac{1}{n}\sum_{i = 1}^n r(X_i) \text{, using a random sample $\mathcal{D}_n = \{X_1, \dots, X_n\}$.}\]
+\begin{examplebox}[Statistical functionals for mean and variance]
+    The linear functional $\mu = g_{\mu}(F_X) = \int x \ dF_X(x)$ can be estimated using the plug-in estimator
+    \[\hat{\mu}_n = g_{\mu}(\hat{F}_n) = \int x \ d\hat{F}_n(x) = \frac{1}{n}\sum_{i = 1}^n X_i = \overline{X}_n \Rightarrow se(\hat{\mu}_n) = \frac{\sigma^2}{\sqrt{n}} \rightsquigarrow \hat{se}(\hat{\mu}_n) = \frac{\hat{\sigma}}{\sqrt{n}}\]
+    Similarly, the functional $\sigma^2 = g_{\sigma}(F_X) = \int x^2 \ dF_X(x) - g_{\mu}^2(F_X)$ can be estimated using the plug-in estimator
+    \[\hat{\sigma}_n^2 = \int x^2 \ d\hat{F}_n(x) - g_{\mu}^2(\hat{F}_n) = \frac{1}{n}\sum_{i = 1}^n (X_i - \overline{X}_n)^2\]
+    This estimator for the variance happens to be biased because
+    \[\mathbb{E}(\hat{\sigma}_n^2) = \mathbb{E}(X^2) - (\mathbb{V}(\overline{X}_n) + \mathbb{E}^2(\overline{X}_n)) = \sigma^2 + \mu^2 - \frac{\sigma^2}{n} - \mu^2 = \Bigg(\frac{n - 1}{n}\Bigg)\sigma^2\]
+\end{examplebox}
+\noindent However, even though the Glivenko-Cantelli theorem and the Dvoretzky-Kiefer-Wolfowitz inequality ensure that the empirical cumulative distribution function $\displaystyle \hat{F}_n$ converges to the true distribution $\displaystyle F_X$, a plug-in estimator $\displaystyle \hat{\theta}_n = g(\hat{F}_n)$ will converge to the true statistical functional $\displaystyle \theta = g(F_X)$ only for certain choices of $\displaystyle g$.
+\begin{examplebox}[Density estimation]
+    It is possible to represent a probability density function using a statistical functional
+    \[\theta = g(F_X) = \frac{dF_X(x)}{dx} = f_X(x)\]
+    However, using a plug-in estimator $\displaystyle \hat{\theta}_n = g(\hat{F}_n)$ to estimate the probability density function will yield a poor approximation due to the discrete nature of the empirical cumulative distribution function.
+\end{examplebox}
+
+\chapter{Non-parametric bootstrapping}
+\section{Monte Carlo simulation methods}
+Many inference tasks revolve around summarizing a population quantity using the expectation of a random variable. \newline
+In general, for a random vector $\displaystyle \mathbf{X} \sim F_{\mathbf{X}}$ and a deterministic function $\displaystyle r$, the law of the lazy statistician allows to compute
+\[\mathbb{E}(r(\mathbf{X})) = \int r(\mathbf{x}) \ dF_{\mathbf{X}}(\mathbf{x})\]
+Since computing this quantity analytically or numerically tends to be unfeasible, it is possible to opt for a Monte Carlo approximation based on the law of large numbers. \newline
+In fact, given a sequence of independent copies of $\displaystyle \mathbf{X}$, a Monte Carlo method for estimating $\displaystyle \mathbb{E}(r(\mathbf{X}))$ is a numerical method based on the approximation
+\[\mathcal{I}_{\mathbf{X}}(r) = \mathbb{E}(r(\mathbf{X})) = \lim_{M \to +\infty} \frac{1}{M}\sum_{i = 1}^M r(\mathbf{X}_i) \text{ with probability $1$.}\]
+\begin{examplebox}[Estimating probabilities]
+    Let $\displaystyle X$ be a random variable: for any event $\displaystyle A \subset \mathbb{R}$, it is possible to estimate
+    \[\mathbb{P}(X \in A) = \mathbb{E}(\mathbb{I}_A(X)) \approx \frac{1}{M}\sum_{i = 1}^M \mathbb{I}_A(X_i) \text{ for a large enough sample.}\]
+\end{examplebox}
+\noindent Therefore, given a random variable $\displaystyle X \sim F_X$ and a deterministic function $\displaystyle r$, the Monte Carlo estimate for the quantity $\displaystyle \mathcal{I}_X(r) = \mathbb{E}(r(X))$ is defined as
+\[\hat{\mathcal{I}}_M^{\text{MC}}(r) = \frac{1}{M}\sum_{i = 1}^M r(X_i)\]
+
+\begin{algorithm}[H]
+    \caption{The Monte Carlo estimation algorithm.}
+    \KwData{A distribution $\displaystyle F_X$, a function $\displaystyle r$ and an integer $\displaystyle M > 0$.}
+    \KwResult{The Monte Carlo estimate $\displaystyle \hat{\mathcal{I}}_M^{\text{MC}}(r) \approx \mathcal{I}_X(r)$.}
+
+    $\displaystyle s \gets 0$\;
+    \For{$\displaystyle i \gets 1, \dots, M$}{
+        Sample $\displaystyle X_i \sim F_X$\;
+        $\displaystyle s \gets s + r(X_i)$\;
+    }
+    \Return{$\frac{s}{M}$}\;
+\end{algorithm}
+\noindent It is possible to state that the Monte Carlo estimate is unbiased because
+\[\displaystyle \mathbb{E}(\hat{\mathcal{I}}_M^{\text{MC}}(r)) = \mathbb{E}(r(X)) = \mathcal{I}_X(r)\]
+Using the bias-variance decomposition of the mean squared error, it is possible to formulate the mean squared error of this estimator as
+\[MSE(\hat{\mathcal{I}}_M^{\text{MC}}(r)) = bias^2(\hat{\mathcal{I}}_M^{\text{MC}}(r)) + \mathbb{V}(\hat{\mathcal{I}}_M^{\text{MC}}(r)) \stackrel{bias(\hat{\mathcal{I}}_M^{\text{MC}}(r)) = 0}{=} \frac{\mathbb{V}(r(X))}{M}\]
+However, since computing $\displaystyle \mathbb{V}(r(X))$ can be problematic, it is possible to estimate the variance as
+\[\hat{\sigma}_{\text{MC}}^2 = \frac{1}{M - 1}\sum_{i = 1}^M (r(X_i) - \hat{\mathcal{I}}_M^{\text{MC}}(r))^2\]
+This approximation allows to find the smallest population size $\displaystyle M^*$ required to achieve an error level $\displaystyle \varepsilon$ by setting
+\[MSE(\hat{\mathcal{I}}_M^{\text{MC}}(r)) \leq \varepsilon \Leftrightarrow M^* \ge \frac{\hat{\sigma}_{\text{MC}}^2}{\varepsilon^2}\]
+\begin{examplebox}[Error control for probabilities]
+    Let $\displaystyle X$ be a random variable: for any event $\displaystyle A \subset \mathbb{R}$, it is possible to estimate
+    \[p = \mathbb{P}(X \in A) = \mathbb{E}(\mathbb{I}_A(X)) \approx \frac{1}{M}\sum_{i = 1}^M \mathbb{I}_A(X_i) \text{ for a large enough sample.}\]
+    Knowing that $\displaystyle \mathbb{I}_A(X) \sim Ber(p)$, it is possible to achieve an error level of $\displaystyle \varepsilon = 0.01$ by setting
+    \[M^* \ge \frac{\mathbb{V}(\mathbb{I}(X))}{\varepsilon} \stackrel{\mathbb{I}_A(X) \sim Ber(p)}{=} \frac{p(1 - p)}{\varepsilon^2} \stackrel{\mathbb{V}(I(X)) \leq \frac{1}{4}}{\ge} \frac{1}{4\varepsilon^2} = \frac{1}{4 \cdot (0.01)^2} = 2500\]
+\end{examplebox}
+\noindent Furthermore, it is possible to define a quantitative bound on the approximation error using Hoeffding inequality as follows:
+\[\mathbb{P}(\hat{\mathcal{I}}_M^{\text{MC}}(r) - \mathcal{I}_X(r)| < \varepsilon) \ge 1 - 2e^{-\frac{2M\varepsilon^2}{(b - a)^2}}\]
+\section{Non-parametric bootstrapping}
+Bootstrapping is a resampling method that is commonly used to approximate standard errors and confidence sets. \newline
+In general, non-parametric bootstrapping estimates the sampling distribution of an estimator by repeatedly drawing samples with replacement from an observed dataset $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ that is generated by an unknown distribution $\displaystyle F_X$, which is approximated by the empirical distribution $\displaystyle \hat{F}_n$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/bootstrap.png}
+    \caption{An idea of the bootstrapping mechanism.}
+    \label{fig:bootstrap}
+\end{figure}
+\section{Estimating standard errors via bootstrapping}
+Let $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ be a random sample from a distribution $\displaystyle F_X$ and consider an estimator $\displaystyle \hat{\theta}_n(X_1, \dots, X_n)$ with mean $\displaystyle \mu$: using the law of the lazy statistician, the variance of the estimator can be computed as
+\[\mathbb{V}(\hat{\theta}_n) = \int\dots\int (\hat{\theta}_n(x_1, \dots, x_n) - \mu)^2 \ dF_X(x_1)\dots dF_X(x_n)\]
+Since the variance of $\displaystyle \hat{\theta}_n$ can be seen as a statistical functional, it is possible to exploit the plug-in principle and get an ``ideal'' bootstrap estimator
+\begin{align*}
+    \hat{\mathbb{V}}(\hat{\theta}_n) = \theta(\hat{F}_n)
+        &= \int\dots\int (\hat{\theta}_n(x_1, \dots, x_n) - \mu)^2 \ d\hat{F}_n(x_1)\dots d\hat{F}_n(x_n) \\
+        &= \sum_j \frac{1}{n^n}(\hat{\theta}_n(\mathbf{x}_j) - \mu)^2 \text{ over all $n^n$ possible combinations of the $x_i$'s.}
+\end{align*}
+Since computing the ideal bootstrap is very complicated, one can approximate it using a ``non-parametric'' bootstrap by drawing $\displaystyle B$ independent and identically distributed bootstrap samples of size $\displaystyle n$ from $\displaystyle \hat{F}_n$, which is equivalent to drawing samples with replacement from $\displaystyle \mathcal{D}_n$, and evaluating the estimator on each bootstrap sample to get the bootstrap replicates $\displaystyle \theta_1^*, \dots, \theta_B^*$.
+
+\begin{algorithm}[H]
+    \caption{The bootstrap algorithm.}
+    \KwData{A random sample $\displaystyle \mathcal{D}_n = \{x_1, \dots, x_n\}$, an estimator $\displaystyle \hat{\theta}_n$ and an integer $\displaystyle B > 0$.}
+    \KwResult{The bias and standard error of $\displaystyle \hat{\theta}_n$.}
+
+    \For{$\displaystyle b \gets 1, \dots, B$}{
+        Sample the indices $\displaystyle \{idx_1, \dots, idx_n\} \stackrel{\text{IID}}{\sim} Unif(1, n)$\;
+        \ForEach{$\displaystyle i \gets 1, \dots, n$}{
+            $\displaystyle x_i^* \gets x_{idx_i}$\;
+        }
+        $\displaystyle \theta_b^* \gets \hat{\theta}_n(x_1^*, \dots, x_n^*)$\;
+    }
+    $\displaystyle \overline{\theta}^* \gets \frac{1}{B}\sum_{b = 1}^B \theta_b^*$\;
+    $\displaystyle bias \gets \overline{\theta}^* - \hat{\theta}_n(x_1, \dots, x_n)$\;
+    $\displaystyle se \gets \sqrt{\frac{1}{B - 1}\sum_{b = 1}^B (\theta_b^* - \overline{\theta}^*)^2}$\;
+    \Return{$bias, se$}\;
+\end{algorithm}
+\noindent In general, bootstrapping can be extended to estimate other aspects of the sampling distribution of an estimator $\displaystyle \hat{\theta}_n$. \newline
+In fact, if $\displaystyle G_n$ is the true distribution of $\displaystyle \hat{\theta}_n$ and $\displaystyle \hat{G}_n$ denotes its ideal bootstrap approximation, then, at any point $\displaystyle t$, the bootstrap version is defined as
+\[\hat{G}_{n, B}^*(t) = \frac{1}{B}\sum_{b = 1}^B \mathbb{I}(\theta_b^* \leq t) \text{, which implies that $G_n \stackrel{n \text{ large}}{\approx} \hat{G}_n \stackrel{B \text{ large}}{\approx} \hat{G}_{n, B}^*$.}\]
+In particular, if the statistical functional $\displaystyle \theta(F_X)$ estimated by $\displaystyle \hat{F}_n$ meets the conditions for Hadamard differentiability, then $\displaystyle \hat{G}_{n, B}^*$ is a consistent estimator for $\displaystyle G_n$.
+\section{Constructing confidence intervals using bootstrapping}
+Since constructing exact confidence intervals requires knowing the true distribution $\displaystyle F_X$, it is possible to construct approximate confidence intervals through bootstrapping. \newline
+For instance, if $\displaystyle \hat{\theta}_n$ follows a (closely) normal distribution, it is possible to construct a normal confidence interval of type
+\[C_n(\alpha) = [\hat{\theta}_n - z_{\frac{\alpha}{2}}\hat{se}_{\text{boot}}, \hat{\theta}_n + z_{\frac{\alpha}{2}}\hat{se}_{\text{boot}}] \text{, where $\hat{se}_{\text{boot}} = \sqrt{\frac{1}{B - 1}\sum_{b = 1}^B (\theta_b^* - \overline{\theta}^*)^2}$.}\]
+Alternatively, if there exists a symmetrizing transformation of $\displaystyle \hat{\theta}_n$, which is a function that has an approximately symmetric distribution centered around the true parameter $\displaystyle \theta$, it is possible to construct a percentile confidence interval with nominal level $\displaystyle (1 - \alpha)$ by setting
+\[C_n(\alpha) = [\hat{\theta}^*_{\frac{\alpha}{2}}, \hat{\theta}^*_{1 - \frac{\alpha}{2}}] \text{, using the quantiles of the bootstrap empirical distribution.}\]
+Lastly, it is possible to observe that the distribution of the recentered pivot $\displaystyle Z_n = \hat{\theta}_n - \theta$ is closer to that of $\displaystyle Z_n^* = \theta_n^* - \hat{\theta}_n$ than the distribution of $\displaystyle \hat{\theta}_n$ is to that of $\displaystyle \theta_n^*$. \newline
+Using the quantiles of the bootstrap distribution of $\displaystyle \theta_n^*$, it is possible to construct an approximate $\displaystyle (1 - \alpha)$ pivotal bootstrap confidence interval for $\displaystyle \theta$ by considering
+\begin{align*}
+    1 - \alpha
+        &= \mathbb{P}_{\hat{F}_n}(q_{\frac{\alpha}{2}} \leq \theta_n^* \leq q_{1 - \frac{\alpha}{2}}|\mathcal{D}_n) \\
+        &= \mathbb{P}_{\hat{F}_n}(q_{\frac{\alpha}{2}} - \hat{\theta}_n \leq \theta_n^* - \hat{\theta}_n \leq q_{1 - \frac{\alpha}{2}} - \hat{\theta}_n|\mathcal{D}_n)  \\
+        &\stackrel{n \text{ large}}{\approx} \mathbb{P}_{F_X}(q_{\frac{\alpha}{2}} - \hat{\theta}_n \leq \hat{\theta}_n - \theta \leq q_{1 - \frac{\alpha}{2}} - \hat{\theta}_n) \\
+        &= \mathbb{P}_{F_X}(q_{\frac{\alpha}{2}} - 2\hat{\theta}_n \leq -\theta \leq q_{1 - \frac{\alpha}{2}} - 2\hat{\theta}_n) \\
+        &= \mathbb{P}_{F_X}(2\hat{\theta}_n - q_{1 - \frac{\alpha}{2}} \leq \theta \leq 2\hat{\theta}_n - q_{\frac{\alpha}{2}}) \Rightarrow C_n(\alpha) = [2\hat{\theta}_n - q_{1 - \frac{\alpha}{2}}, 2\hat{\theta}_n - q_{\frac{\alpha}{2}}]
+\end{align*}
+\begin{examplebox}[Bootstrapping the Pearson correlation coefficient]
+    Consider the plug-in estimator for the Pearson correlation coefficient
+    \[\hat{\rho}(X, Y) = \frac{\frac{1}{n}\sum_{i = 1}^n (X_i - \overline{X}_n)(Y_i - \overline{Y}_n)}{S_XS_Y}\]
+    Since constructing an asymptotic confidence interval requires some large sample normality of $\displaystyle \hat{\rho}$, define the transformation
+    \[h(x) = \text{atanh}(x) = \frac{1}{2}\ln\Bigg(\frac{1 + x}{1 - x}\Bigg) \text{ and let $Z = h(\hat{\rho}) = \frac{1}{2}\ln\Bigg(\frac{1 + \hat{\rho}}{1 - \hat{\rho}}\Bigg)$.}\]
+    Im fact, it was proven that
+    \[Z \stackrel{.}{\sim} \mathcal{N}\Bigg(\theta, \frac{1}{n - 3}\Bigg) \text{, with $\theta = h(\rho) = \frac{1}{2}\ln\Bigg(\frac{1 + \rho}{1 - \rho}\Bigg)$.}\]
+    While confidence intervals for $\displaystyle Z$ are asymptotically robust, the asymptotic distribution of $\displaystyle \hat{\rho}$ is more complicated to study directly. \newline
+    However, for a Gaussian population, one has $\displaystyle \sqrt{n}(\hat{\rho} - \rho) \rightsquigarrow \mathcal{N}(0, (1 - \rho^2)^2)$. \newline
+    Therefore, using the delta method to to find a variance stabilizing transformation $\displaystyle h$ such that $\displaystyle \sqrt{n}(h(\hat{\rho}) - h(\rho)) \rightsquigarrow \mathcal{N}(0, 1)$, it is possible to let $\displaystyle \displaystyle \sqrt{n}(h(\hat{\rho}) - h(\rho)) \rightsquigarrow \mathcal{N}(0, (h'(\rho))^2(1 - \rho^2)^2)$ and solve
+    \[h'(\rho)(1 - \rho^2) = 1 \Leftrightarrow h'(\rho) = \frac{1}{1 - \rho^2} \Leftrightarrow h(\rho) = \int \frac{1}{1 - \rho^2} \ d\rho = \frac{1}{2}\ln\Bigg(\frac{1 + \rho}{1 - \rho}\Bigg)\]
+\end{examplebox}
+
+\chapter{Parametric inference}
+\section{The goal of parametric inference}
+Parametric inference assumes that the data generating process belongs to a family of the type
+\[\mathcal{F} = \{f(x|\mathbf{\theta}) : \mathbf{\theta} \in \Theta \subseteq \mathbb{R}^k\}\]
+For this reason, parametric inference tasks focus on learning the parameter vector $\displaystyle \mathbf{\theta}$ that describes the target model. \newline
+In general, parametric models are rarely correct, although they are useful to simplify the representation of the data generating process because, if the assumptions are reasonable, they can be more efficient compared to non-parametric models. \newline
+Overall, a parametric model is said to be ``well-specified'' if $\displaystyle F_X \in \mathcal{F}$, meaning that there exists a parameter vector $\displaystyle \mathbf{\theta}_{\text{true}} \in \Theta$ such that $\displaystyle F_X(x) = f(x|\mathbf{\theta}_{\text{true}})$, although finding $\displaystyle \mathbf{\theta}_{\text{true}}$ tends to be an impractical task. \newline
+By contrast, a parametric model is said to be ``miss-specified'' if $\displaystyle F_X \notin \mathcal{F}$, requiring to find a projection parameter $\displaystyle \mathbf{\theta}^*$ that minimizes the Kullback-Leibler divergence between $\displaystyle F_X(x)$ and $\displaystyle f(x|\mathbf{\theta}^*)$.
 
 \end{document}
