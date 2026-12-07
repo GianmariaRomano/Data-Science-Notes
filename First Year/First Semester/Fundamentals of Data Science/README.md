@@ -58,6 +58,7 @@
 | November 30 | Transformers. |
 | December 3 | Community detection algorithms. |
 | December 4 | Transfer learning and generalization. |
+| ~~December 7~~ | This lecture was cancelled. |
 
 </details>
 
