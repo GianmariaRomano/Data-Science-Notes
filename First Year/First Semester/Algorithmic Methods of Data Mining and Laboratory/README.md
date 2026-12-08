@@ -52,6 +52,7 @@
 | December 1 | Node centrality metrics and the PageRank algorithm. |
 | December 3 | Karger's algorithm for the minimum cut problem. |
 | ~~December 7~~ | This lecture was cancelled. |
+| ~~December 8~~ | This lecture was cancelled. |
 
 </details>
 
