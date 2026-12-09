@@ -53,6 +53,7 @@
 | December 2 | Confidence intervals. |
 | December 3 | Statistical functionals, Monte Carlo estimation and non-parametric bootstrapping. |
 | December 4 | Bootstrapping methods for confidence intervals. |
+| December 9 | Parametric inference: Method of Moments and Maximum Likelihood Estimation. |
 
 </details>
 
