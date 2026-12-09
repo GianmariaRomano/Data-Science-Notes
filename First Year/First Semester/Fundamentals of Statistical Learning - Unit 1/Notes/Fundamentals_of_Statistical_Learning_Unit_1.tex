@@ -845,7 +845,7 @@ A random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ is said to b
     Under the assumption of independence, the joint probability of the random sample can be expressed using the likelihood function, resulting in
     \[\mathbb{P}(\mathcal{D}_n) = \mathbb{P}(x_1, \dots, x_n) = \prod_{i = 1}^n \mathbb{P}(x_i) = \prod_{i = 1}^n\Bigg(\sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|\mu_j, \sigma_j^2)\Bigg)\]
     If the parameters $\displaystyle \mathbf{\Theta} = \{(\pi_j, \mu_j, \sigma_j^2)\}_{j = 1}^K$ are unknown, one can learn the optimal parameters by performing maximum likelihood estimation:
-    \[\hat{\mathbf{\Theta}} = \arg\max_{\mathbf{\Theta}} L(\mathbf{\Theta}) = \arg\max_{\mathbf{\Theta}} \mathbb{P}(\mathcal{D}_n)\]
+    \[\hat{\mathbf{\Theta}} = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\Theta}) = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathbb{P}(\mathcal{D}_n)\]
     Overall, a machine learning model would need to learn $\displaystyle (3K - 1)$ parameters, although the number of modes is often counted as an additional parameter, but some solutions can cause the model to reach infinite likelihood.
 \end{examplebox}
 \noindent In some cases, however, it can be more convenient to express the likelihood function using a probability density function and a penalty or constraint on the data.
@@ -924,7 +924,7 @@ A function $\displaystyle r: \mathbb{R} \to \mathbb{R}$ is said to be convex on 
 \noindent In particular, Jensen's inequality states that, if $\displaystyle r$ is a (strictly) convex deterministic function, it must be the case that $\displaystyle r(\mathbb{E}(X)) \leq \mathbb{E}(r(X))$.
 \begin{examplebox}[The evidence lower bound for a finite mixture of Gaussians]
     Assuming that, given a generic parametrization $\displaystyle \mathbf{\Theta}$, the joint distribution of a random sample $\displaystyle \mathcal{D}_n$ is modelled as a $\displaystyle K$-mode mixture of Gaussians, one can learn $\displaystyle \mathbf{\Theta}$ by analysing the likelihood function, meaning that
-    \[\hat{\mathbf{\Theta}} = \arg\max_{\mathbf{\Theta}} L(\mathbf{\Theta}) \text{, where } L(\mathbf{\Theta}) = \mathbb{P}_{\mathbf{\Theta}}(\mathcal{D}_n) = \prod_{i = 1}^n p_{\mathbf{\Theta}}(x_i) = \prod_{i = 1}^n\Bigg(\sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|\mu_j, \sigma_j^2)\Bigg)\]
+    \[\hat{\mathbf{\Theta}} = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\Theta}) \text{, where } \mathcal{L}_n(\mathbf{\Theta}) = \mathbb{P}_{\mathbf{\Theta}}(\mathcal{D}_n) = \prod_{i = 1}^n p_{\mathbf{\Theta}}(x_i) = \prod_{i = 1}^n\Bigg(\sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|\mu_j, \sigma_j^2)\Bigg)\]
     Optimizing this function can be made easier by introducing a latent random variable $\displaystyle Y$, which is assumed to follow a marginal distribution $\displaystyle q$, and formulate
     \[\log(p_{\mathbf{\Theta}}(x)) = \log\Bigg(\int_{S_Y} p_{\mathbf{\Theta}}(x, y) \ dy\Bigg) = \log\Bigg(\int q(y)\frac{p_{\mathbf{\Theta}}(x, y)}{q(y)} \ dy\Bigg) = \log\Bigg(\mathbb{E}_q\Bigg(\frac{p_{\mathbf{\Theta}}(x, y)}{q(y)}\Bigg)\Bigg)\]
     Since $\displaystyle f(x) = \log(x)$ is a concave function, Jensen's inequality implies that
@@ -2209,7 +2209,7 @@ When considering the pointwise formulation of the problem, it is possible to con
     C_n^{(\mathcal{N})}(\alpha) &= \Bigg[\hat{\theta}_n^{(0)} - z_{\frac{\alpha}{2}}\sqrt{\frac{\hat{\theta}_n^{(0)}(1 - \hat{\theta}_n^{(0)})}{n}}, \hat{\theta}_n^{(0)} + z_{\frac{\alpha}{2}}\sqrt{\frac{\hat{\theta}_n^{(0)}(1 - \hat{\theta}_n^{(0)})}{n}}\Bigg] \\
     C_n^{(H)}(\alpha) &= \Bigg[\hat{\theta}_n^{(0)} - \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}, \hat{\theta}_n^{(0)} + \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}\Bigg]
 \end{align*}
-When considering the uniform formulation of the problem, it is possible to find a confidence band for the entire curve $\displaystyle \theta = F_X(x)$ using the Dvoretzky-Kiefer-Wofolwitz as follows:
+When considering the uniform formulation of the problem, it is possible to find a confidence band for the entire curve $\displaystyle \theta = F_X(x)$ using the Dvoretzky-Kiefer-Wofolwitz inequality as follows:
 \[\mathbb{P}\Bigg(\sup_{x \in \mathbb{R}} |\hat{F}_n(x) - F_X(x)| \leq t\Bigg) > 1 - \alpha \Leftrightarrow \alpha = 2e^{-2nt^2} \Leftrightarrow t_{\alpha} = \sqrt{\frac{1}{2n}\ln\Bigg(\frac{2}{\alpha}\Bigg)}\]
 In fact, it is possible to construct a confidence interval such that
 \[\mathbb{P}(L(x) \leq F_X(x) \leq U(x) \text{ } \forall x \in \mathbb{R}) > 1 - \alpha \text{, with } \begin{cases}
@@ -2226,7 +2226,7 @@ In fact, it is possible to construct a confidence interval such that
 \[\mathbb{P}(\theta_j \in C_j(\alpha) \text{ } \forall j \in \{1, \dots, K\}) \ge 1 - \alpha\]
 However, evaluating multiple intervals increases the chance that at least one estimator misses the target value. \newline
 For this reason, the Bonferroni correction allows to set each interval's miscoverage probability to at most $\frac{\alpha}{K}$ in order to bound the probability that at least one interval does not capture the target parameter as follows:
-\[\mathbb{P}(\theta_j \in C_j(\alpha) \text{ for some } j) = \mathbb{P}\Bigg(\bigcup_{j = 1}^K \{\theta_j \in C_j(\alpha)\}\Bigg) \stackrel{\text{Boole}}{\leq} \sum_{j = 1}^K \mathbb{P}(\theta_j \in C_j(\alpha)) \leq \sum_{j = 1}^K \frac{\alpha}{K} = \alpha\]
+\[\mathbb{P}(\theta_j \notin C_j(\alpha) \text{ for some } j) = \mathbb{P}\Bigg(\bigcup_{j = 1}^K \{\theta_j \notin C_j(\alpha)\}\Bigg) \stackrel{\text{Boole}}{\leq} \sum_{j = 1}^K \mathbb{P}(\theta_j \notin C_j(\alpha)) \leq \sum_{j = 1}^K \frac{\alpha}{K} = \alpha\]
 Overall, the Bonferroni correction approach is straightforward but more limited in application because, when estimating a cumulative distribution function, it tends to construct very large confidence intervals.
 \section{Statistical functionals}
 A statistical functional is any transformation $\displaystyle \theta = g(F_X)$ that is used to estimate some feature of a data generating process $\displaystyle F_X$. \newline
@@ -2288,10 +2288,10 @@ This approximation allows to find the smallest population size $\displaystyle M^
     Let $\displaystyle X$ be a random variable: for any event $\displaystyle A \subset \mathbb{R}$, it is possible to estimate
     \[p = \mathbb{P}(X \in A) = \mathbb{E}(\mathbb{I}_A(X)) \approx \frac{1}{M}\sum_{i = 1}^M \mathbb{I}_A(X_i) \text{ for a large enough sample.}\]
     Knowing that $\displaystyle \mathbb{I}_A(X) \sim Ber(p)$, it is possible to achieve an error level of $\displaystyle \varepsilon = 0.01$ by setting
-    \[M^* \ge \frac{\mathbb{V}(\mathbb{I}(X))}{\varepsilon} \stackrel{\mathbb{I}_A(X) \sim Ber(p)}{=} \frac{p(1 - p)}{\varepsilon^2} \stackrel{\mathbb{V}(I(X)) \leq \frac{1}{4}}{\ge} \frac{1}{4\varepsilon^2} = \frac{1}{4 \cdot (0.01)^2} = 2500\]
+    \[M^* \ge \frac{\mathbb{V}(\mathbb{I}(X))}{\varepsilon} \stackrel{\mathbb{I}_A(X) \sim Ber(p)}{=} \frac{p(1 - p)}{\varepsilon^2} \stackrel{\mathbb{V}(\mathbb{I}(X)) \leq \frac{1}{4}}{\ge} \frac{1}{4\varepsilon^2} = \frac{1}{4 \cdot (0.01)^2} = 2500\]
 \end{examplebox}
 \noindent Furthermore, it is possible to define a quantitative bound on the approximation error using Hoeffding inequality as follows:
-\[\mathbb{P}(\hat{\mathcal{I}}_M^{\text{MC}}(r) - \mathcal{I}_X(r)| < \varepsilon) \ge 1 - 2e^{-\frac{2M\varepsilon^2}{(b - a)^2}}\]
+\[\mathbb{P}(|\hat{\mathcal{I}}_M^{\text{MC}}(r) - \mathcal{I}_X(r)| < \varepsilon) \ge 1 - 2e^{-\frac{2M\varepsilon^2}{(b - a)^2}}\]
 \section{Non-parametric bootstrapping}
 Bootstrapping is a resampling method that is commonly used to approximate standard errors and confidence sets. \newline
 In general, non-parametric bootstrapping estimates the sampling distribution of an estimator by repeatedly drawing samples with replacement from an observed dataset $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ that is generated by an unknown distribution $\displaystyle F_X$, which is approximated by the empirical distribution $\displaystyle \hat{F}_n$.
@@ -2330,7 +2330,7 @@ Since computing the ideal bootstrap is very complicated, one can approximate it 
     \Return{$bias, se$}\;
 \end{algorithm}
 \noindent In general, bootstrapping can be extended to estimate other aspects of the sampling distribution of an estimator $\displaystyle \hat{\theta}_n$. \newline
-In fact, if $\displaystyle G_n$ is the true distribution of $\displaystyle \hat{\theta}_n$ and $\displaystyle \hat{G}_n$ denotes its ideal bootstrap approximation, then, at any point $\displaystyle t$, the bootstrap version is defined as
+In fact, if $\displaystyle G_n$ is the true distribution of $\displaystyle \hat{\theta}_n$ and $\displaystyle \hat{G}_n$ denotes its ideal bootstrap approximation, then, at any point $\displaystyle t$, the non-parametric bootstrap version is defined as
 \[\hat{G}_{n, B}^*(t) = \frac{1}{B}\sum_{b = 1}^B \mathbb{I}(\theta_b^* \leq t) \text{, which implies that $G_n \stackrel{n \text{ large}}{\approx} \hat{G}_n \stackrel{B \text{ large}}{\approx} \hat{G}_{n, B}^*$.}\]
 In particular, if the statistical functional $\displaystyle \theta(F_X)$ estimated by $\displaystyle \hat{F}_n$ meets the conditions for Hadamard differentiability, then $\displaystyle \hat{G}_{n, B}^*$ is a consistent estimator for $\displaystyle G_n$.
 \section{Constructing confidence intervals using bootstrapping}
@@ -2363,12 +2363,93 @@ Using the quantiles of the bootstrap distribution of $\displaystyle \theta_n^*$,
 \end{examplebox}
 
 \chapter{Parametric inference}
-\section{The goal of parametric inference}
+\section{Defining parametric models}
 Parametric inference assumes that the data generating process belongs to a family of the type
-\[\mathcal{F} = \{f(x|\mathbf{\theta}) : \mathbf{\theta} \in \Theta \subseteq \mathbb{R}^k\}\]
-For this reason, parametric inference tasks focus on learning the parameter vector $\displaystyle \mathbf{\theta}$ that describes the target model. \newline
+\[\mathcal{F} = \{f(x|\mathbf{\theta}) : \mathbf{\theta} \in \Theta \subseteq \mathbb{R}^k\} \text{ and focuses on learning a parameter vector that describes the model.}\]
 In general, parametric models are rarely correct, although they are useful to simplify the representation of the data generating process because, if the assumptions are reasonable, they can be more efficient compared to non-parametric models. \newline
-Overall, a parametric model is said to be ``well-specified'' if $\displaystyle F_X \in \mathcal{F}$, meaning that there exists a parameter vector $\displaystyle \mathbf{\theta}_{\text{true}} \in \Theta$ such that $\displaystyle F_X(x) = f(x|\mathbf{\theta}_{\text{true}})$, although finding $\displaystyle \mathbf{\theta}_{\text{true}}$ tends to be an impractical task. \newline
-By contrast, a parametric model is said to be ``miss-specified'' if $\displaystyle F_X \notin \mathcal{F}$, requiring to find a projection parameter $\displaystyle \mathbf{\theta}^*$ that minimizes the Kullback-Leibler divergence between $\displaystyle F_X(x)$ and $\displaystyle f(x|\mathbf{\theta}^*)$.
+In particular, a parametric model is said to be ``well-specified'' if $\displaystyle F_X \in \mathcal{F}$, meaning that there exists a parameter vector $\displaystyle \mathbf{\theta}_{\text{true}} \in \Theta$ such that $\displaystyle F_X(x) = f(x|\mathbf{\theta}_{\text{true}})$, although finding $\displaystyle \mathbf{\theta}_{\text{true}}$ tends to be an impractical task. \newline
+By contrast, a parametric model is said to be ``miss-specified'' if $\displaystyle F_X \notin \mathcal{F}$, requiring to find a projection parameter $\displaystyle \mathbf{\theta}^*$ that minimizes the Kullback-Leibler divergence between $\displaystyle F_X(x)$ and $\displaystyle f(x|\mathbf{\theta}^*)$. \newline
+Overall, many parametric inference problems focus on learning a transformation $\displaystyle \tau = h(\mathbf{\theta})$ of the parameter vector, eventually distinguishing between parameters of interest, which make up the projection to learn, and nuisance parameters, which are not relevant and are ignored during inference.
+\begin{examplebox}[Learning parameters from a Gaussian population]
+    Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, where each variable represents the result of a blood test, define the parameter of interest
+    \[\tau = \{\text{Fraction of the population whose test value is above $1$}\}\]
+    Assuming each variable is sampled from a Gaussian population with mean $\displaystyle \mu$ and variance $\displaystyle \sigma^2$, it is possible to consider
+    \[\tau = \mathbb{P}(X > 1) = 1 - \mathbb{P}(X \leq 1) = 1 - \mathbb{P}\Bigg(\frac{X - \mu}{\sigma} \leq \frac{1 - \mu}{\sigma}\Bigg) = 1 - \Phi\Bigg(\frac{1 - \mu}{\sigma}\Bigg) = h(\mu, \sigma^2)\]
+\end{examplebox}
+\section{The method of moments}
+Consider an independent an identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim F(x|\mathbf{\theta})$: assuming $\displaystyle \mathbf{\theta} \in \mathbb{R}^k$, define the $\displaystyle j^{th}$ population moment as
+\[\mu_j = \mu_j(\mathbf{\theta}) = \mathbb{E}_{\mathbf{\theta}}(X^j) = \int x^j \ dF(x|\mathbf{\theta}) \text{, for $j \in \{1, \dots, k\}$.}\]
+Similarly, define the $\displaystyle j^{th}$ empirical moment as the plug-in estimator
+\[\hat{m}_j = \hat{m}_j(\mathcal{D}_n) = \frac{1}{n}\sum_{i = 1}^n X_i^j \text{, for $j \in \{1, \dots, k\}$.}\]
+The ``method of moments'' estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is the value of $\displaystyle \mathbf{\theta}$ that matches the sample moments and the theoretical moments by solving the following system of $\displaystyle k$ random equations:
+\[\hat{\mathbf{\theta}}_n = \underset{\mathbf{\theta} \in \Theta}{\text{solve}} \text{ } \mathcal{S}_n(\mathbf{\theta}|\mathcal{D}_n) \text{, where } \mathcal{S}_n(\mathbf{\theta}|\mathcal{D}_n) = \begin{cases}
+    \mu_1(\mathbf{\theta}) = \hat{m}_1(\mathcal{D}_n) \\
+    \vdots \\
+    \mu_k(\mathbf{\theta}) = \hat{m}_k(\mathcal{D}_n) \\
+\end{cases}\]
+\begin{examplebox}[Using the method of moments on a Gaussian population]
+    Consider a random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim \mathcal{N}(\mu, \sigma^2)$: assuming both population parameters are unknown, define the first and second population moments as
+    \[\mu_1 = \mathbb{E}_{\mathbf{\theta}}(X) = \mu \quad\quad\quad \mu_2 = \mathbb{E}_{\mathbf{\theta}}(X^2) = \mathbb{V}_{\mathbf{\theta}}(X) + \mathbb{E}_{\mathbf{\theta}}^2(X) = \sigma^2 + \mu^2\]
+    Solving the corresponding system of random equation results in
+    \[\begin{cases}
+        \mu_1 = \frac{1}{n}\sum_{i = 1}^n X_i \\
+        \sigma^2 + \mu^2 = \frac{1}{n}\sum_{i = 1}^n X_i^2 \\
+    \end{cases} \Leftrightarrow \hat{\mu} = \overline{X}_n \text{ and } \hat{\sigma}^2 = \frac{1}{n}\sum_{i = 1}^n (X_i - \overline{X}_n)^2\]
+    If the population mean $\displaystyle \mu = \mu_0$ is known, the other parameter $\displaystyle \sigma^2$ only appears in the second equation, which becomes
+    \[\sigma^2 + \mu_0^2 = \frac{1}{n}\sum_{i = 1}^n X_i^2 \Leftrightarrow \hat{\sigma}^2 = \frac{1}{n}\sum_{i = 1}^n X_i^2 - \mu_2\]
+    However, this formulation is ill-posed because, under some circumstances, one can end up having $\displaystyle \hat{\sigma}^2 < 0$.
+\end{examplebox}
+\noindent Under come conditions, the method of moments estimator exists and it will be consistent, meaning that $\displaystyle \hat{\mathbf{\theta}}_n \xrightarrow{P} \mathbf{\theta}$, and asymptotically normal, which means that $\displaystyle \sqrt{n}(\hat{\mathbf{\theta}}_n - \mathbf{\theta}) \rightsquigarrow \mathcal{N}(\mathbf{0}, \mathbf{\Sigma})$. \newline
+However, method of moments estimators tend to be sub-optimal because they may exhibit higher variance compared to other estimators.
+\section{Maximum likelihood estimation}
+Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ from the probability mass/density function $\displaystyle f(x|\mathbf{\theta})$, the (log-)likelihood function represents the (scaled) joint distribution of the random sample as a function of the parameter vector, meaning that
+\[\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \prod_{i = 1}^n f(X_i|\mathbf{\theta}) \text{ or } \ell_n = \log(\mathcal{L}_n(\mathbf{\theta}, \mathcal{D}_n)) = \sum_{i = 1}^n \log(f(X_i\mathbf{\theta}))\]
+In particular, the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is defined as the parameter vector that maximizes the (log-)likelihood of the observed dataset, which means that
+\[\hat{\mathbf{\theta}}_n = \underset{\mathbf{\theta} \in \Theta}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \underset{\mathbf{\theta} \in \Theta}{\arg\max} \text{ } \ell_n(\mathbf{\theta}|\mathcal{D}_n)\]
+\begin{examplebox}[Maximum likelihood estimation on a Bernoulli population]
+    For a random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim Ber(p)$, the parameter to estimate is $\displaystyle p \in [0, 1]$. \newline
+    Since the sample is constructed using an independent and identically distributed sampling scheme, the likelihood function is given by
+    \[\mathcal{L}_n(p|\mathcal{D}_n) = \prod_{i = 1}^n p^{X_i}(1 - p)^{1 - X_i} = \prod_{i = 1}^n p^{\sum_{i = 1}^n X_i}(1 - p)^{\sum_{i = 1}^n (1 - X_i)} = p^{n\overline{X}_n}(1 - p)^{n - n\overline{X}_n}\]
+    Since optimizing the likelihood function can be problematic, it is possible to focus on the log-likelihood function
+    \[\ell_n(p|\mathcal{D}_n) = \log(\mathcal{L}_n(p|\mathcal{D}_n)) = n\overline{X}_n\log(p) + (n - n\overline{X}_n)\log(1 - p)\]
+    In fact, maximizing the log-likelihood function results in
+    \[\frac{\partial\ell_n(p|\mathcal{D}_n)}{\partial p} = \frac{n\overline{X}_n}{p} + \frac{n - n\overline{X}_n}{1 - p} = 0 \Leftrightarrow (1 - p)\overline{X}_n - p(1 - \overline{X}_n) = 0 \Leftrightarrow \overline{X}_n - p = 0 \Leftrightarrow \hat{p} = \overline{X}_n\]
+\end{examplebox}
+\noindent Even though maximum likelihood estimation is typically used for well-specified parametric models, it can be extended to miss-specified models as well. \newline
+In general, the maximum likelihood estimator is consistent and asymptotically normal, often allowing to compute the estimated standard error analytically. \newline
+Additionally, the maximum likelihood estimator is equivariant, which means that, if $\displaystyle \hat{\mathbf{\theta}}_n$ is the maximum likelihood estimator of $\displaystyle \mathbf{\theta}$, then the maximum likelihood estimator of the transformation $\displaystyle \tau = h(\mathbf{\theta})$ is $\displaystyle \hat{\tau}_n = h(\hat{\mathbf{\theta}}_n)$. \newline
+Furthermore, the maximum likelihood estimator is asymptotically efficient because, among all the good estimators for a parameter vector, it has asymptotically the smallest variance.
+\subsection{The asymptotic normality of maximum likelihood estimators}
+Given a random variable $\displaystyle X \sim f(x|\theta)$, with $\displaystyle \theta \in \mathbb{R}$, the score function provides information about the parameter that makes $\displaystyle X$ most probable, meaning that
+\[s(X|\theta) ) \frac{\partial\log(f(x|\theta))}{\partial\theta}\]
+For an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim f(x|\theta)$, the Fisher information, which measures the amount of information the sample provides about the (unknown) parameter, is expressed as
+\[\mathcal{I}_n(\theta) = \mathbb{V}\Bigg(\sum_{i = 1}^n s(X_i|\theta)\Bigg) \stackrel{\text{IID}}{=} \sum_{i = 1}^n \mathbb{V}(s(X_i|\theta)) = n\mathbb{V}(s(X|\theta)) = n\mathcal{I}(\theta)\]
+Under suitable conditions, the Fisher information for a single random variable can be formulated as
+\[\mathcal{I}(\theta) = -\mathbb{E}\Bigg(\frac{\partial s(X|\theta)}{\partial\theta}\Bigg) = -\mathbb{E}\Bigg(\frac{\partial^2\log(f(X|\theta))}{\partial\theta^2}\Bigg) = -\int\Bigg(\frac{\partial^2\log(f(x|\theta))}{\partial\theta^2}\Bigg)f(x|\theta) \ d\theta\]
+Moreover, if $\displaystyle \hat{\theta}_n$ is an estimator for $\displaystyle \theta$ with standard error $\displaystyle se(\hat{\theta}_n) = \sqrt{\mathbb{V}(\hat{\theta}_n)}$, the, for large samples, one has $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, se^2(\hat{\theta}_n))$ and the asymptotic standard error can be approximated as
+\[se(\hat{\theta}_n) \approx \frac{1}{\sqrt{\mathcal{I}_n(\theta)}} \text{, which means that more information available reduces the standard error.}\]
+While these quantities depend on the unknown parameter $\displaystyle \theta$, it is possible to observe that this result still holds when applying the plug-in principle and considering $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, \hat{se}^2(\hat{\theta}_n))$, with
+\[\hat{se}(\hat{\theta}_n) \approx \frac{1}{\sqrt{\mathcal{I}_n(\hat{\theta}_n)}}\]
+\begin{examplebox}[Defining an asymptotic standard error for a Bernoulli population]
+    The score function of a random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim Ber(p)$ is defined as
+    \[s(X|p) = \frac{\partial(\log(f(X|p))}{\partial p} = \frac{X}{p} + \frac{1 - X}{1 - p} \Rightarrow -\frac{\partial s(X|p)}{\partial p} = \frac{X}{p^2} + \frac{1 - X}{(1 - p)^2}\]
+    Therefore, the Fisher information and the estimated asymptotic standard error of the estimator will be given by
+    \[\mathcal{I}(p) = \mathbb{E}\Bigg(-\frac{\partial s(X|p)}{\partial p}\Bigg) = \frac{1}{p(1 - p)} \Rightarrow \hat{se}(\hat{p}_n) = \frac{1}{\sqrt{\mathcal{I}_n(\hat{p}_n)}} = \frac{1}{\sqrt{n\mathcal{I}(\hat{p}_n)}} = \sqrt{\frac{\hat{p}_n(1 - \hat{p}_n)}{n}}\]
+\end{examplebox}
+\noindent Overall, the asymptotic nature of maximum likelihood estimators provides a simple mechanism for constructing normal confidence intervals for a parameter $\displaystyle \theta$. \newline
+When considering a transformation $\displaystyle \tau = h(\theta)$, where $\displaystyle h$ is a differentiable function and $\displaystyle h'(\theta) \neq 0$, the $\displaystyle \delta$-method ensures that
+\[\frac{\hat{\tau}_n - \tau}{\hat{se}(\hat{\tau}_n)} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se} = |h'(\hat{\theta}_n)|\hat{se}(\hat{\theta}_n)$.}\]
+In fact, this approximation allows to construct an asymptotic $\displaystyle (1 - \alpha)$ normal confidence interval for $\displaystyle \theta$ of type
+\[C_n(\alpha) = (\hat{\tau}_n - z_{\frac{\alpha}{2}}\hat{se}(\hat{\tau}_n), \hat{\tau}_n + z_{\frac{\alpha}{2}}\hat{se}(\hat{\tau}_n))\]
+\begin{examplebox}[An application of the $\displaystyle \delta$-method to maximum likelihood estimation]
+    Given a random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim Ber(p)$, consider the transformation
+    \[\tau = h(p) = \log\Bigg(\frac{p}{1 - p}\Bigg)\]
+    It is known that, for a Bernoulli population, the maximum likelihood estimator for the (unknown) parameter $\displaystyle p$ is $\displaystyle \hat{p}_n = \overline{X}_n$ and its asymptotic standard error is
+    \[\hat{se}(\hat{p}_n) = \sqrt{\frac{\hat{p}_n(1 - \hat{p}_n)}{n}}\]
+    Since the maximum likelihood estimator for a transformation $\displaystyle \tau = h(p)$ is given by the plug-in estimator $\displaystyle \hat{\tau}_n = h(\hat{p}_n)$, consider
+    \[h'(p) = \frac{\partial h(p)}{\partial p} = \frac{1}{p} + \frac{1}{1 - p} = \frac{1}{p(1 - p)}\]
+    Using the $\displaystyle \delta$-method, the asymptotic standard error of the estimator $\displaystyle \hat{\tau}_n$ will be equal to
+    \[\hat{se}(\hat{\tau}_n) = |h'(\hat{p}_n)|\hat{se}(\hat{p}_n) = \frac{1}{\sqrt{n\hat{p}_n(1 - \hat{p}_n)}}\]
+\end{examplebox}
 
 \end{document}
