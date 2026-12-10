@@ -735,7 +735,7 @@ This algorithm starts with an initialization phase, where $\displaystyle K$ repr
     Choose $\displaystyle K$ random centroids $\displaystyle \mathbf{c}_1, \dots, \mathbf{c}_K$\;
     \While{not converged}{
         \ForEach{$\displaystyle \mathbf{x} \in \mathcal{D}$}{
-            Assign $\displaystyle \mathbf{x}$ to the cluster $\displaystyle C_j$ corresponding to $\displaystyle \arg\min_{j \in \{1, \dots, K\}} \lVert \mathbf{x} - \mathbf{c}_j \rVert_2^2$\;
+            Assign $\displaystyle \mathbf{x}$ to the cluster $\displaystyle C_j$ corresponding to $\displaystyle \underset{j \in \{1, \dots, K\}}{\arg\min} \lVert \mathbf{x} - \mathbf{c}_j \rVert_2^2$\;
         }
         \For{$j \gets 1, \dots, K$}{
             $\mathbf{c}_j \leftarrow \frac{1}{|C_j|} \sum_{\mathbf{x} \in C_j} \mathbf{x}$\;
@@ -771,7 +771,7 @@ After selecting the initial centroids, this algorithm proceeds with the same ite
     }
     \While{not converged}{
         \ForEach{$\displaystyle \mathbf{x} \in \mathcal{D}$}{
-            Assign $\displaystyle \mathbf{x}$ to the cluster $\displaystyle C_j$ corresponding to $\displaystyle \arg\min_{j \in \{1, \dots, K\}} \lVert \mathbf{x} - \mathbf{c}_j \rVert_2^2$\;
+            Assign $\displaystyle \mathbf{x}$ to the cluster $\displaystyle C_j$ corresponding to $\displaystyle \underset{j \in \{1, \dots, K\}}{\arg\min} \lVert \mathbf{x} - \mathbf{c}_j \rVert_2^2$\;
         }
         \For{$j \gets 1, \dots, K$}{
             $\mathbf{c}_j \leftarrow \frac{1}{|C_j|} \sum_{\mathbf{x} \in C_j} \mathbf{x}$\;
@@ -1030,7 +1030,7 @@ For this reason, Dijkstra's algorithm aims to solve this problem by iteratively 
         $\displaystyle len[v] \gets \ell_{sv}$\;
     }
     \While{$\displaystyle unexplored \neq \emptyset$}{
-        $\displaystyle v = \arg\min_{u \in unexplored} len[u]$\;
+        $\displaystyle v = \underset{u \in unexplored}{\arg\min} len[u]$\;
         $\displaystyle unexplored \gets unexplored \setminus \{v\}$\;
         \ForEach{$\displaystyle (v, u) \in E \cap (\{v\} \times unexplored)$}{
             \If{$\displaystyle len[v] + \ell_{vu} < len[u]$}{
@@ -1158,15 +1158,15 @@ A web graph is a simple directed graph $\displaystyle G = (V, E)$ where each nod
 
 \noindent During search ranking, the PageRank algorithm aims to determine the importance of each webpage by combining query-independent page importance and query-dependent relevance, meaning that
 \[score(q, P) = \lambda\text{importance}(P) + (1 - \lambda)\text{relevance}(q, P)\]
-While early heuristics focused on each page's in-degree, which represents the number of links pointing towards it, search ranking can be misleading due to link spamming, which consists of creating many pages that point towards a target page to inflate its score. \newline
+While early heuristics focused on each page's in-degree, search ranking can be misleading due to link spamming, which consists of creating many pages that point towards a target page to inflate its score. \newline
 For this reason, modern implementations of the PageRank algorithm weigh contributions from incoming links to ensure that
 \[score(j) \approx \sum_{(i, j) \in E} score(i)\]
 From a technical perspective, the PageRank algorithm is implemented as a ``random surfer'' model, where a user starts from a randomly chosen page and repeatedly follows a uniformly chosen outgoing link. \newline
 However, a pure random walk tends to be problematic when a web graph features sinks, which are nodes with no outgoing links, or unreachable disconnected nodes. \newline
 For this reason, the PageRank algorithm introduces a teleportation mechanism such that, at each step, the user selects a random node from $\displaystyle V$ with probability $\displaystyle \alpha$ or follows a random outgoing link with probability $\displaystyle 1 - \alpha$.
 \subsection{Formulating the PageRank algorithm using Markov chains}
-The PageRank algorithm is implemented as a discrete-time Markov chain over a state space $\displaystyle S = \{s_1, \dots, s_n\}$ that is governed using a transition probability matrix $\displaystyle \mathbf{P} \in [0, 1]^{n \times n}$ such that
-\[\mathbf{P}_{i, j} = \mathbb{P}(s_1 \to s_j) \text{ represents the probability of moving from $s_i$ to $s_j$.}\]
+The PageRank algorithm is implemented as a discrete-time Markov chain over a state space $\displaystyle \mathcal{S} = \{S_1, \dots, S_n\}$ that is governed using a transition probability matrix $\displaystyle \mathbf{P} \in [0, 1]^{n \times n}$ such that
+\[\mathbf{P}_{i, j} = \mathbb{P}(S_1 \to S_j) \text{ represents the probability of moving from $S_i$ to $S_j$.}\]
 In particular, a Markov chain is said to be ``memoryless'' because, at each step, the next state depends exclusively on the current state and not on what happened in the past.
 \begin{examplebox}[An idea of Markov chains]
     Consider the following Markov chain:
@@ -1257,7 +1257,7 @@ Therefore, let $\displaystyle \mathbf{q}^{(t)} = \begin{pmatrix}
         0.3 & 0.16 & 0.42 & 0.12 \\
     \end{pmatrix}\]
 \end{examplebox}
-\noindent By the Markov assumptions, it is possible to observe that the probability vector of a web graph always converges to the same scores, regardless of the chosen starting point. \newline
+\noindent By the Markov assumption, it is possible to observe that the probability vector of a web graph always converges to the same scores, regardless of the chosen starting point. \newline
 Given a Markov chain with transition probability matrix $\displaystyle \mathbf{P}$, a probability vector $\displaystyle \mathbf{\pi} \in [0, 1]^{1 \times n}$ is said to represent a ``stationary distribution'' if $\displaystyle \mathbf{\pi P} = \mathbf{\pi}$. \newline
 In particular, if a Markov chain is irreducible, meaning that the corresponding graph is strongly connected, and aperiodic, meaning that no node goes back to itself on a fixed repeating schedule, then it has a unique stationary distribution $\displaystyle \mathbf{\pi}$ and the algorithm converges to $\displaystyle \mathbf{\pi}$ for any initial probability vector $\displaystyle \mathbf{q}^{(0)}$. \newline
 Therefore, assuming no node in a web graph is a sink, the PageRank score $\displaystyle \pi_i$ of page $\displaystyle i$ satisfies
@@ -1299,7 +1299,7 @@ The algorithm goes on until only two super-nodes remain, providing a cut of the 
     Assuming the smallest cut-set has size $\displaystyle k$, it is possible to observe that each node in the graph must have degree at least $\displaystyle k$, resulting in
     \[2|E| = \sum_{v \in V} d_v \ge |V|k \Rightarrow |E| \ge \frac{|V|k}{2}\]
     This means that the success probability of the first step will be given by
-    \[\mathbb{P}(F_1) = \mathbb{P}(E_1) = 1 - \frac{k}{|E|} \ge 1 - \frac{2k}{|V|k} = 1 - \frac{2}{|V|}\]
+    \[\mathbb{P}(E_1) = 1 - \frac{k}{|E|} \ge 1 - \frac{2k}{|V|k} = 1 - \frac{2}{|V|} = \mathbb{P}(F_1) \text{ by definition.}\]
     At a generic step $\displaystyle i$, the graph  will have $\displaystyle (|V| - i + 1)$ nodes left and, assuming no edge from the minimum cut has been contracted during the previous steps, the smallest cut-set still has size $\displaystyle k$, which means that
     \[2|E| = \sum_{v \in V} d_v \ge (|V| - i + 1)k \Rightarrow |E| \ge \frac{(|V| - i + 1)k}{2}\]
     For this reason, the success probability of the $\displaystyle i^{th}$ step can be expressed as
@@ -1330,7 +1330,7 @@ For this reason, Karger's algorithm is typically run multiple times to increase 
     \Return{$\min(size)$}\;
 \end{algorithm}
 \noindent Assuming each run of the contraction algorithm is independent, it is possible to define an upper bound for the probability that all $\displaystyle T$ runs fail to find the optimal solution by considering
-\[\mathbb{P}(\{\text{All runs fail}\}) \leq \Bigg(1 - \frac{2}{|V|(|V| - 1)}\Bigg)^T \stackrel{e^x \ge x + 1}{\leq} \Bigg(e^{-\frac{2}{|V|(|V| - 1}}\Bigg)^T = e^{-\frac{2T}{|V|(|V| - 1)}}\]
+\[\mathbb{P}(\{\text{All runs fail}\}) \leq \Bigg(1 - \frac{2}{|V|(|V| - 1)}\Bigg)^T \stackrel{e^x \ge x + 1}{\leq} \Bigg(e^{-\frac{2}{|V|(|V| - 1)}}\Bigg)^T = e^{-\frac{2T}{|V|(|V| - 1)}}\]
 In particular, choosing $\displaystyle T \approx |V|(|V| - 1)\log(|V|)$ results in
 \[\mathbb{P}(\{\text{All runs fail}\}) \leq e^{-\frac{2T}{|V|(|V| - 1)}} = e^{-\frac{2|V|(|V| - 1)\log(|V|)}{|V|(|V| - 1)}} = e^{-2\log(|V|)} = \frac{1}{|V|^2}\]
 

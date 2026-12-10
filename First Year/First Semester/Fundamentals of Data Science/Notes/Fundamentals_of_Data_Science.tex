@@ -158,28 +158,28 @@ More specifically, Tom Mitchell defines machine learning as ``the study of algor
     \begin{itemize}
         \item The agent's performance $\displaystyle P$ is evaluated as the proportion of matches it wins against an arbitrary opponent.
         \item The task $\displaystyle T$ to perform is to train the model to make the correct moves during a match.
-        \item The experience $\displaystyle E$ used to train the agent comes from matches the agent plays against itself.
+        \item The experience $\displaystyle E$ comes from matches the agent plays against itself.
     \end{itemize}
 \end{examplebox}
 \noindent While machine learning and statistics typically use the same instruments and algorithms to discover patterns within data, the two fields are normally considered to be different areas because statistics follows a more rigorous inference-based approach, while machine learning focuses on making predictions using scalable and autonomous techniques.
 \section{Supervised learning}
 In a supervised learning task, the model is given some input examples $\displaystyle (\mathbf{x}, y)$ with the aim of learning a function $\displaystyle \hat{y} = h(\mathbf{x})$ that will be used to predict the target variable based on new, unseen data. \newline
-In particular, a supervised learning task can be formulated as a classification problem, which focuses on prediction discrete classes based on a probability distribution, or as a regression problem, which aims to predict continuous values.
+In particular, a supervised learning task can be formulated as a classification problem, which focuses on predicting discrete classes based on a probability distribution, or as a regression problem, which aims to predict continuous values.
 \begin{examplebox}[Some supervised learning tasks]
     Common classification tasks can include binary classification on the sentiment of a review or multi-class classification of which cat breed is featured in an image. \newline
     On the other hand, regression tasks can include univariate prediction of house prices or bivariate prediction of the freezing and boiling points of a chemical.
 \end{examplebox}
 \section{Unsupervised learning}
-In an unsupervised task, a model uses some input data $\displaystyle \mathbf{x}$ to discover patterns and structural relationships or to generate new data samples.
+In an unsupervised learning task, a model uses some input data $\displaystyle \mathbf{x}$ to discover patterns and structural relationships or to generate new data samples.
 \begin{examplebox}[Generative models as unsupervised learning]
     Generative models, such as generative adversarial networks or (variational) autoencoders, are considered to be an example of unsupervised learning because they learn how to create new data by sampling information from a distribution of unlabeled data.
 \end{examplebox}
 \section{Reinforcement learning}
-A reinforcement task is defined using a sequence of states, actions and rewards that the agent uses to find a policy that allows it to maximize its overall reward. \newline
-In this setting, the main challenges come from the stochastic nature of the task, which means that the environment might react differently to the same action, and the trade-off between exploitation and exploration as the agent needs to determine whether to stick to a known good policy or try out new actions in the hopes of obtaining a better reward.
+A reinforcement learning task is defined using a sequence of states, actions and rewards that the agent uses to find a policy that maximizes its overall reward. \newline
+The main challenges of reinforcement learning come from the stochastic nature of the task, which means that the environment might react differently to the same actions, and the trade-off between exploiting a known good policy or exploring new actions in the hope of obtaining a better reward.
 \begin{examplebox}[Chess as a reinforcement learning task]
-    It is possible to train an agent to play chess using reinforcement learning. \newline
-    In fact, the idea is to consider the task as a configuration $\displaystyle (S, A, R)$ in which $\displaystyle S$ represents the set of possible valid states and $\displaystyle A$ represents the set of possible legal moves, while the reward $\displaystyle R$ will be positive whenever the agent manages to take the opponent's pieces and negative whenever the agent loses its pieces.
+    Chess can be posed as a reinforcement learning task represented by the configuration $\displaystyle (S, A, R)$. \newline
+    In fact, $\displaystyle S$ represents the set of possible valid states and $\displaystyle A$ represents the set of possible legal moves, while the reward $\displaystyle R$ will be positive whenever the agent manages to take the opponent's pieces and negative whenever the agent loses its pieces.
 \end{examplebox}
 
 \chapter{Vectors}
@@ -282,7 +282,7 @@ In fact, this strategy ensures that, during decoding, the projected point provid
 \chapter{Optimization methods}
 \section{The goal of optimization}
 Given an objective function $\displaystyle g(\mathbf{w})$, optimization deals with finding the value $\displaystyle \mathbf{w}^*$ that minimizes or maximizes the function, which means that
-\[\mathbf{w}^* = \arg\min_{\mathbf{w}} g(\mathbf{w}) \text{ or } \mathbf{w}^* = \arg\max_{\mathbf{w}} g(\mathbf{w})\]
+\[\mathbf{w}^* = \underset{\mathbf{w}}{\arg\min} \text{ } g(\mathbf{w}) \text{ or } \mathbf{w}^* = \underset{\mathbf{w}}{\arg\max} \text{ } g(\mathbf{w})\]
 Additionally, maximizing an objective function $\displaystyle g(\mathbf{w})$ is always equivalent to minimizing $\displaystyle -g(\mathbf{w})$.
 \subsection{Zero-order optimization}
 Since zero-order optimization simply involves analysing the values taken by the objective function, it is possible to distinguish two types of solution:
@@ -519,9 +519,9 @@ Assuming data is generated by an unknown function $\displaystyle f$, a generic m
 Therefore, a machine learning algorithm aims to find an approximation $\displaystyle f \approx f^*$ by knowing that $\displaystyle f^*$ belongs to some model family $\displaystyle F$. \newline
 From a broader perspective, a supervised learning problem provides a dataset $\displaystyle \mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i = 1}^N$, where each data point has been sampled independent and identically distributed from an unknown distribution $\displaystyle p(\mathbf{x}, y)$, and introduces a loss function that gives the model a penalty if it uses a predicted value instead of the true label. \newline
 For this reason, the goal of a machine learning problem can be formulated as finding a function that can model the training data and generalize to make predictions on unseen data, resulting in
-\[f^* = \arg\min_{f \in F} \mathbb{E}_{p(\mathbf{x}, y)}[\mathcal{L}(f(\mathbf{x}), y)]\]
+\[f^* = \underset{f \in F}{\arg\min} \text{ } \mathbb{E}_{p(\mathbf{x}, y)}[\mathcal{L}(f(\mathbf{x}), y)]\]
 However, since the true probability distribution is unknown, the true average must be approximated using the sample average of the training data, meaning that
-\[f^* = \arg\min_{f \in F} \frac{1}{N}\sum_{i = 1}^N \mathcal{L}(f(\mathbf{x}_i), y_i)\]
+\[f^* = \underset{f \in F}{\arg\min} \text{ } \frac{1}{N}\sum_{i = 1}^N \mathcal{L}(f(\mathbf{x}_i), y_i)\]
 \section{Linear regression}
 Linear regression is a supervised machine learning algorithm that models a linear relationship between the input data and a (scalar) target variable using a linear function
 \[f_{\beta}(\mathbf{x}) = \mathbf{\beta}^T\mathbf{x} = \begin{pmatrix}
@@ -540,7 +540,7 @@ Linear regression is a supervised machine learning algorithm that models a linea
 \noindent Knowing that $\displaystyle y_i \approx \mathbf{\beta}^T\mathbf{x}_i$ if the residual $\displaystyle (y_i - \mathbf{\beta}^T\mathbf{x}_i)^2$ is small enough, it is possible to evaluate the quality of a linear regression model using the mean squared error metric given by
 \[MSE(\mathbf{\beta}, \mathcal{D}) = \frac{1}{N}\sum_{i = 1}^N (y_i - \mathbf{\beta}^T\mathbf{x}_i)^2\]
 Therefore, given a dataset $\displaystyle \mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i = 1}^N$, the linear regression algorithm computes the parameters
-\[\mathbf{\beta}^* = \arg\min_{\mathbf{\beta} \in \mathbb{R}^d} \mathcal{L}(\mathbf{\beta}, \mathcal{D}) = \arg\min_{\mathbf{\beta} \in \mathbb{R}^d} \frac{1}{N}\sum_{i = 1}^N (y_i - \mathbf{\beta}^T\mathbf{x}_i)^2 \text{, resulting in $f_{\mathbf{\beta}^*}(\mathbf{x}) = \mathbf{\beta}^{*T}\mathbf{x}$.}\]
+\[\mathbf{\beta}^* = \underset{\mathbf{\beta} \in \mathbb{R}^d}{\arg\min} \text{ } \mathcal{L}(\mathbf{\beta}, \mathcal{D}) = \underset{\mathbf{\beta} \in \mathbb{R}^d}{\arg\min} \text{ } \frac{1}{N}\sum_{i = 1}^N (y_i - \mathbf{\beta}^T\mathbf{x}_i)^2 \text{, resulting in $f_{\mathbf{\beta}^*}(\mathbf{x}) = \mathbf{\beta}^{*T}\mathbf{x}$.}\]
 These parameters are then optimized using gradient descent to minimize the mean squared error
 \begin{align*}
     MSE(\hat{\mathbf{\beta}}_0, \hat{\mathbf{\beta}}_1) &= \frac{1}{N}\sum_{i = 1}^N (y_i - \hat{y}_i)^2 = \frac{1}{N}\sum_{i = 1}^N (y_i - (\hat{\mathbf{\beta}}_0 + \hat{\mathbf{\beta}}_1\mathbf{x}_i))^2 \\
@@ -649,7 +649,7 @@ Under this setting, each observation is often assumed to be drawn from a Gaussia
     \ell(\mathbf{\beta}, \mathcal{D}) &= -\sum_{i = 1}^N \log(p_{\mathbf{\beta}}(y_i|\mathbf{x}_i)) = \frac{N\log(2\pi)}{2} + \frac{1}{2}\sum_{i = 1}^N (\mathbf{\beta}^T\mathbf{x}_i - y_i)^2
 \end{align*}
 Therefore, the goal is to express the target model as the prediction of $\displaystyle y$ that is most likely to occur given an input $\displaystyle \mathbf{x}$ and a parametrization $\displaystyle \mathbf{\beta}$, resulting in
-\[f_{\mathbf{\beta}}(\mathbf{x}) = \arg\max_{y} p_{\mathbf{\beta}}(y|\mathbf{x}) = \mathbf{\beta}^T\mathbf{x}\]
+\[f_{\mathbf{\beta}}(\mathbf{x}) = \underset{y}{\arg\max} \text{ } p_{\mathbf{\beta}}(y|\mathbf{x}) = \mathbf{\beta}^T\mathbf{x}\]
 \subsection{Logistic regression}
 When performing logistic regression, a linear model computes a scalar score $\displaystyle s(\mathbf{x}_i) = \mathbf{\beta}^T\mathbf{x}_i$ that measures how much a data point $\displaystyle \mathbf{x}_i \in \mathbb{R}^d$ projects along the direction described by $\displaystyle \mathbf{\beta}$. \newline
 Since the decision boundary occurs whenever $\displaystyle p_{\mathbf{\beta}}(Y = 0|\mathbf{x}_i) = p_{\mathbf{\beta}}(Y = 1|\mathbf{x}_i)$, which happens if $\displaystyle \mathbf{\beta}^T\mathbf{x}_i = 0$, it is possible to model this boundary as a separating hyperplane that is perpendicular to $\displaystyle \mathbf{\beta}$ and passes through the origin. \newline
@@ -800,7 +800,7 @@ While parametric models assume a fixed functional form $\displaystyle f_{\mathbf
 \section{The $\displaystyle K$-nearest neighbours algorithm}
 Starting from a training dataset $\displaystyle \mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i = 1}^N$, the $\displaystyle K$-nearest neighbours algorithm aims to classify a new data point $\displaystyle \mathbf{x}$ based on geometric proximity. \newline
 In fact, this algorithm first finds the $\displaystyle K$ training data points that are closest to $\displaystyle \mathbf{x}$ and then predicts the class label through a majority among these neighbours, meaning that
-\[i_1, \dots, i_K = K\text{-}\arg\min_{i \in \{1, \dots N\}} \text{dist}(\mathbf{x}, \mathbf{x}_i) \text{, from which } y = \text{Mode}(y_{i_1}, \dots, y_{i_K})\]
+\[i_1, \dots, i_K = K\text{-}\underset{i \in \{1, \dots N\}}{\arg\min} \text{ } \text{dist}(\mathbf{x}, \mathbf{x}_i) \text{, from which $y = \text{Mode}(y_{i_1}, \dots, y_{i_K})$.}\]
 From a technical standpoint, the $\displaystyle K$-nearest neighbours algorithm has no explicit training phase and, rather than minimizing a loss function for optimization, model performance is evaluated using dedicated metrics.
 \begin{figure}[H]
     \centering
@@ -1852,7 +1852,7 @@ The Girvan-Newman algorithm is a divisive hierarchical method that repeatedly re
 \section{The Louvain method}
 The Louvain method is an agglomerative heuristic rule that greedily optimizes modularity in two repeating phases. \newline
 In fact, the algorithm starts with a local moving phase, where each node starts in its own community and moves to the community that yields the maximum positive gain in modularity. \newline
-Next, an aggregation step builds a new network where the nodes represents the communities found during the previous step and the edges reflect connections between and within communities. \newline
+Next, an aggregation step builds a new network where the nodes represent the communities found during the previous step and the edges reflect connections between and within communities. \newline
 This algorithm goes on until modularity cannot be improved anymore.
 \begin{figure}[H]
     \centering
