@@ -54,6 +54,7 @@
 | December 3 | Statistical functionals, Monte Carlo estimation and non-parametric bootstrapping. |
 | December 4 | Bootstrapping methods for confidence intervals. |
 | December 9 | Parametric inference: Method of Moments and Maximum Likelihood Estimation. |
+| ~~December 10~~ | This class was cancelled. |
 
 </details>
 
