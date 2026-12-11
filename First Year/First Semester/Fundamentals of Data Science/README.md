@@ -60,6 +60,7 @@
 | December 4 | Transfer learning and generalization. |
 | ~~December 7~~ | This lecture was cancelled. |
 | ~~December 10~~ | This lecture was cancelled. |
+| December 11 | Introduction to generative models and information theory. |
 
 </details>
 
