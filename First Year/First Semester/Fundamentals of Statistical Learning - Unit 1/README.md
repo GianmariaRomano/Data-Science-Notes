@@ -52,9 +52,10 @@
 | November 27 | Introduction to set estimation via confidence intervals. |
 | December 2 | Confidence intervals. |
 | December 3 | Statistical functionals, Monte Carlo estimation and non-parametric bootstrapping. |
-| December 4 | Bootstrapping methods for confidence intervals. |
+| December 4 | Non-parametric bootstrapping methods for confidence intervals. |
 | December 9 | Parametric inference: Method of Moments and Maximum Likelihood Estimation. |
-| ~~December 10~~ | This class was cancelled. |
+| ~~December 10~~ | This lecture was cancelled. |
+| December 11 | The (multivariate) $\delta$-method, parametric bootstrapping and model selection. |
 
 </details>
 
