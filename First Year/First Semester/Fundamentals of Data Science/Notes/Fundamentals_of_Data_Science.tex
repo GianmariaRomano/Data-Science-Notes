@@ -1339,6 +1339,96 @@ Furthermore, pipeline adaptation methods include in-context learning, where the 
     By contrast, if the labels for the two examples are swapped, the query will instead point towards class label $\displaystyle B$.
 \end{examplebox}
 
+\chapter{Generative models}
+\section{The idea behind generative models}
+A generative model learns a probability distribution over observations so that sampling from this distribution reproduces the variability seen across real data. \newline
+In particular, a generative model can be trained to perform unconditional generation, where the model learns a marginal distribution $\displaystyle p(x)$ to generate new samples from scratch, or conditional generation, where the model learns a conditional distribution $\displaystyle p(x|y)$ to generate samples that match class $\displaystyle y$.
+\begin{examplebox}[The ``mix of marbles'' model]
+    A bag contains eight marbles: four of these marbles are blue, two marbles are grey, one marble is yellow and one marble is green.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.55\linewidth]{images/marble_sample.png}
+        \caption{Observed draws from a bag of marbles.}
+        \label{fig:marble_sample}
+    \end{figure}
+    \noindent Drawing one marble at random with replacement and recording the observed colour allows to construct a dataset that will be governed by the colour distribution. \newline
+    However, since a generative model does not know the true distribution, it will sample new data using an estimated distribution based on the observed samples.
+\end{examplebox}
+\section{Analysing generative models using information theory}
+In general, the behaviour of a generative model can often be described using binary questions that can be encoded using bit strings. \newline
+In fact, this approach allows to measure the information learned by observing an event $\displaystyle x$, which occurs with probability $\displaystyle P(x)$ as $\displaystyle I(x) = -\log_2((P(x))$. \newline
+In particular, the entropy of the true distribution $\displaystyle P$ measures the average uncertainty of an outcome under this distribution, meaning that
+\[H(P) = -\sum_x P(x)\log_2(P(x))\]
+Assuming the outcomes drawn from the true distribution $\displaystyle P$ are represented with encodings from an approximation $\displaystyle Q$, the cross-entropy between $\displaystyle P$ and $\displaystyle Q$ is measured as
+\[H(P, Q) = -\sum_x P(x)\log_2(Q(x))\]
+Overall, these two quantities are related by the Kullback-Leibler divergence, which quantifies the bit penalty incurred when $\displaystyle Q$ does not match $\displaystyle P$, meaning that
+\[H(P, Q) = H(P) + D_{KL}(P || Q) \Rightarrow D_{KL}(P || Q) = \mathbb{E}_P\Bigg(\log_2\Bigg(\frac{P(x)}{Q(x)}\Bigg)\Bigg)\]
+\begin{examplebox}[Computing information for the ``mix of marbles'' model]
+    The following table compares bit costs for encoding an observation using the encodings of the true distribution $\displaystyle P$ and the encodings of a uniform distribution $\displaystyle Q$:
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{|c|c|c|c|c|}
+            \hline
+            \textbf{Outcome ($\displaystyle x$)} & \textbf{$\displaystyle P(x)$} & \textbf{Bits with $\displaystyle P(x)$} & \textbf{$\displaystyle Q(x)$} & \textbf{Bits with $\displaystyle Q(x)$} \\
+            \hline
+            Blue & $\displaystyle 0.5$ & $\displaystyle 1$ & $\displaystyle 0.25$ & $\displaystyle 2$ \\
+            \hline
+            Grey & $\displaystyle 0.25$ & $\displaystyle 2$ & $\displaystyle 0.25$ & $\displaystyle 2$ \\
+            \hline
+            Yellow & $\displaystyle 0.125$ & $\displaystyle 3$ & $\displaystyle 0.25$ & $\displaystyle 2$ \\
+            \hline
+            Green & $\displaystyle 0.125$ & $\displaystyle 3$ & $\displaystyle 0.25$ & $\displaystyle 2$ \\
+            \hline
+        \end{tabular}
+        \caption{Comparing information between the true distribution and a uniform model.}
+        \label{tab:marble_information}
+    \end{table}
+    \noindent Using this information, it is possible to compute the entropy of the true distribution and the cross-entropy between the true distribution and the uniform model as
+    \begin{align*}
+        H(P) &= -\sum_x P(x)\log_2(P(x)) = (0.5 \cdot 1) + (0.25 \cdot 2) + (0.125 \cdot 3) + (0.125 \cdot 3) = 1.75 \\
+        H(P, Q) &= -\sum_x P(x)\log_2(Q(x)) = (0.5 \cdot 2) + (0.25 \cdot 2) + (0.125 \cdot 2) + (0.125 \cdot 2) = 2
+    \end{align*}
+    This means that the Kullback-Leibler divergence between the true distribution and the uniform model will correspond to $\displaystyle 0.25$ bits per draw.
+\end{examplebox}
+\noindent For this reason, classification models are often trained to minimize the cross-entropy loss because a large prediction error provides more information when optimizing the model.
+\section{Autoencoders}
+If class labels are not available, a sample can supply its target through self-supervised learning strategies. \newline
+In fact, an autoencoder is a generative model that aims to reconstruct a representation using an encoder module, which compresses visible patches into features, and a decoder module, which exploits features and positions to learn hidden patches.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/self_supervised_learning.png}
+    \caption{Self-supervised learning for an autoencoder.}
+    \label{fig:self_supervised_learning}
+\end{figure}
+\noindent However, an autencoder has limited applicability because it can only learn an approximation of the identity function using visible evidence from the training dataset.
+\subsection{Variational autoencoders}
+A variational autoencoder allows  to generate samples before observing data by introducing a latent code $\displaystyle z$ from a prior distribution $\displaystyle p(z)$. \newline
+In fact, a variational autoencoder samples a code $\displaystyle z \sim p(z)$ and gives it to the decoder module $\displaystyle p_{\mathbf{\theta}}(x|z)$, whose behaviour is defined by the weights $\displaystyle \mathbf{\theta}$, to produce pixel probabilities for a sample $\displaystyle x$. \newline
+Therefore, if the training dataset comes from a distribution $\displaystyle P_{data}$, the generator $\displaystyle p_{\mathbf{\theta}}$ can be evaluated using the cross-entropy function $\displaystyle H(P_{data}, p_{\mathbf{\theta}}) = H(P_{data}) + D_{KL}(P_{data} || p_{\mathbf{\theta}})$. \newline
+Since the entropy of the true distribution does not depend on the weights $\displaystyle \mathbf{\theta}$, optimizing the generator by minimizing the cross-entropy function is equivalent to performing maximum likelihood estimation.
+\begin{examplebox}[Evaluating settings when generating digits]
+    A generator chooses between two settings, $\displaystyle A$ and $\displaystyle B$, with equal prior probability.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.45\linewidth]{images/vae_bayes.png}
+        \caption{Samples generated under each possible setting.}
+        \label{fig:vae_bayes}
+    \end{figure}
+    \noindent Assuming the observed sample places the digit on the left, it is possible to update the posterior probability of each setting using Bayes' rule, resulting in
+    \[\mathbb{P}(A|\text{Left}) = \frac{\mathbb{P}(\text{Left}|A)\mathbb{P}(A)}{\mathbb{P}(\text{Left})} = \frac{\frac{3}{4} \cdot \frac{1}{2}}{\frac{1}{2}} = \frac{3}{4} \quad \mathbb{P}(B|\text{Left}) = \frac{\mathbb{P}(\text{Left}|B)\mathbb{P}(B)}{\mathbb{P}(\text{Left})} = \frac{\frac{1}{4} \cdot \frac{1}{2}}{\frac{1}{2}} = \frac{1}{4}\]
+\end{examplebox}
+\noindent When the latent code $\displaystyle z$ is continuous, the marginal distribution of a sample $\displaystyle x$ is expressed as
+\[p_{\mathbf{\theta}}(x) = \int p(z)p_{\mathbf{\theta}}(x|z) \ dz\]
+Since this quantity is unfeasible to compute in high-dimensional settings, a variational autoencoder trains an encoder network with weights $\displaystyle \mathbf{\phi}$ to find an approximation $\displaystyle q_{\mathbf{\phi}}(z|x) \approx p_{\mathbf{\theta}}(z|x)$ of the posterior distribution. \newline
+Therefore, during training, a sample $\displaystyle x$ enters the encoder and a sampled code $\displaystyle z \sim q_{\mathbf{\phi}}(z|x)$ is passed to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a reconstruction $\displaystyle x'$ of the original input. \newline
+During inference, the model instead draws a latent code $\displaystyle z \sim p(z)$ and passes it to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a new sample.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/vae_reconstruction.png}
+    \caption{The reconstruction mechanism in a variational autoencoder.}
+    \label{fig:vae_reconstruction}
+\end{figure}
+
 \part{Network Science}
 
 \chapter{Understanding networks}

@@ -2424,7 +2424,7 @@ Given a random variable $\displaystyle X \sim f(x|\theta)$, with $\displaystyle 
 \[s(X|\theta) ) \frac{\partial\log(f(x|\theta))}{\partial\theta}\]
 For an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim f(x|\theta)$, the Fisher information, which measures the amount of information the sample provides about the (unknown) parameter, is expressed as
 \[\mathcal{I}_n(\theta) = \mathbb{V}\Bigg(\sum_{i = 1}^n s(X_i|\theta)\Bigg) \stackrel{\text{IID}}{=} \sum_{i = 1}^n \mathbb{V}(s(X_i|\theta)) = n\mathbb{V}(s(X|\theta)) = n\mathcal{I}(\theta)\]
-Under suitable conditions, the Fisher information for a single random variable can be formulated as
+Under a well-specified setup, the Fisher information for a single parameter can be formulated as
 \[\mathcal{I}(\theta) = -\mathbb{E}\Bigg(\frac{\partial s(X|\theta)}{\partial\theta}\Bigg) = -\mathbb{E}\Bigg(\frac{\partial^2\log(f(X|\theta))}{\partial\theta^2}\Bigg) = -\int\Bigg(\frac{\partial^2\log(f(x|\theta))}{\partial\theta^2}\Bigg)f(x|\theta) \ d\theta\]
 Moreover, if $\displaystyle \hat{\theta}_n$ is an estimator for $\displaystyle \theta$ with standard error $\displaystyle se(\hat{\theta}_n) = \sqrt{\mathbb{V}(\hat{\theta}_n)}$, the, for large samples, one has $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, se^2(\hat{\theta}_n))$ and the asymptotic standard error can be approximated as
 \[se(\hat{\theta}_n) \approx \frac{1}{\sqrt{\mathcal{I}_n(\theta)}} \text{, which means that more information available reduces the standard error.}\]
@@ -2436,11 +2436,11 @@ While these quantities depend on the unknown parameter $\displaystyle \theta$, i
     Therefore, the Fisher information and the estimated asymptotic standard error of the estimator will be given by
     \[\mathcal{I}(p) = \mathbb{E}\Bigg(-\frac{\partial s(X|p)}{\partial p}\Bigg) = \frac{1}{p(1 - p)} \Rightarrow \hat{se}(\hat{p}_n) = \frac{1}{\sqrt{\mathcal{I}_n(\hat{p}_n)}} = \frac{1}{\sqrt{n\mathcal{I}(\hat{p}_n)}} = \sqrt{\frac{\hat{p}_n(1 - \hat{p}_n)}{n}}\]
 \end{examplebox}
-\noindent Overall, the asymptotic nature of maximum likelihood estimators provides a simple mechanism for constructing normal confidence intervals for a parameter $\displaystyle \theta$. \newline
+\noindent Overall, the asymptotic normality of maximum likelihood estimators provides a simple mechanism for constructing normal confidence intervals for a parameter $\displaystyle \theta$. \newline
 When considering a transformation $\displaystyle \tau = h(\theta)$, where $\displaystyle h$ is a differentiable function and $\displaystyle h'(\theta) \neq 0$, the $\displaystyle \delta$-method ensures that
-\[\frac{\hat{\tau}_n - \tau}{\hat{se}(\hat{\tau}_n)} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se} = |h'(\hat{\theta}_n)|\hat{se}(\hat{\theta}_n)$.}\]
-In fact, this approximation allows to construct an asymptotic $\displaystyle (1 - \alpha)$ normal confidence interval for $\displaystyle \theta$ of type
-\[C_n(\alpha) = (\hat{\tau}_n - z_{\frac{\alpha}{2}}\hat{se}(\hat{\tau}_n), \hat{\tau}_n + z_{\frac{\alpha}{2}}\hat{se}(\hat{\tau}_n))\]
+\[\frac{\hat{\tau}_n - \tau}{\hat{se}(\hat{\tau}_n)} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se}(\hat{\tau}_n) = |h'(\hat{\theta}_n)|\hat{se}(\hat{\theta}_n)$.}\]
+In fact, this approximation allows to construct an asymptotic $\displaystyle (1 - \alpha)$ normal confidence interval for $\displaystyle \tau$ of type
+\[C_n(\alpha) = [\hat{\tau}_n - z_{\frac{\alpha}{2}}\hat{se}(\hat{\tau}_n), \hat{\tau}_n + z_{\frac{\alpha}{2}}\hat{se}(\hat{\tau}_n)]\]
 \begin{examplebox}[An application of the $\displaystyle \delta$-method to maximum likelihood estimation]
     Given a random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim Ber(p)$, consider the transformation
     \[\tau = h(p) = \log\Bigg(\frac{p}{1 - p}\Bigg)\]
@@ -2451,5 +2451,94 @@ In fact, this approximation allows to construct an asymptotic $\displaystyle (1 
     Using the $\displaystyle \delta$-method, the asymptotic standard error of the estimator $\displaystyle \hat{\tau}_n$ will be equal to
     \[\hat{se}(\hat{\tau}_n) = |h'(\hat{p}_n)|\hat{se}(\hat{p}_n) = \frac{1}{\sqrt{n\hat{p}_n(1 - \hat{p}_n)}}\]
 \end{examplebox}
+\noindent In particular, the $\displaystyle \delta$-method can be extended to multivariate parameters $\displaystyle \mathbf{\theta} \in \mathbb{R}^k$. \newline
+Assuming $\displaystyle \hat{\mathbf{\theta}}$ is the maximum likelihood estimator for the parameter vector $\displaystyle \mathbf{\theta}$, it is possible to define the Hessian matrix of the log-likelihood function $\displaystyle \ell_n$ as
+\[\mathbb{H}_{r, r} = \frac{\partial^2\ell_n(\mathbf{\theta})}{\partial\theta_r^2} \quad\quad\quad \mathbb{H}_{r, s} = \frac{\partial^2\ell_n(\mathbf{\theta})}{\partial\theta_r\partial\theta_s}\]
+Using the Hessian matrix, it is possible to construct the Fisher information matrix for $\displaystyle \mathbf{\theta}$ by considering
+\[\mathcal{I}_n(\mathbf{\theta}) = \begin{pmatrix}
+    \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{1, 1}) & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{1, 2}) & \dots & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{1, k}) \\
+    \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{2, 1}) & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{2, 2}) & \dots & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{2, k}) \\
+    \vdots & \vdots & \ddots & \vdots \\
+    \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{k, 1}) & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{k, 2}) & \dots & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{k, k}) \\
+\end{pmatrix} \text{, from which $\mathbb{V} = \mathbb{V}_n(\mathbf{\theta}) = \mathcal{I}_n^{-1}(\mathbf{\theta})$.}\]
+Under appropriate regularity conditions, it is possible to show that $\displaystyle (\hat{\mathbf{\theta}} - \mathbf{\theta}) \stackrel{.}{\sim} \mathcal{N}_k(\mathbf{0}, \mathbb{V})$. \newline
+In particular, if $\displaystyle \hat{\theta}_r$ denotes the $\displaystyle r^{th}$ component of the estimator $\displaystyle \mathbf{\theta}$, then
+\[\frac{\hat{\theta}_r - \theta_r}{\hat{se}_r} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se}_r = \mathbb{V}_{r, r}$.}\]
+Additionally, the approximate covariance between components $\displaystyle \hat{\theta}_r$ and $\displaystyle \hat{\theta}_s$ is given by $\displaystyle \mathbb{V}_{r, s}$. \newline
+Furthermore, the $\displaystyle \delta$-method can be applied to many-to-one maps $\displaystyle \tau = h(\mathbf{\theta})$ as well. \newline
+Assuming $\displaystyle \hat{\nabla}h = \nabla h(\hat{\mathbf{\theta}}) \neq \mathbf{0}$, let $\displaystyle \hat{\tau} = h(\hat{\mathbf{\theta}})$ and $\displaystyle \hat{\mathbb{V}} = \mathbb{V}(\hat{\mathbf{\theta}})$: it is possible to state that
+\[\frac{\hat{\tau} - \tau}{\hat{se}(\hat{\tau})} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se}(\hat{\tau}) = \sqrt{(\hat{\nabla}h)^T\hat{\mathbb{V}}(\hat{\nabla}h)}$.}\]
+\begin{examplebox}[The coefficient of variation of a Gaussian population]
+    Given a random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim \mathcal{N}(\mu, \sigma^2)$, define the coefficient of variation as a many-to-one transformation $\tau = h(\mu, \sigma) = \frac{\sigma}{\mu}$, meaning that
+    \[\nabla h(\mu, \sigma) = \begin{pmatrix}
+        \frac{\partial h}{\partial\mu} \\
+        \frac{\partial h}{\partial\sigma} \\
+    \end{pmatrix} = \begin{pmatrix}
+        -\frac{\sigma}{\mu^2} \\
+        \frac{1}{\mu} \\
+    \end{pmatrix}\]
+    It is possible to show that the Fisher information matrix will be given by
+    \[\mathcal{I}_n(\mu, \sigma) = \begin{pmatrix}
+        \frac{n}{\sigma^2} & 0 \\
+        0 & \frac{2n}{\sigma^2} \\
+    \end{pmatrix} \Rightarrow \mathbb{V}_n(\mu, \sigma) = \mathcal{I}_n^{-1}(\mu, \sigma) = \frac{1}{n}\begin{pmatrix}
+        \sigma^2 & 0 \\
+        0 & \frac{\sigma^2}{2} \\
+    \end{pmatrix}\]
+    Therefore, the asymptotic estimate of the standard error of the coefficient of variation will be given by
+    \[\hat{se}(\hat{\tau}) = \frac{1}{\sqrt{n}}\sqrt{\frac{1}{\hat{\mu}^4} + \frac{\hat{\sigma}^2}{\hat{\mu}^2}}\]
+\end{examplebox}
+\noindent In general, the $\displaystyle \delta$-method is implemented using iterative numerical methods, such as the Newton-Raphson method, that are provided by the \texttt{fitdistr()} function in R.
+\section{Parametric bootstrapping}
+Parametric bootstrapping provides a computationally simpler method for computing standard error and confidence intervals. \newline
+In fact, parametric bootstrapping approximates the sampling distribution of a consistent estimator $\hat{\theta}_n$ by simulating $\displaystyle B$ independent datasets of size $\displaystyle n$ from the fitted parametric model $\displaystyle F_{\hat{\theta}_n}$. \newline
+In particular, evaluating the estimator on each simulated sample yields a sequence of bootstrap replicates $\displaystyle \theta_n^*$ that are used to compute standard errors and confidence intervals. \newline
+However, even though parametric bootstrapping tends to outperform non-parametric bootstrapping on smaller sample sizes when the model is well-specified, this approach fails whenever the model is miss-specified.
+\section{Model selection}
+Since parametric inference gains efficiency when the chosen model is well-specified, it is necessary to compare and select among a group of candidate models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ on an observed dataset $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$. \newline
+Overall, the goal of model selection is either to achieve the best predictive performance without assuming any candidate model is correct or to identify the true model under the assumption that one candidate model contains the true data generating process.
+\subsection{The Akaike information criterion}
+Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
+\[\mathcal{M}_j = \{f(x|\mathbf{\theta}_j) : \mathbf{\theta}_j \in \Theta_j\} \text{ } \forall j \in \{1, \dots, k\}\]
+Assuming a dataset $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ has been drawn from an unknown density $\displaystyle f_X$, which is not assumed to belong to any of the candidate models, let $\displaystyle \hat{\mathbf{\theta}}_j$ be the maximum likelihood estimator from model $\displaystyle \mathcal{M}_j$ and define
+\[\hat{f}_j(x) = f_j(x|\hat{\mathbf{\theta}}_j) \text{ as an estimate of $f_X$ based on model $\mathcal{M}_j$.}\]
+It is possible to measure how good $\displaystyle \hat{f}_j$ is as an estimate of $\displaystyle f_X$ using the Kullback-Leibler divergence, which is defined as
+\begin{align*}
+    \mathcal{L}(f_X, \hat{f}_j) = D_{KL}(f_X || \hat{f}_j)
+        &= \int f_X(x)\log\Bigg(\frac{f_X(x)}{\hat{f}_j(x)}\Bigg) \ dx \\
+        &= \underbrace{\int f_X(x)\log(f_X(x)) \ dx}_{-H(f_X) \text{ entropy of } f_X} + \underbrace{\Bigg(-\int f_X(x)\log(\hat{f}_j(x)) \ dx\Bigg)}_{H(f_X, \hat{f}_j) \text{ cross-entropy}}
+\end{align*}
+Since minimizing the Kullback-Leibler divergence is equivalent to maximizing the negative cross-entropy function, pick the model $\displaystyle \mathcal{M}_{\hat{j}}$ such that
+\[\hat{j} = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } \int f_X(x)\log(\hat{f}_j(x)) \ dx = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } \mathbb{E}_{f_X}(\log(\hat{f}_j(x))) = R_j\]
+Since the risk function depends on the unknown density $\displaystyle f_X$, it is possible to make an estimate using the following plug-in estimator:
+\[\tilde{R}_j = \frac{1}{n}\sum_{i = 1}^n \log(\hat{f}_j(X_i)) = \frac{\ell_{n_j}(\hat{\mathbf{\theta}}_j)}{n} \text{, where $\ell_{n_j}(\hat{\mathbf{\theta}}_j)$ is the log-likelihood function for model $\mathcal{M}_j$.}\]
+However, this estimate is biased because the dataset is used first to get the maximum likelihood estimator and then to estimate the risk. \newline
+In fact, it was shown that the bias of the plug-in estimator for the risk function corresponds to
+\[bias(\tilde{R}_j) \approx \frac{dim(\Theta_j)}{n}\]
+For this reason, the Akaike information criterion introduces a penalty on complex models by correcting the empirical risk as follows:
+\[\hat{R}_j = \frac{\ell_{n_j}(\hat{\mathbf{\theta}}_j)}{n} - \frac{dim(\Theta_j)}{n} \text{, from which $AIC_j = 2n\hat{R}_j = 2\ell_{n_j}(\hat{\mathbf{\theta}}_j) - 2dim(\Theta_j)$.}\]
+\subsection{Cross-validation}
+Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
+\[\mathcal{M}_j = \{f(x|\mathbf{\theta}_j) : \mathbf{\theta}_j \in \Theta_j\} \text{ } \forall j \in \{1, \dots, k\}\]
+Assuming the observed dataset contains $\displaystyle 2n$ data points, the cross-validation technique splits the data points into a training set $\displaystyle Tr_n = \{X_1, \dots, X_n\}$ and a testing set $\displaystyle Te_n = \{X_1, \dots, X_n\}$. \newline
+After each model is fitted on the training set to find the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_j$, the testing set is used to define the cross-validation estimator has
+\[\widehat{CV}_j = \frac{1}{n}\sum_{i = 1}^n \log(f(X_i|\hat{\mathbf{\theta}}_j)) \text{ for each candidate model.}\]
+Since each maximum likelihood estimator is independent from the testing set, it is possible to observe that $\displaystyle \mathbb{E}(\widehat{CV}_j) = R_j = \mathbb{E}_{f_X}(\log(\hat{f}_j(X)))$. \newline
+Assuming $\displaystyle |\log(f(x|\mathbf{\theta}))| < B < +\infty$, it is possible to combinae Hoeffding's inequality with Boole's inequality to state that
+\[\mathbb{P}\Bigg(\max_{j \in \{1, \dots, k\}} |\widehat{CV}_j - R_j| > \varepsilon\Bigg) \leq 2ke^{-\frac{2n\varepsilon^2}{2B^2}}\]
+In particular, for a fixed value $\displaystyle \alpha \in (0, 1)$, one has
+\[\mathbb{P}\Bigg(\max_{j \in \{1, \dots, k\}} |\widehat{CV}_j - R_j| < \varepsilon_n(\alpha)\Bigg) \ge 1 - \alpha \text{, with $\varepsilon_n(\alpha) = \sqrt{\frac{2B^2\ln\big(\frac{2k}{\alpha}\big)}{n}}$.}\]
+Therefore, for the model $\displaystyle \mathcal{M}_{\hat{j}}$ that maximizes the cross-validation estimator $\displaystyle \widehat{CV}_j$, with probability at least $\displaystyle (1 - \alpha)$ one has
+\[R_{\hat{j}} \leq \widehat{CV}_{\hat{j}} + \varepsilon_n(\alpha) \stackrel{j^* = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } R_j}{\leq} \widehat{CV}_{j^*} + \varepsilon_n(\alpha) \leq R_{j^*} + 2\varepsilon_n(\alpha)\]
+This result ensures that, with high probability, the model chosen using a cross-validation technique will be sub-optimal by at most $\displaystyle 2\varepsilon_n(\alpha)$.
+\subsection{The Bayes information criterion}
+Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
+\[\mathcal{M}_j = \{f(x|\mathbf{\theta}_j) : \mathbf{\theta}_j \in \Theta_j\} \text{ } \forall j \in \{1, \dots, k\}\]
+Assuming a parametric model is well-specified, the Bayes information criterion can be seen as a variant of the Akaike information criterion with a harsher penalty on complex models because
+\[BIC_j = \ell_{n_j}(\hat{\mathbf{\theta}}_j) - \Bigg(\frac{\log(n)}{n}\Bigg)dim(\Theta_j)\]
+In fact, starting from a prior $\displaystyle \{\lambda_1, \dots, \lambda_k\}$ on each candidate model and a prior distribution $\displaystyle p_j(\mathbf{\theta}_j)$ on the corresponding parameter vectors, Bayes' rule allows to define the posterior probability of each candidate model as
+\[\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n) = \frac{\mathbb{P}(\mathcal{D}_n|\mathcal{M}_j)\mathbb{P}(\mathcal{M}_j)}{\sum_{s = 1}^k \mathbb{P}(\mathcal{D}_n|\mathcal{M}_s)\mathbb{P}(\mathcal{M}_s)} = \frac{\lambda_j \cdot \int \mathcal{L}_{n_j}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_j) \ d\mathbf{\theta}_j}{\sum_{s = 1}^k \lambda_s \cdot \int \mathcal{L}_{n_s}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_s) \ d\mathbf{\theta}_s}\]
+In fact, it is possible to observe that $\displaystyle \log(\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n)) \approx BIC_j$ for large samples. \newline
+Therefore if the true density $\displaystyle f_X$ belongs to (at least) one candidate model in $\displaystyle \mathfrak{M}$, let $\displaystyle M_{j^*}$ be the fewest-parameter model: it is possible to show that the $\displaystyle \hat{j}$ made using the Bayes information criterion converges in probability $\displaystyle j^*$.
 
 \end{document}
