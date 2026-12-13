@@ -220,7 +220,7 @@ According to this definition, a probability measure function $\displaystyle \mat
 \end{examplebox}
 \noindent As a consequence to Kolmogorov's axiomatic definition of probability, every probability space $\displaystyle (\Omega, \mathbb{P})$ satisfies the property that $\displaystyle \mathbb{P}(A^C) = 1 - \mathbb{P}(A) \text{ } \forall A \subseteq \Omega$.
 \begin{proofbox}
-    Consider the partition $\displaystyle \Omega = A \cup A^C$ and apply Kolmogorov's axioms.
+    Consider the partition $\displaystyle \Omega = A \cup A^C$ and apply Kolmogorov's axioms to get
     \[1 = \mathbb{P}(\Omega) = \mathbb{P}(A \cup A^C) = \mathbb{P}(A) + \mathbb{P}(A^C) \Rightarrow \mathbb{P}(A^C) = 1 - \mathbb{P}(A)\]
 \end{proofbox}
 \subsection{Probability bounds}
@@ -243,7 +243,7 @@ Boole's inequality states that, for every sequence of events $\displaystyle \{A_
 \noindent As a consequence to Boole's inequality, Bonferroni's inequality states that, for every sequence of events $\displaystyle \{A_1, \dots, A_n\}$, it must be the case that
 \[\mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg) \ge \sum_{i = 1}^n \mathbb{P}(A_i) - (n - 1)\]
 \begin{proofbox}
-    Reformulate the joint probability of the events using De Morgan's laws.
+    Reformulate the joint probability of the events using De Morgan's laws, resulting in
     \begin{align*}
         \mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg)
             &= 1 - \mathbb{P}\Bigg(\Bigg(\bigcap_{i = 1}^n A_i\Bigg)^C\Bigg) \stackrel{\text{De Morgan}}{=} 1 - \mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i^C\Bigg) \\
@@ -270,7 +270,7 @@ Given a sample space $\displaystyle \Omega$, the conditional probability that ev
     \[\mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i\Bigg|B\Bigg) = \sum_{i = 1}^n \mathbb{P}(A_i|B)\]
     As a consequence, it is always the case that $\displaystyle \mathbb{P}(A^C|B) = 1 - \mathbb{P}(A|B) \text{ } \forall A \subseteq \Omega$.
     \begin{proofbox}
-        Let $\displaystyle B = B \cap \Omega$ on the partition $\displaystyle \Omega = A \cup A^C$.
+        Let $\displaystyle B = B \cap \Omega$ on the partition $\displaystyle \Omega = A \cup A^C$:
         \begin{align*}
             \mathbb{P}(B)
                 &= \mathbb{P}(B \cap \Omega) = \mathbb{P}(B \cap (A \cup A^C)) = \mathbb{P}((B \cap A) \cup (B \cap A^C)) \\
@@ -332,7 +332,7 @@ Two events $\displaystyle A$ and $\displaystyle B$ are said to be conditionally 
 Given a sample space $\displaystyle \Omega$, the law of total probability allows to explain the probability of an event $\displaystyle A \subseteq \Omega$ by decomposing it over the partition $\displaystyle \Omega = B \cup B^C$, resulting in
 \[\mathbb{P}(A) = \mathbb{P}(A \cap B) + \mathbb{P}(A \cap B^C) = \mathbb{P}(A|B)\mathbb{P}(B) + \mathbb{P}(A|B^C)\mathbb{P}(B^C)\]
 \begin{proofbox}
-    Let $\displaystyle A = A \cap \Omega$ on the partition $\displaystyle \Omega = B \cup B^C$.
+    Let $\displaystyle A = A \cap \Omega$ on the partition $\displaystyle \Omega = B \cup B^C$:
     \begin{align*}
         \mathbb{P}(A)
             &= \mathbb{P}(A \cap \Omega) = \mathbb{P}(A \cap (B \cup B^C)) = \mathbb{P}((A \cap B) \cup (A \cap B^C)) \\
@@ -421,7 +421,7 @@ Furthermore, the cumulative distribution function of a random variable $\display
     \[F_X(x) =\sum_{x_i \leq x} p_X(x_i) = \mathbb{P}(X < x) + p_X(x) \text{, with $p_X(x) = F_X(x) - F_X(x^-)$.}\]
 \end{itemize}
 \begin{examplebox}[Playing darts]
-    Suppose you throw a dart on a disc of radius $\displaystyle r$ at random. \newline
+    A statistician throws a dart on a disc of radius $\displaystyle r$ at random. \newline
     Define the random variable $\displaystyle X = \{\text{Distance of the hitting point from the center}\}$ and note that its support $\displaystyle [0, r]$ is an uncountable set.
     \begin{align*}
         \mathbb{P}(X \leq x) &= 0 \text{ } \forall x < 0 \text{ as distances are not negative.} \\
@@ -841,7 +841,7 @@ A random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ is said to b
 \[\mathbb{P}(\mathcal{D}_n) = F(x_1, \dots, x_n) = \mathbb{P}(X_1 \leq x_1, \dots, X_n \leq x_n) = \prod_{i = 1}^n \mathbb{P}(X_i \leq x_i) = \prod_{i = 1}^n F(x_i)\]
 \begin{examplebox}[Maximum likelihood estimation on a Gaussian mixture model]
     Suppose that the data points of a random sample $\displaystyle \mathcal{D}_n$ are drawn independent and identically distributed from a $\displaystyle K$-mode ``mixture of Gaussians'' distribution, meaning that
-    \[\mathbb{P}(x_i) = \sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|, \mu_j, \sigma_j^2) \text{ } \forall x_i \in \mathcal{D}\]
+    \[\mathbb{P}(x_i) = \sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|, \mu_j, \sigma_j^2) \text{ } \forall x_i \in \mathcal{D}_n\]
     Under the assumption of independence, the joint probability of the random sample can be expressed using the likelihood function, resulting in
     \[\mathbb{P}(\mathcal{D}_n) = \mathbb{P}(x_1, \dots, x_n) = \prod_{i = 1}^n \mathbb{P}(x_i) = \prod_{i = 1}^n\Bigg(\sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|\mu_j, \sigma_j^2)\Bigg)\]
     If the parameters $\displaystyle \mathbf{\Theta} = \{(\pi_j, \mu_j, \sigma_j^2)\}_{j = 1}^K$ are unknown, one can learn the optimal parameters by performing maximum likelihood estimation:
@@ -2403,7 +2403,7 @@ The ``method of moments'' estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is t
 However, method of moments estimators tend to be sub-optimal because they may exhibit higher variance compared to other estimators.
 \section{Maximum likelihood estimation}
 Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ from the probability mass/density function $\displaystyle f(x|\mathbf{\theta})$, the (log-)likelihood function represents the (scaled) joint distribution of the random sample as a function of the parameter vector, meaning that
-\[\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \prod_{i = 1}^n f(X_i|\mathbf{\theta}) \text{ or } \ell_n = \log(\mathcal{L}_n(\mathbf{\theta}, \mathcal{D}_n)) = \sum_{i = 1}^n \log(f(X_i\mathbf{\theta}))\]
+\[\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \prod_{i = 1}^n f(X_i|\mathbf{\theta}) \text{ or } \ell_n = \log(\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)) = \sum_{i = 1}^n \log(f(X_i\mathbf{\theta}))\]
 In particular, the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is defined as the parameter vector that maximizes the (log-)likelihood of the observed dataset, which means that
 \[\hat{\mathbf{\theta}}_n = \underset{\mathbf{\theta} \in \Theta}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \underset{\mathbf{\theta} \in \Theta}{\arg\max} \text{ } \ell_n(\mathbf{\theta}|\mathcal{D}_n)\]
 \begin{examplebox}[Maximum likelihood estimation on a Bernoulli population]
@@ -2426,7 +2426,7 @@ For an independent and identically distributed random sample $\displaystyle \mat
 \[\mathcal{I}_n(\theta) = \mathbb{V}\Bigg(\sum_{i = 1}^n s(X_i|\theta)\Bigg) \stackrel{\text{IID}}{=} \sum_{i = 1}^n \mathbb{V}(s(X_i|\theta)) = n\mathbb{V}(s(X|\theta)) = n\mathcal{I}(\theta)\]
 Under a well-specified setup, the Fisher information for a single parameter can be formulated as
 \[\mathcal{I}(\theta) = -\mathbb{E}\Bigg(\frac{\partial s(X|\theta)}{\partial\theta}\Bigg) = -\mathbb{E}\Bigg(\frac{\partial^2\log(f(X|\theta))}{\partial\theta^2}\Bigg) = -\int\Bigg(\frac{\partial^2\log(f(x|\theta))}{\partial\theta^2}\Bigg)f(x|\theta) \ d\theta\]
-Moreover, if $\displaystyle \hat{\theta}_n$ is an estimator for $\displaystyle \theta$ with standard error $\displaystyle se(\hat{\theta}_n) = \sqrt{\mathbb{V}(\hat{\theta}_n)}$, the, for large samples, one has $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, se^2(\hat{\theta}_n))$ and the asymptotic standard error can be approximated as
+Moreover, if $\displaystyle \hat{\theta}_n$ is an estimator for $\displaystyle \theta$ with standard error $\displaystyle se(\hat{\theta}_n) = \sqrt{\mathbb{V}(\hat{\theta}_n)}$, then, for large samples, one has $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, se^2(\hat{\theta}_n))$ and the asymptotic standard error can be approximated as
 \[se(\hat{\theta}_n) \approx \frac{1}{\sqrt{\mathcal{I}_n(\theta)}} \text{, which means that more information available reduces the standard error.}\]
 While these quantities depend on the unknown parameter $\displaystyle \theta$, it is possible to observe that this result still holds when applying the plug-in principle and considering $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, \hat{se}^2(\hat{\theta}_n))$, with
 \[\hat{se}(\hat{\theta}_n) \approx \frac{1}{\sqrt{\mathcal{I}_n(\hat{\theta}_n)}}\]
@@ -2455,7 +2455,7 @@ In fact, this approximation allows to construct an asymptotic $\displaystyle (1 
 Assuming $\displaystyle \hat{\mathbf{\theta}}$ is the maximum likelihood estimator for the parameter vector $\displaystyle \mathbf{\theta}$, it is possible to define the Hessian matrix of the log-likelihood function $\displaystyle \ell_n$ as
 \[\mathbb{H}_{r, r} = \frac{\partial^2\ell_n(\mathbf{\theta})}{\partial\theta_r^2} \quad\quad\quad \mathbb{H}_{r, s} = \frac{\partial^2\ell_n(\mathbf{\theta})}{\partial\theta_r\partial\theta_s}\]
 Using the Hessian matrix, it is possible to construct the Fisher information matrix for $\displaystyle \mathbf{\theta}$ by considering
-\[\mathcal{I}_n(\mathbf{\theta}) = \begin{pmatrix}
+\[\mathcal{I}_n(\mathbf{\theta}) = -\begin{pmatrix}
     \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{1, 1}) & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{1, 2}) & \dots & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{1, k}) \\
     \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{2, 1}) & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{2, 2}) & \dots & \mathbb{E}_{\mathbf{\theta}}(\mathbb{H}_{2, k}) \\
     \vdots & \vdots & \ddots & \vdots \\
@@ -2509,7 +2509,7 @@ It is possible to measure how good $\displaystyle \hat{f}_j$ is as an estimate o
         &= \underbrace{\int f_X(x)\log(f_X(x)) \ dx}_{-H(f_X) \text{ entropy of } f_X} + \underbrace{\Bigg(-\int f_X(x)\log(\hat{f}_j(x)) \ dx\Bigg)}_{H(f_X, \hat{f}_j) \text{ cross-entropy}}
 \end{align*}
 Since minimizing the Kullback-Leibler divergence is equivalent to maximizing the negative cross-entropy function, pick the model $\displaystyle \mathcal{M}_{\hat{j}}$ such that
-\[\hat{j} = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } \int f_X(x)\log(\hat{f}_j(x)) \ dx = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } \mathbb{E}_{f_X}(\log(\hat{f}_j(x))) = R_j\]
+\[\hat{j} = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } \int f_X(x)\log(\hat{f}_j(x)) \ dx = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } \mathbb{E}_{f_X}(\log(\hat{f}_j(x))) = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } R_j\]
 Since the risk function depends on the unknown density $\displaystyle f_X$, it is possible to make an estimate using the following plug-in estimator:
 \[\tilde{R}_j = \frac{1}{n}\sum_{i = 1}^n \log(\hat{f}_j(X_i)) = \frac{\ell_{n_j}(\hat{\mathbf{\theta}}_j)}{n} \text{, where $\ell_{n_j}(\hat{\mathbf{\theta}}_j)$ is the log-likelihood function for model $\mathcal{M}_j$.}\]
 However, this estimate is biased because the dataset is used first to get the maximum likelihood estimator and then to estimate the risk. \newline
@@ -2521,10 +2521,10 @@ For this reason, the Akaike information criterion introduces a penalty on comple
 Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
 \[\mathcal{M}_j = \{f(x|\mathbf{\theta}_j) : \mathbf{\theta}_j \in \Theta_j\} \text{ } \forall j \in \{1, \dots, k\}\]
 Assuming the observed dataset contains $\displaystyle 2n$ data points, the cross-validation technique splits the data points into a training set $\displaystyle Tr_n = \{X_1, \dots, X_n\}$ and a testing set $\displaystyle Te_n = \{X_1, \dots, X_n\}$. \newline
-After each model is fitted on the training set to find the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_j$, the testing set is used to define the cross-validation estimator has
+After each model is fitted on the training set to find the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_j$, the testing set is used to define the cross-validation estimator as
 \[\widehat{CV}_j = \frac{1}{n}\sum_{i = 1}^n \log(f(X_i|\hat{\mathbf{\theta}}_j)) \text{ for each candidate model.}\]
 Since each maximum likelihood estimator is independent from the testing set, it is possible to observe that $\displaystyle \mathbb{E}(\widehat{CV}_j) = R_j = \mathbb{E}_{f_X}(\log(\hat{f}_j(X)))$. \newline
-Assuming $\displaystyle |\log(f(x|\mathbf{\theta}))| < B < +\infty$, it is possible to combinae Hoeffding's inequality with Boole's inequality to state that
+Assuming $\displaystyle |\log(f(x|\mathbf{\theta}))| < B < +\infty$, it is possible to combine Hoeffding's inequality with Boole's inequality to state that
 \[\mathbb{P}\Bigg(\max_{j \in \{1, \dots, k\}} |\widehat{CV}_j - R_j| > \varepsilon\Bigg) \leq 2ke^{-\frac{2n\varepsilon^2}{2B^2}}\]
 In particular, for a fixed value $\displaystyle \alpha \in (0, 1)$, one has
 \[\mathbb{P}\Bigg(\max_{j \in \{1, \dots, k\}} |\widehat{CV}_j - R_j| < \varepsilon_n(\alpha)\Bigg) \ge 1 - \alpha \text{, with $\varepsilon_n(\alpha) = \sqrt{\frac{2B^2\ln\big(\frac{2k}{\alpha}\big)}{n}}$.}\]
@@ -2539,6 +2539,6 @@ Assuming a parametric model is well-specified, the Bayes information criterion c
 In fact, starting from a prior $\displaystyle \{\lambda_1, \dots, \lambda_k\}$ on each candidate model and a prior distribution $\displaystyle p_j(\mathbf{\theta}_j)$ on the corresponding parameter vectors, Bayes' rule allows to define the posterior probability of each candidate model as
 \[\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n) = \frac{\mathbb{P}(\mathcal{D}_n|\mathcal{M}_j)\mathbb{P}(\mathcal{M}_j)}{\sum_{s = 1}^k \mathbb{P}(\mathcal{D}_n|\mathcal{M}_s)\mathbb{P}(\mathcal{M}_s)} = \frac{\lambda_j \cdot \int \mathcal{L}_{n_j}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_j) \ d\mathbf{\theta}_j}{\sum_{s = 1}^k \lambda_s \cdot \int \mathcal{L}_{n_s}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_s) \ d\mathbf{\theta}_s}\]
 In fact, it is possible to observe that $\displaystyle \log(\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n)) \approx BIC_j$ for large samples. \newline
-Therefore if the true density $\displaystyle f_X$ belongs to (at least) one candidate model in $\displaystyle \mathfrak{M}$, let $\displaystyle M_{j^*}$ be the fewest-parameter model: it is possible to show that the $\displaystyle \hat{j}$ made using the Bayes information criterion converges in probability $\displaystyle j^*$.
+Therefore if the true density $\displaystyle f_X$ belongs to (at least) one candidate model in $\displaystyle \mathfrak{M}$, let $\displaystyle \mathcal{M}_{j^*}$ be the fewest-parameter model containing $\displaystyle f_X$: it is possible to show that the index $\displaystyle \hat{j}$ chosen using the Bayes information criterion converges in probability to $\displaystyle j^*$.
 
 \end{document}

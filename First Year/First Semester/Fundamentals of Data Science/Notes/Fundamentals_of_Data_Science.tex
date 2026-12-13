@@ -362,7 +362,7 @@ This means that, for an appropriate learning rate $\displaystyle \alpha$, the mo
     While the algorithm can be optimized by maximizing data variance, one can also apply gradient descent to minimize the loss function, resulting in
     \begin{align*}
         \min_{\mathbf{C}} L(\mathbf{C}) &= \lVert \mathbf{CC}^T\mathbf{X} - \mathbf{X} \rVert_2^2 \text{ subject to } \mathbf{C}^T\mathbf{C} = \mathbf{I} \\
-        \nabla_{\mathbf{C}}L(C) &= 2(\mathbf{CC}^T\mathbf{X} - \mathbf{X})\mathbf{X}^T\mathbf{C} \\
+        \nabla_{\mathbf{C}}L(\mathbf{C}) &= 2(\mathbf{CC}^T\mathbf{X} - \mathbf{X})\mathbf{X}^T\mathbf{C} \\
         \mathbf{C}_k &= \mathbf{C}_{k - 1} -\alpha\nabla_{\mathbf{C}}L(\mathbf{C}) \text{, with $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.}
     \end{align*}
 \end{examplebox}
@@ -1420,7 +1420,7 @@ Since the entropy of the true distribution does not depend on the weights $\disp
 \noindent When the latent code $\displaystyle z$ is continuous, the marginal distribution of a sample $\displaystyle x$ is expressed as
 \[p_{\mathbf{\theta}}(x) = \int p(z)p_{\mathbf{\theta}}(x|z) \ dz\]
 Since this quantity is unfeasible to compute in high-dimensional settings, a variational autoencoder trains an encoder network with weights $\displaystyle \mathbf{\phi}$ to find an approximation $\displaystyle q_{\mathbf{\phi}}(z|x) \approx p_{\mathbf{\theta}}(z|x)$ of the posterior distribution. \newline
-Therefore, during training, a sample $\displaystyle x$ enters the encoder and a sampled code $\displaystyle z \sim q_{\mathbf{\phi}}(z|x)$ is passed to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a reconstruction $\displaystyle x'$ of the original input. \newline
+Therefore, during training, an input $\displaystyle x$ enters the encoder and a sampled code $\displaystyle z \sim q_{\mathbf{\phi}}(z|x)$ is passed to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a reconstruction $\displaystyle x'$ of the original input. \newline
 During inference, the model instead draws a latent code $\displaystyle z \sim p(z)$ and passes it to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a new sample.
 \begin{figure}[H]
     \centering
