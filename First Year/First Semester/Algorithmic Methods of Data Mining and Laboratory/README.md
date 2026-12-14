@@ -54,6 +54,7 @@
 | ~~December 7~~ | This lecture was cancelled. |
 | ~~December 8~~ | This lecture was cancelled. |
 | ~~December 10~~ | This lecture was cancelled. |
+| December 14 | Recommender systems. |
 
 </details>
 
