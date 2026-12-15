@@ -1334,4 +1334,94 @@ For this reason, Karger's algorithm is typically run multiple times to increase 
 In particular, choosing $\displaystyle T \approx |V|(|V| - 1)\log(|V|)$ results in
 \[\mathbb{P}(\{\text{All runs fail}\}) \leq e^{-\frac{2T}{|V|(|V| - 1)}} = e^{-\frac{2|V|(|V| - 1)\log(|V|)}{|V|(|V| - 1)}} = e^{-2\log(|V|)} = \frac{1}{|V|^2}\]
 
+\chapter{Recommender systems}
+\section{Understanding recommender systems}
+While information retrieval finds items in response to an explicit user query, a recommender system suggests items based on the user's history and preferences.
+\begin{examplebox}[Common recommendation paradigms]
+    Netflix tends to suggest new shows or movies by considering the content a user previously watched and rated positively. \newline
+    On the other hand, Amazon often suggests complementary items that are frequently bought together with what a user intends to purchase.
+\end{examplebox}
+\noindent From the user's perspective, a recommender system allows both casual discovery and goal-oriented research, using the resulting interactions to implemented collaborative filtering aimed at helping other users. \newline
+By contrast, from the provider's perspective, a recommender system allows to gain insights on users that can be used to improve user experience and ensure customer retention.
+\subsection{The scalability problem}
+The scalability problem occurs when an increasing number of users, items and interactions make a recommender system too slow or memory-heavy. \newline
+Today, common solutions to this problem include using approximate item embeddings or distributed multi-stage pipelines that often make use of caching to avoid recomputing the same values upon every query.
+\subsection{The ``serendipity'' problem}
+The ``serendipity'' problem occurs when a recommender system does not adapt to a user's evolving preferences and keeps suggesting the same contents, limiting the discovery of new content. \newline
+Common solutions to this problem include implementing content exploration strategies or integrating user interest shifts and domain knowledge integration.
+\subsection{The ``cold start'' problem}
+The ``cold start'' problem occurs when a recommender system struggles to make relevant suggestions to a new user because there is no historical data available for that user. \newline
+Common solutions include implementing hybrid approaches based on collaborative filtering or asking for preferences and importing external user data.
+\subsection{The ``popularity bias'' problem}
+The ``popularity bias'' problem occurs when a recommender system suggests popular items more often, reinforcing existing trends and limiting exposure to new or niche items. \newline
+Common solutions to this problem include implementing long-tail recommendation algorithms, which favour lesser-known items during suggestions, or using diversification strategies aimed at prioritizing personalization.
+\section{Content-based recommender systems}
+A content-based recommender system suggests items according to a user's previous preferences.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/content_based.png}
+    \caption{The idea behind a content-based recommender system.}
+    \label{fig:content_based}
+\end{figure}
+\noindent Generally speaking, each item is represented as a feature vector $\displaystyle \mathbf{v} \in \mathbb{R}^d$ so that recommendations can be ranked by similarity to the user's preferences. \newline
+In fact, assuming a user has previously liked items $\displaystyle \mathbf{v}_1, \dots, \mathbf{v}_N$, the user preference vector can be computed as
+\[\mathbf{u} = \frac{1}{N}\sum_{i = 1}^N \mathbf{v}_i\]
+Therefore, the relevance of a candidate item $\displaystyle \mathbf{v}$ can be expressed as
+\[s = \mathbf{u}^T\mathbf{v} = \lVert \mathbf{u} \rVert_2 \lVert \mathbf{v} \rVert_2\cos(\theta)\]
+Even though a content-based recommended system is useful when preferences drive purchases, it tends to fail when a user has very specific preferences.
+\section{Collaborative filtering recommender systems}
+If two users have shown similar preferences in the past, the current preferences of one user can be used to predict what items may be relevant to the other user. \newline
+In fact, a recommender system based on collaborative filtering suggests items by considering both explicit feedback and implicit interactions.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/collaborative_filtering.png}
+    \caption{The idea behind a collaborative filtering recommender system.}
+    \label{fig:collaborative_filtering}
+\end{figure}
+\noindent Given a set of users $\displaystyle U = \{1, \dots, n\}$ and a set of items $\displaystyle V = \{1, \dots, m\}$, a rating matrix $\displaystyle \mathbf{R} \in \mathbb{R}^{n \times m}$ records the feedback a user gave to an item for the observed interactions. \newline
+In particular, the matrix factorization algorithm aims to learn a user matrix $\displaystyle \mathbf{U} \in \mathbb{R}^{n \times d}$ and an item matrix $\displaystyle \mathbf{V} \in \mathbb{R}^{m \times d}$ such that $\displaystyle \mathbf{R} \approx \mathbf{UV}^T$.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/matrix_factorization.png}
+    \caption{The matrix factorization algorithm.}
+    \label{fig:matrix_factorization}
+\end{figure}
+\noindent For this reason, the matrix factorization algorithm typically aims to minimize the (regularized) mean squared error loss function, resulting in the following optimization problem:
+\[\min_{\mathbf{U}, \mathbf{V}} \sum_{(i, j) \text{ observed}} (\mathbf{R}_{i, j} - \mathbf{U}_i\mathbf{V}_j)^2 + \lambda(\lVert \mathbf{U}_i \rVert_2 + \lVert \mathbf{V}_j \rVert_2) \text{, with $\lambda \ge 0$.}\]
+The loss function is generally optimized using the gradient descent algorithm, which updates the parameters along the negative gradient of the loss function, or the alternating least squares method, which fixes one matrix while learning the other. \newline
+However, the matrix factorization algorithm tends to fail when user preferences shift over time or if context and temporal dynamics matter. \newline
+For this reason, simpler alternatives are based on Naive Bayes classifiers, which estimate posterior probabilities under the assumption of conditional independence, or $\displaystyle k$-nearest neighbours, which predicts ratings based on the preferences expressed by similar users or by finding items that are similar to what a user has previously liked.
+\section{Sequential recommender systems}
+A sequential recommender system predicts the next interaction in a chronologically order sequence of user-item interactions. \newline
+Early sequential approaches were based on $\displaystyle k^{th}$-order Markov chains, which esimate the probability of the next item from the previous $\displaystyle k$ interactions, resulting in a probability distribution of type
+\[\mathbb{P}(i_{n + 1}|i_{n - k}, \dots, i_n) \text{, which becomes sparse for large values of $k$.}\]
+Recent research currently focuses on implementing recommender systems based on large language models, although these algorithms remain vulnerable to position and popularity biases.
+\subsection{Sequence-to-one recommender systems}
+Sequence-to-one models summarize a user's interaction history into a single representation that is used to predict the next item. \newline
+On the basis of recurrent neural networks, the GRU4Rec model embeds items into dense vector and processes interaction sequences using gated recurrent units to compute scores for candidate items. \newline
+Alternatively, convolution-based models embed the previous $\displaystyle t$ items into a $\displaystyle (t \times k)$ matrix that is processed using a convolutional filter, although this approach fails to capture long-range dependencies.
+\subsection{Sequence-to-sequence recommender systems}
+Generally speaking, sequence-to-one models are considered to be inefficient because they are slow to train and hard to optimize due to the vanishing gradient problem. \newline
+For this reason, modern sequential recommender systems perform autoregressive sequence prediction using a transformer-based architecture. \newline
+In particular, the SasRec model makes use of causal self-attention, where the next element depends solely on the terms observed before or at the current step, whereas the Bert4Rec model implements full self-attention. \newline
+However, transformer-based recommender systems remain computationally and memory expensive because they need to process massive embedding tensors.
+\section{Graph-based recommender systems}
+A graph-based recommender system represents interactions between users and items using a bipartite network $\displaystyle G = (V, E)$ such that the node set $\displaystyle V$ is a bi-partition containing user nodes and item nodes, while the edge set $\displaystyle E$ represents interactions by connecting only nodes from different groups. \newline
+In particular, user-item interactions can be represented using unsigned connections, which simply record an interaction, or signed connections, which provide interaction feedback as well.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/graph_based.png}
+    \caption{The idea behind a graph-based recommender system.}
+    \label{fig:graph_based}
+\end{figure}
+\noindent In general, a graph-based recommender system can be summarized using its bi-adjacency matrix, where $\displaystyle \mathbf{R}_{u, v} = 1$ if and only if user $\displaystyle u$ interacted with item $\displaystyle v$. \newline
+Today, most graph-based recommender systems are based on a personalized PageRank algorithm in which the teleporting probability varies across nodes, allowing to mitigate the popularity bias.
+\section{Performance metrics for recommender systems}
+A recommender system is typically evaluated according to one of the following groups of metrics:
+\begin{itemize}
+    \item \textbf{Accuracy: }This group of metrics measures how close the algorithm's predictions match the ground-truth preferences.
+    \item \textbf{Ranking: }This group of metrics checks whether the algorithm correctly identified the relevant items as the most important ones.
+    \item \textbf{Diversity: }This group of metrics assesses how different the suggested items are from each other or across users.
+\end{itemize}
+
 \end{document}

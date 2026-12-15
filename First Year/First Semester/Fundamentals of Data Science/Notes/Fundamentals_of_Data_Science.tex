@@ -1362,7 +1362,7 @@ In particular, the entropy of the true distribution $\displaystyle P$ measures t
 Assuming the outcomes drawn from the true distribution $\displaystyle P$ are represented with encodings from an approximation $\displaystyle Q$, the cross-entropy between $\displaystyle P$ and $\displaystyle Q$ is measured as
 \[H(P, Q) = -\sum_x P(x)\log_2(Q(x))\]
 Overall, these two quantities are related by the Kullback-Leibler divergence, which quantifies the bit penalty incurred when $\displaystyle Q$ does not match $\displaystyle P$, meaning that
-\[H(P, Q) = H(P) + D_{KL}(P || Q) \Rightarrow D_{KL}(P || Q) = \mathbb{E}_P\Bigg(\log_2\Bigg(\frac{P(x)}{Q(x)}\Bigg)\Bigg)\]
+\[H(P, Q) = H(P) + D_{KL}(P \parallel Q) \Rightarrow D_{KL}(P \parallel Q) = \mathbb{E}_P\Bigg(\log_2\Bigg(\frac{P(x)}{Q(x)}\Bigg)\Bigg)\]
 \begin{examplebox}[Computing information for the ``mix of marbles'' model]
     The following table compares bit costs for encoding an observation using the encodings of the true distribution $\displaystyle P$ and the encodings of a uniform distribution $\displaystyle Q$:
     \begin{table}[H]
@@ -1396,7 +1396,7 @@ If class labels are not available, a sample can supply its target through self-s
 In fact, an autoencoder is a generative model that aims to reconstruct a representation using an encoder module, which compresses visible patches into features, and a decoder module, which exploits features and positions to learn hidden patches.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.4\linewidth]{images/self_supervised_learning.png}
+    \includegraphics[width=0.35\linewidth]{images/self_supervised_learning.png}
     \caption{Self-supervised learning for an autoencoder.}
     \label{fig:self_supervised_learning}
 \end{figure}
@@ -1404,7 +1404,7 @@ In fact, an autoencoder is a generative model that aims to reconstruct a represe
 \subsection{Variational autoencoders}
 A variational autoencoder allows  to generate samples before observing data by introducing a latent code $\displaystyle z$ from a prior distribution $\displaystyle p(z)$. \newline
 In fact, a variational autoencoder samples a code $\displaystyle z \sim p(z)$ and gives it to the decoder module $\displaystyle p_{\mathbf{\theta}}(x|z)$, whose behaviour is defined by the weights $\displaystyle \mathbf{\theta}$, to produce pixel probabilities for a sample $\displaystyle x$. \newline
-Therefore, if the training dataset comes from a distribution $\displaystyle P_{data}$, the generator $\displaystyle p_{\mathbf{\theta}}$ can be evaluated using the cross-entropy function $\displaystyle H(P_{data}, p_{\mathbf{\theta}}) = H(P_{data}) + D_{KL}(P_{data} || p_{\mathbf{\theta}})$. \newline
+Therefore, if the training dataset comes from a distribution $\displaystyle P_{data}$, the generator $\displaystyle p_{\mathbf{\theta}}$ can be evaluated using the cross-entropy function $\displaystyle H(P_{data}, p_{\mathbf{\theta}}) = H(P_{data}) + D_{KL}(P_{data} \parallel p_{\mathbf{\theta}})$. \newline
 Since the entropy of the true distribution does not depend on the weights $\displaystyle \mathbf{\theta}$, optimizing the generator by minimizing the cross-entropy function is equivalent to performing maximum likelihood estimation.
 \begin{examplebox}[Evaluating settings when generating digits]
     A generator chooses between two settings, $\displaystyle A$ and $\displaystyle B$, with equal prior probability.
@@ -1420,14 +1420,27 @@ Since the entropy of the true distribution does not depend on the weights $\disp
 \noindent When the latent code $\displaystyle z$ is continuous, the marginal distribution of a sample $\displaystyle x$ is expressed as
 \[p_{\mathbf{\theta}}(x) = \int p(z)p_{\mathbf{\theta}}(x|z) \ dz\]
 Since this quantity is unfeasible to compute in high-dimensional settings, a variational autoencoder trains an encoder network with weights $\displaystyle \mathbf{\phi}$ to find an approximation $\displaystyle q_{\mathbf{\phi}}(z|x) \approx p_{\mathbf{\theta}}(z|x)$ of the posterior distribution. \newline
-Therefore, during training, an input $\displaystyle x$ enters the encoder and a sampled code $\displaystyle z \sim q_{\mathbf{\phi}}(z|x)$ is passed to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a reconstruction $\displaystyle x'$ of the original input. \newline
-During inference, the model instead draws a latent code $\displaystyle z \sim p(z)$ and passes it to the decoder $\displaystyle p_{\mathbf{\theta}}(x|z)$ to generate a new sample.
+During reconstruction, a variational autoencoder passes an input $\displaystyle x$ to the encoder, which draws a latent code $\displaystyle z \sim q_{\mathbf{\phi}}(z|x)$ to generate a reconstruction $\displaystyle x'$ whose quality is evaluated using the mean squared error. \newline
+By contrast, during generation, the model instead draws a latent code $\displaystyle z \sim p(z)$ to produce a new sample $\displaystyle x \sim p_{\mathbf{\theta}}(x|z)$ from scratch.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/vae_reconstruction.png}
     \caption{The reconstruction mechanism in a variational autoencoder.}
     \label{fig:vae_reconstruction}
 \end{figure}
+\noindent Therefore, the loss function of a variational autoencoder considers both a prior matching regularization term, which describes how much observing a sample $\displaystyle x$ shifts the code distribution from the prior, and the reconstruction cost, which measures how well the decoder explains the sample $\displaystyle x$ given the latent code $\displaystyle z$, resulting in
+\[\mathcal{L} = \underbrace{\mathbb{E}_q(-\log_2(p_{\mathbf{\theta}}(x|z)))}_{\text{Reconstruction cost}} + \underbrace{D_{KL}(q_{\mathbf{\phi}}(z|x) \parallel p(z))}_{\text{Prior matching regularization}}\]
+To allow gradient-based optimization, a variational autoencoder makes use of the ``reparametrization trick'', which consists predicting a center $\displaystyle \mu_{\mathbf{\phi}}(x)$ and a spread $\displaystyle \sigma_{\mathbf{\phi}}(x)$ to express the latent code as $\displaystyle z = \mu_{\mathbf{\phi}}(x) + \sigma_{\mathbf{\phi}}(x)\varepsilon$, where $\displaystyle \varepsilon \sim \mathcal{N}(0, 1)$ represents a parameter-free noise.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{images/vae_reparametrization.png}
+    \caption{Performing the reparametrization trick on a variational autoencoder.}
+    \label{fig:vae_reparametrization}
+\end{figure}
+\noindent Since a variational autoencoder is trained on mini-batches of $\displaystyle B$ samples, where, for each sample $\displaystyle x_i$, the model draws a latent code $\displaystyle z_i \sim q_{\mathbf{\phi}}(z|x_i)$, the batch loss can be expressed as
+\[\mathcal{L}_{\text{batch}} = \frac{1}{B} \sum_{b=1}^{B} (-\log p_{\mathbf{\theta}}(x_b|z_b) + D_{KL}(q_{\mathbf{\phi}}(z|x_b) \parallel p(z)))\]
+Overall, while image classification models can ignore positional variation across samples, generative models must account for spatial variation, requiring to balance information retention and regularization. \newline
+However, since (variational) autoencoders tend to perform poorly on image generation tasks, many modern models only use the encoder module for feature compression, whereas the decoder module is replaced by a diffusion model for generation.
 
 \part{Network Science}
 
