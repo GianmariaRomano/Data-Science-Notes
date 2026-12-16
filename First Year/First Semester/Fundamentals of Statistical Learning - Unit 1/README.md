@@ -56,6 +56,7 @@
 | December 9 | Parametric inference: Method of Moments and Maximum Likelihood Estimation. |
 | ~~December 10~~ | This lecture was cancelled. |
 | December 11 | The (multivariate) $\delta$-method, parametric bootstrapping and model selection. |
+| December 16 | Hypothesis testing. |
 
 </details>
 
