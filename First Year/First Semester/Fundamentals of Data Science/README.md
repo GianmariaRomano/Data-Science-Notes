@@ -62,6 +62,7 @@
 | ~~December 10~~ | This lecture was cancelled. |
 | December 11 | Introduction to generative models and information theory. |
 | December 14 | Variational autoencoders. |
+| December 17 | **Project Presentations** |
 
 </details>
 
