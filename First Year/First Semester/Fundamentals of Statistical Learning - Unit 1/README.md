@@ -57,6 +57,7 @@
 | ~~December 10~~ | This lecture was cancelled. |
 | December 11 | The (multivariate) $\delta$-method, parametric bootstrapping and model selection. |
 | December 16 | Hypothesis testing. |
+| December 17 | **Classwork 02** |
 
 </details>
 
