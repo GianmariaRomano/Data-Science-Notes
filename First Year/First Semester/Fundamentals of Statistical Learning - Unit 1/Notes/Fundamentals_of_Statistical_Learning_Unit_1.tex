@@ -1982,7 +1982,7 @@ Assuming $\displaystyle X$ is an observable potential cause and $\displaystyle Y
     node distance=1.5cm, 
     circle node/.style={circle, draw, thick, minimum size=8mm}
 ]
-    \node[circle node] (U) at (1.8, 2) {$U$};
+    \node[circle node] (U) at (1.8, 2) {$\mathbf{U}$};
     \node[circle node] (X) at (0, 0) {$X$};
     \node[circle node] (Y) at (3.6, 0) {$Y$};
     
@@ -2002,7 +2002,7 @@ More specifically, while the association between $\displaystyle X$ and $\display
     circle node/.style={circle, draw, thick, minimum size=8mm},
     square node/.style={rectangle, draw, thick, minimum size=8mm}
 ]
-    \node[circle node] (U) at (1.8, 2) {$U$};
+    \node[circle node] (U) at (1.8, 2) {$\mathbf{U}$};
     \node[square node] (x) at (0, 0) {$x$};
     \node[circle node] (Y) at (3.6, 0) {$Y$};
     
@@ -2403,7 +2403,7 @@ The ``method of moments'' estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is t
 However, method of moments estimators tend to be sub-optimal because they may exhibit higher variance compared to other estimators.
 \section{Maximum likelihood estimation}
 Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ from the probability mass/density function $\displaystyle f(x|\mathbf{\theta})$, the (log-)likelihood function represents the (scaled) joint distribution of the random sample as a function of the parameter vector, meaning that
-\[\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \prod_{i = 1}^n f(X_i|\mathbf{\theta}) \text{ or } \ell_n = \log(\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)) = \sum_{i = 1}^n \log(f(X_i\mathbf{\theta}))\]
+\[\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \prod_{i = 1}^n f(X_i|\mathbf{\theta}) \text{ or } \ell_n = \log(\mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)) = \sum_{i = 1}^n \log(f(X_i|\mathbf{\theta}))\]
 In particular, the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is defined as the parameter vector that maximizes the (log-)likelihood of the observed dataset, which means that
 \[\hat{\mathbf{\theta}}_n = \underset{\mathbf{\theta} \in \Theta}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n) = \underset{\mathbf{\theta} \in \Theta}{\arg\max} \text{ } \ell_n(\mathbf{\theta}|\mathcal{D}_n)\]
 \begin{examplebox}[Maximum likelihood estimation on a Bernoulli population]
@@ -2497,6 +2497,22 @@ However, even though parametric bootstrapping tends to outperform non-parametric
 \section{Model selection}
 Since parametric inference gains efficiency when the chosen model is well-specified, it is necessary to compare and select among a group of candidate models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ on an observed dataset $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$. \newline
 Overall, the goal of model selection is either to achieve the best predictive performance without assuming any candidate model is correct or to identify the true model under the assumption that one candidate model contains the true data generating process.
+\begin{examplebox}[The evidence lower bound for a finite mixture of Gaussians]
+    The parametrization of a $\displaystyle K$-mode mixture of Gaussians, can be learned by optimizing the likelihood function, meaning that
+    \[\hat{\mathbf{\Theta}} = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\Theta}) \text{, where } \mathcal{L}_n(\mathbf{\Theta}) = \mathbb{P}_{\mathbf{\Theta}}(\mathcal{D}_n) = \prod_{i = 1}^n p_{\mathbf{\Theta}}(x_i) = \prod_{i = 1}^n\Bigg(\sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|\mu_j, \sigma_j^2)\Bigg)\]
+    Optimizing this function can be made easier by introducing a latent random variable $\displaystyle Y$, which is assumed to follow a marginal distribution $\displaystyle q$, and formulate
+    \begin{align*}
+        \log(p_{\mathbf{\Theta}}(x)) = \log\Bigg(\int_{S_Y} p_{\mathbf{\Theta}}(x, y) \ dy\Bigg)
+            &= \log\Bigg(\int q(y)\frac{p_{\mathbf{\Theta}}(x, y)}{q(y)} \ dy\Bigg) \\
+            &= \log\Bigg(\mathbb{E}_q\Bigg(\frac{p_{\mathbf{\Theta}}(x, y)}{q(y)}\Bigg)\Bigg) \stackrel{\text{Jensen}}{\ge} \mathbb{E}_q\Bigg(\log\Bigg(\frac{p_{\mathbf{\Theta}}(x, y)}{q(y)}\Bigg)\Bigg)
+    \end{align*}
+    Therefore, it is possible to define the information gap as
+    \[\log(p_{\mathbf{\mathbf{\Theta}}}(x)) - \mathcal{F}(q, \mathbf{\Theta}) = -\int_{S_Y} q(y)\log\Bigg(\frac{p_{\mathbf{\Theta}}(y|x)}{q(y)}\Bigg) \ dy = \int_{S_Y} q(y)\log\Bigg(\frac{q(y)}{p_{\mathbf{\Theta}}(y|x)}\Bigg) \ dy\]
+    Using the expectation-maximizaton algorithm, the E-step first optimizes $\displaystyle \mathcal{F}(q, \mathbf{\Theta})$ with respect to the latent distributions given the parameters, while the M-step maximizes $\displaystyle \mathcal{F}(q, \mathbf{\Theta})$ with respect to the parameters given the latent distribution, resulting in
+    \[q^{(k)} = \underset{q}{\arg\max} \text{ } \mathcal{F}(q, \mathbf{\Theta}^{(k - 1)}) \text{ and then $\mathbf{\Theta}^{(k)} = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathcal{F}(q^{(k)}, \mathbf{\Theta})$.}\]
+    Since this procedure results in $\displaystyle \mathcal{L}_n(\mathbf{\Theta}^{(k - 1)}) = \mathcal{F}(q^{(k)}, \mathbf{\Theta}^{(k - 1)}) \leq \mathcal{F}(q^{(k)}, \mathbf{\Theta}^{(k)}) \leq \mathcal{L}_n(\mathbf{\Theta}^{(k)})$, the expectation-maximization algorithm converges to a (local) optimum that, for a vector $\displaystyle \mathbf{r}$ of poterior responsibilities, is represented by
+    \[\mu_k = \frac{\sum_c r_k^{(c)}x^{(c)}}{\sum_c r_k^{(c)}} \quad \sigma_k^2 = \frac{\sum_c r_k^{(c)}(x^{(c)} - \mu_k)^2}{\sum_c r_k^{(c)}} \quad \pi_k = \frac{1}{n}\sum_c r_k^{(c)}\]
+\end{examplebox}
 \subsection{The Akaike information criterion}
 Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
 \[\mathcal{M}_j = \{f(x|\mathbf{\theta}_j) : \mathbf{\theta}_j \in \Theta_j\} \text{ } \forall j \in \{1, \dots, k\}\]
@@ -2504,7 +2520,7 @@ Assuming a dataset $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ has been 
 \[\hat{f}_j(x) = f_j(x|\hat{\mathbf{\theta}}_j) \text{ as an estimate of $f_X$ based on model $\mathcal{M}_j$.}\]
 It is possible to measure how good $\displaystyle \hat{f}_j$ is as an estimate of $\displaystyle f_X$ using the Kullback-Leibler divergence, which is defined as
 \begin{align*}
-    \mathcal{L}(f_X, \hat{f}_j) = D_{KL}(f_X || \hat{f}_j)
+    \mathcal{L}(f_X, \hat{f}_j) = D_{KL}(f_X \parallel \hat{f}_j)
         &= \int f_X(x)\log\Bigg(\frac{f_X(x)}{\hat{f}_j(x)}\Bigg) \ dx \\
         &= \underbrace{\int f_X(x)\log(f_X(x)) \ dx}_{-H(f_X) \text{ entropy of } f_X} + \underbrace{\Bigg(-\int f_X(x)\log(\hat{f}_j(x)) \ dx\Bigg)}_{H(f_X, \hat{f}_j) \text{ cross-entropy}}
 \end{align*}
@@ -2520,16 +2536,16 @@ For this reason, the Akaike information criterion introduces a penalty on comple
 \subsection{Cross-validation}
 Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
 \[\mathcal{M}_j = \{f(x|\mathbf{\theta}_j) : \mathbf{\theta}_j \in \Theta_j\} \text{ } \forall j \in \{1, \dots, k\}\]
-Assuming the observed dataset contains $\displaystyle 2n$ data points, the cross-validation technique splits the data points into a training set $\displaystyle Tr_n = \{X_1, \dots, X_n\}$ and a testing set $\displaystyle Te_n = \{X_1, \dots, X_n\}$. \newline
+Assuming the observed dataset contains $\displaystyle 2n$ data points, the cross-validation technique splits the data points into a training set $\displaystyle Tr_n = \{X_1, \dots, X_n\}$ and a testing set $\displaystyle Te_n = \{X_1^*, \dots, X_n^*\}$. \newline
 After each model is fitted on the training set to find the maximum likelihood estimator $\displaystyle \hat{\mathbf{\theta}}_j$, the testing set is used to define the cross-validation estimator as
-\[\widehat{CV}_j = \frac{1}{n}\sum_{i = 1}^n \log(f(X_i|\hat{\mathbf{\theta}}_j)) \text{ for each candidate model.}\]
+\[\widehat{CV}_j = \frac{1}{n}\sum_{i = 1}^n \log(f(X_i^*|\hat{\mathbf{\theta}}_j)) \text{ for each candidate model.}\]
 Since each maximum likelihood estimator is independent from the testing set, it is possible to observe that $\displaystyle \mathbb{E}(\widehat{CV}_j) = R_j = \mathbb{E}_{f_X}(\log(\hat{f}_j(X)))$. \newline
 Assuming $\displaystyle |\log(f(x|\mathbf{\theta}))| < B < +\infty$, it is possible to combine Hoeffding's inequality with Boole's inequality to state that
 \[\mathbb{P}\Bigg(\max_{j \in \{1, \dots, k\}} |\widehat{CV}_j - R_j| > \varepsilon\Bigg) \leq 2ke^{-\frac{2n\varepsilon^2}{2B^2}}\]
 In particular, for a fixed value $\displaystyle \alpha \in (0, 1)$, one has
 \[\mathbb{P}\Bigg(\max_{j \in \{1, \dots, k\}} |\widehat{CV}_j - R_j| < \varepsilon_n(\alpha)\Bigg) \ge 1 - \alpha \text{, with $\varepsilon_n(\alpha) = \sqrt{\frac{2B^2\ln\big(\frac{2k}{\alpha}\big)}{n}}$.}\]
 Therefore, for the model $\displaystyle \mathcal{M}_{\hat{j}}$ that maximizes the cross-validation estimator $\displaystyle \widehat{CV}_j$, with probability at least $\displaystyle (1 - \alpha)$ one has
-\[R_{\hat{j}} \leq \widehat{CV}_{\hat{j}} + \varepsilon_n(\alpha) \stackrel{j^* = \underset{j \in \{1, \dots, k\}}{\arg\min} \text{ } R_j}{\leq} \widehat{CV}_{j^*} + \varepsilon_n(\alpha) \leq R_{j^*} + 2\varepsilon_n(\alpha)\]
+\[R_{\hat{j}} \leq \widehat{CV}_{\hat{j}} + \varepsilon_n(\alpha) \stackrel{j^* = \underset{j \in \{1, \dots, k\}}{\arg\min} R_j}{\leq} \widehat{CV}_{j^*} + \varepsilon_n(\alpha) \leq R_{j^*} + 2\varepsilon_n(\alpha)\]
 This result ensures that, with high probability, the model chosen using a cross-validation technique will be sub-optimal by at most $\displaystyle 2\varepsilon_n(\alpha)$.
 \subsection{The Bayes information criterion}
 Consider a collection of parametric models $\displaystyle \mathfrak{M} = \{\mathcal{M}_1, \dots, \mathcal{M}_k\}$ such that
@@ -2540,5 +2556,248 @@ In fact, starting from a prior $\displaystyle \{\lambda_1, \dots, \lambda_k\}$ o
 \[\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n) = \frac{\mathbb{P}(\mathcal{D}_n|\mathcal{M}_j)\mathbb{P}(\mathcal{M}_j)}{\sum_{s = 1}^k \mathbb{P}(\mathcal{D}_n|\mathcal{M}_s)\mathbb{P}(\mathcal{M}_s)} = \frac{\lambda_j \cdot \int \mathcal{L}_{n_j}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_j) \ d\mathbf{\theta}_j}{\sum_{s = 1}^k \lambda_s \cdot \int \mathcal{L}_{n_s}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_s) \ d\mathbf{\theta}_s}\]
 In fact, it is possible to observe that $\displaystyle \log(\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n)) \approx BIC_j$ for large samples. \newline
 Therefore if the true density $\displaystyle f_X$ belongs to (at least) one candidate model in $\displaystyle \mathfrak{M}$, let $\displaystyle \mathcal{M}_{j^*}$ be the fewest-parameter model containing $\displaystyle f_X$: it is possible to show that the index $\displaystyle \hat{j}$ chosen using the Bayes information criterion converges in probability to $\displaystyle j^*$.
+
+\chapter{Hypothesis testing}
+\section{The idea behind hypothesis testing}
+Assuming a parameter space $\displaystyle \Theta$ is partitioned into two disjoint sets $\displaystyle \Theta_0$ and $\displaystyle \Theta_1$, a hypothesis test uses data to choose between a ``null hypothesis'' $\displaystyle H_0: \theta \in \Theta_0$, which represents a status quo about the population parameter $\displaystyle \theta$, and an ``alternative hypothesis'' $\displaystyle H_1: \theta \in \Theta_1$, which can be interpreted as a possible discovery about the population parameter $\displaystyle \theta$. \newline
+In general, a hypothesis test summarizes the observed data using a test statistic $\displaystyle T$, which is a random variable with range $\displaystyle \mathcal{T}$, and by defining a ``rejection'' region $\displaystyle \mathcal{R} \subset \mathcal{T}$ such that, if $\displaystyle T \in \mathcal{R}$, the test rejects the null hypothesis.
+\begin{examplebox}[Formulating a hypothesis test for a forward sampling algorithm]
+    A scale mixture of Gaussians is defined using two random variables $\displaystyle X$ and $\displaystyle \lambda$ such that $(X|\lambda) \sim \mathcal{N}\big(\mu, \frac{\sigma^2}{\lambda}\big)$ and $\lambda \sim Gamma\big(\frac{\nu}{2}, \frac{\nu}{2}\big)$: marginalizing the joint distribution over the latent variable $\displaystyle \lambda$ reveals that $\displaystyle X \sim t(\nu)$. \newline
+    Assuming the observed data comes from a forward sampling algorithm, the quality of the simulation can be evaluated through the following hypothesis test:
+    \[\begin{cases}
+        H_0: F_{\text{Algo}} = t(\nu) \\
+        H_1: F_{\text{Algo}} \neq t(\nu) \\
+    \end{cases}\]
+\end{examplebox}
+\noindent Overall, even though hypothesis testing can be studied using a decision-based approach, interpretations based on confidence sets tend to provide more information about the results.
+\section{Defining error controls for hypothesis tests}
+From a formal perspective, a hypothesis test retains the null hypothesis until there is enough evidence against it. \newline
+However, since a hypothesis test depends on observed random samples, the procedure itself is not deterministic and can result in a wrong conclusion.
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+        & \textbf{Retain $\displaystyle H_0$} & \textbf{Reject $\displaystyle H_0$} \\
+        \hline
+        \textbf{$\displaystyle H_0$ is True} & Correct & Type I Error \\
+        \hline
+        \textbf{$\displaystyle H_0$ is False} & Type II Error & Correct \\
+        \hline
+    \end{tabular}
+    \caption{Possible outcomes for a hypothesis test.}
+    \label{tab:hypothesis_testing}
+\end{table}
+\noindent In particular, a ``type I error'' occurs in the event of a false positive, where the test rejects the null hypothesis even though it is true. \newline
+The probability of committing a type I error can be controlled by defining the size $\displaystyle \alpha$ of a hypothesis test as
+\begin{align*}
+    \alpha = \mathbb{P}(\{\text{Type I error}\})
+        &= \mathbb{P}(\{\text{Reject }H_0\}|\{H_0 \text{ is true}\}) \\
+        &= \mathbb{P}(\{\text{The data and $H_0$ are not compatible, but $H_0$ is true}\})
+\end{align*}
+Alternatively, a hypothesis test is said to have level $\displaystyle \alpha$ if the probability of committing a type I error is at most $\displaystyle \alpha$, although the two concepts are typically used interchangeably. \newline
+By contrast, a ``type II error'' occurs in the event of a false negative, where the test retains the null hypothesis even though it is false. \newline
+The probability of committing a type II error can be controlled by defining the power $\displaystyle (1 - \beta)$ of a hypothesis test as the probability of correctly rejecting a false null hypothesis, which means that
+\begin{align*}
+    \beta = \mathbb{P}(\{\text{Type II error}\})
+        &= \mathbb{P}(\{\text{Retain }H_0\}|\{H_0 \text{ is false}\}) \\
+        &= \mathbb{P}(\{\text{The data and $H_0$ are compatible, but $H_0$ is false}\})
+\end{align*}
+Ideally, a hypothesis test should keep both error probabilities small, although, in practice, a trade-off needs to be considered. \newline
+For this reason, a hypothesis test is often designed as a constrained optimization problem in which the size $\displaystyle \alpha$ is kept fixed while $\displaystyle \beta$ is reduced to maximize the power of the test. \newline
+Therefore, given an observed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ and a fixed size $\displaystyle \alpha \in (0, 1)$, a hypothesis test computes a test statistic $\displaystyle T = T(\mathcal{D}_n)$, which can be interpreted as the distance between the null hypothesis and the observed evidence, and finds a rejection region $\displaystyle \mathcal{R}_{\alpha} \subset \mathcal{T}$ such that, if $\displaystyle T \in \mathcal{R}_{\alpha}$, the test rejects the null hypothesis and ensures that the probability of committing a type I error is at most $\displaystyle \alpha$, allowing to conclude that the observed data acts as statistically significant evidence against the null hypothesis at level $\displaystyle \alpha$. \newline
+Since the test statistic measures a distance, the rejection region can be written as
+\[\mathcal{R}_{\alpha} = \{(x_1, \dots, x_n) : T(x_1, \dots, x_n) > k_{\alpha}\}\]
+In fact, using this formulation, the threshold $\displaystyle k_{\alpha}$ acts as a ``critical value'' such that observing a distance greater than the threshold makes the null hypothesis less likely to be true.
+\section{The Wald test}
+If $\displaystyle \theta$ is a scalar parameter, meaning that $\displaystyle \Theta \subseteq \mathbb{R}$, then, for a fixed value $\displaystyle \theta_0 \in \Theta$, a hypothesis can be structured in two possible ways. \newline
+For instance, a ``two-sided'' hypothesis test aims to check a simple null hypothesis by testing
+\[\begin{cases}
+    H_0: \theta = \theta_0 \\
+    H_1: \theta \neq \theta_0 \\
+\end{cases}\]
+By contrast, a ``one-sided'' hypothesis test aims to check a composite null hypothesis by testing
+\[\begin{cases}
+    H_0: \theta \leq \theta_0 \\
+    H_1: \theta > \theta_0 \\
+\end{cases} \text{ or } \begin{cases}
+    H_0: \theta \ge \theta_0 \\
+    H_1: \theta < \theta_0 \\
+\end{cases}\]
+\subsection{The two-sided Wald test}
+When considering a two-sided hypothesis, let $\displaystyle \hat{\theta}$ be an (at least) asymptotically normal estimator for $\displaystyle \theta$: under the null hypothesis, it will be the case that
+\[W = \frac{\hat{\theta} - \theta}{\hat{se}} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se} \approx se(\hat{\theta})$.}\]
+Therefore, a level $\displaystyle \alpha$ Wald test rejects the null hypothesis when $\displaystyle |W| > z_{\frac{\alpha}{2}}$.
+\begin{examplebox}[Comparing the performance of two prediction algorithms]
+    Suppose you want to evaluate two prediction algorithms, $\displaystyle \mathcal{A}_1$ and $\displaystyle \mathcal{A}_2$, that are trained on different datasets of size $\displaystyle n_1$ and $\displaystyle n_2$: if $\displaystyle E_1$ denotes the number of errors made by the first algorithm and $\displaystyle E_2$ denotes the number of errors made by the second algorithm, then $\displaystyle E_1 \sim Bin(n_1, p_1)$ and $\displaystyle E_2 \sim Bin(n_2, p_2)$, with $\displaystyle E_1 \bot E_2$. \newline
+    Therefore, it is possible to determine whether the two algorithms are equivalent through the following test:
+    \[\begin{cases}
+        H_0: \delta = 0 \\
+        H_1: \delta \neq 0 \\
+    \end{cases} \text{, where $\delta = p_1 - p_2$.}\]
+    In particular, the maximum likelihood estimator for $\displaystyle \delta$ will be given by
+    \[\hat{\delta} = \hat{p_1} - \hat{p_2} = \frac{E_1}{n_1} - \frac{E_2}{n_2} \Rightarrow \hat{\delta} \stackrel{.}{\sim} \mathcal{N}(\delta, \hat{se}^2(\hat{\delta})) \text{, where $\hat{se}(\hat{\delta}) = \sqrt{\frac{\hat{p_1}(1 - \hat{p_1})}{n_1} + \frac{\hat{p_2}(1 - \hat{p_2})}{n_2}}$.}\]
+    Overall, the size $\displaystyle \alpha$ Wald test rejects the null hypothesis is $\displaystyle |W| > z_{\frac{\alpha}{2}}$, with
+    \[W = \frac{\hat{\delta} - \delta_0}{\hat{se}(\hat{\delta})} = \frac{\hat{p_1} - \hat{p_2}}{\sqrt{\frac{\hat{p_1}(1 - \hat{p_1})}{n_1} + \frac{\hat{p_2}(1 - \hat{p_2})}{n_2}}}\]
+\end{examplebox}
+\noindent This means that the Wald test is an asymptotically size $\displaystyle \alpha$ hypothesis test because
+\begin{align*}
+    \mathbb{P}(\{\text{Type I error}\})
+        &= \mathbb{P}(|W| > z_{\frac{\alpha}{2}}|\theta = \theta_0) \\
+        &= \mathbb{P}\Bigg(\frac{|\hat{\theta} - \theta|}{\hat{se}} > z_{\frac{\alpha}{2}}\Bigg) \approx \mathbb{P}(|Z| > z_{\frac{\alpha}{2}}) = \alpha
+\end{align*}
+On the other hand, if the true value of the parameter is $\displaystyle \theta = \theta^* \neq \theta_0$, the power of the test will be a function of $\displaystyle \theta^*$ because
+\begin{align*}
+    \mathbb{P}(\{\text{Reject } H_0\}|\{H_0 \text{ is false}\})
+        &= \mathbb{P}_{\theta^*}\Bigg(\frac{\hat{\theta} - \theta_0 \pm \theta^*}{\hat{se}} < -z_{\frac{\alpha}{2}}\Bigg) + \mathbb{P}_{\theta^*}\Bigg(\frac{\hat{\theta} - \theta_0 \pm \theta^*}{\hat{se}} > z_{\frac{\alpha}{2}}\Bigg) \\
+        &= \Phi\Bigg(\frac{\theta_0 - \theta^*}{\hat{se}} - z_{\frac{\alpha}{2}}\Bigg) + \Bigg(1 - \Phi\Bigg(\frac{\theta_0 - \theta^*}{\hat{se}} + z_{\frac{\alpha}{2}}\Bigg)\Bigg)
+\end{align*}
+Overall, the size and power of a two-sided Wald test can be linked using the following power function:
+\[\beta(\theta) = \mathbb{P}(\mathcal{T} \in \mathcal{R}|\theta) = \mathbb{P}_{\theta}(\mathcal{T} \in \mathcal{R}) = \begin{cases}
+    \mathbb{P}(\{\text{Type I error}\}) &\quad\text{if $\theta \in \Theta_0$} \\
+    1 - \mathbb{P}(\{\text{Type II error}\}) &\quad\text{if $\theta \in \Theta_1$} \\
+\end{cases}\]
+Alternatively, it is possible to interpret a size $\displaystyle \alpha$ Wald test in terms of $\displaystyle (1 - \alpha)$ (asymptotic) confidence intervals. \newline
+In fact, a size $\displaystyle \alpha$ Wald test rejects the null hypothesis $\displaystyle H_0: \theta = \theta_0$ if and only if $\displaystyle \theta_0 \notin C_n(\alpha)$, where
+\[C_n(\alpha) = [\hat{\theta} - z_{\frac{\alpha}{2}}\hat{se}(\hat{\theta}), \hat{\theta} + z_{\frac{\alpha}{2}}\hat{se}(\hat{\theta})] \text{, which acts as an acceptance region.}\]
+\begin{examplebox}[Comparing statistical and scientifical significance]
+    Consider two hypothesis tests that reject the same null hypothesis $\displaystyle H_0: \theta = \theta_0$ because the corresponding confidence intervals do not contain $\displaystyle \theta_0$:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{images/hypothesis_test_ci.png}
+        \caption{Representing hypothesis tests using confidence intervals.}
+        \label{fig:hypothesis_test_ci}
+    \end{figure}
+    \noindent The first result is statistically significant but carries little scientific value because the estimated value of $\displaystyle \theta$ is close to $\displaystyle \theta_0$. \newline
+    On the other hand, the second result is also scientifically significant because the estimated value of $\displaystyle \theta$ is far from $\displaystyle \theta_0$.
+\end{examplebox}
+\section{Hypothesis tests based on $\displaystyle p$-values}
+Generally speaking, the critical value of the rejection region can be exploited to control the probability of a type I error. \newline
+Since the rejection region is formulated as $\displaystyle \mathcal{R}_{\alpha} = \{\mathbf{x}_n : T(\mathbf{x}_n) > k_{\alpha}\}$, varying $\displaystyle \alpha \in (0, 1)$ typically yields a family of nested regions $\displaystyle \{\mathcal{R}_{\alpha}\}_{\alpha}$ such that $\displaystyle \mathcal{R}_{\alpha} \subset \mathcal{R}_{\alpha'}$ for $\displaystyle \alpha < \alpha'$, which means that, if a test rejects the null hypothesis at size $\displaystyle \alpha$, it will reject it at any size $\displaystyle \alpha' > \alpha$ as well. \newline
+Under this settings, special cases occur for $\displaystyle \alpha \to 0$, where $\displaystyle \mathcal{R}_{\alpha} \to \emptyset$ causes the test to never reject the null hypothesis, or for $\displaystyle \alpha \to 1$, where $\displaystyle \mathcal{R}_{\alpha} \to \mathcal{X}$ causes the test to always reject the null hypothesis.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/rejection_region_nested.png}
+    \caption{How the rejection region varies across possible values of $\displaystyle \alpha \in (0, 1)$.}
+    \label{fig:rejection_region_nested}
+\end{figure}
+\noindent For this reason, it is possible to summarize the evidence against the null hypothesis by defining the $\displaystyle p$-value as the smallest size $\displaystyle \alpha$ at which the test rejects the null hypothesis, meaning that
+\[p\text{-value} = \inf\{\alpha \in (0, 1) : T(\mathcal{D}_n) \in \mathcal{R}_{\alpha}\}\]
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{images/p_value_scale.png}
+    \caption{A common reference scale for interpreting $\displaystyle p$-values.}
+    \label{fig:p_value_scale}
+\end{figure}
+\noindent Intuitively, the $\displaystyle p$-value denotes the probability, under the null hypothesis, of seeing a value of the test statistic that is more extreme than the observed test statistic. \newline
+In a formal sense, suppose that a size $\displaystyle \alpha$ test rejects $\displaystyle H_0: \theta \in \Theta_0$ if and only if $\displaystyle T(\mathcal{D}_n) > k_{\alpha}$: if $\displaystyle t_{\text{obs}} = T(\mathbf{x}_n)$ is the observed test statistic, then
+\[p\text{-value} = \sup_{\theta \in \Theta_0} \mathbb{P}_{\theta}(T(\mathcal{D}_n) > t_{\text{obs}})\]
+For instance, when considering $\displaystyle w_{\text{obs}}$ as the observed value of the Wald test statistic $\displaystyle W$, the asymptotic normality of the statistic under the null hypothesis allows to compute
+\[p\text{-value} = \mathbb{P}_{\theta_0}(|W| > |w_{\text{obs}}|) \stackrel{.}{\sim} \mathbb{P}(|Z| > |w_{\text{obs}}) = 2\Phi(-|w_{\text{obs}}|)\]
+\begin{examplebox}[Paired comparisons of two algorithms]
+    A paired comparison between two algorithms, $\displaystyle \mathcal{A}_1$ and $\displaystyle \mathcal{A}_2$, evaluates their performance on the same dataset of size $\displaystyle n$ using the following sequences of random variables:
+    \[X_{1, i} = \begin{cases}
+        1 &\quad\text{if $\mathcal{A}_1$ is correct on case $i$} \\
+        0 &\quad\text{otherwise} \\
+    \end{cases} \quad\quad X_{2, i} = \begin{cases}
+        1 &\quad\text{if $\mathcal{A}_2$ is correct on case $i$} \\
+        0 &\quad\text{otherwise} \\
+    \end{cases}\]
+    By construction, $\displaystyle \{X_{1, i}\}_{i = 1}^n \stackrel{\text{IID}}{\sim} Ber(p_1)$ and $\displaystyle \{X_{2, i}\} \stackrel{\text{IID}}{\sim} Ber(p_2)$, although the two groups of variables are not independent. \newline
+    For this reason, define $\displaystyle D_i = (X_{1, i} - X_{2, i}) \in \{-1, 0, 1\}$ and note the the sequence of variables $\displaystyle \{D_i\}_{i = 1}^n$ is independent and identically distributed with common mean
+    \[\delta = \mathbb{E}(D_i) = \mathbb{E}(X_{1, i}) - \mathbb{E}(X_{2, i}) = p_1 - p_2\]
+    In particular, the non-parametric plug-in estimator for $\displaystyle \delta$ is the sample mean $\displaystyle \hat{\delta} = \overline{D}_n$, which, by the central limit theorem, is asymptotically normal with standard error
+    \[\hat{se}(\hat{\delta}) = \frac{S_n}{\sqrt{n}} \text{, where $S_n = \frac{1}{n}\sum_{i = 1}^n (D_i - \overline{D}_n)^2 = p_1 - p_2$.}\]
+    On a small dataset, the algorithms achieve the following results:
+    \begin{table}[H]
+        \centering
+        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+            \hline
+            $\displaystyle X_{1, i}$ & $\displaystyle 1$ & $\displaystyle 1$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 0$ & $\displaystyle 0$ & $\displaystyle 1$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 0$ \\
+            \hline
+            $\displaystyle X_{2, i}$ & $\displaystyle 0$ & $\displaystyle 1$ & $\displaystyle 1$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 1$ \\
+            \hline
+            $\displaystyle D_i$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 0$ & $\displaystyle -1$ & $\displaystyle 0$ & $\displaystyle -1$ & $\displaystyle 1$ & $\displaystyle 0$ & $\displaystyle 0$ & $\displaystyle -1$ \\
+            \hline
+        \end{tabular}
+        \label{tab:paired_results}
+    \end{table}
+    \noindent In this case, the plug-in estimate and the corresponding standard error will be given by
+    \[\hat{\delta} = \overline{D}_n = -0.1 \quad\quad\quad \hat{se}(\hat{\delta}) \approx 0.15\]
+    This means that the observed test statistic will correspond to
+    \[w_{\text{obs}} = \frac{\hat{\delta}}{\hat{se}} = \frac{-0.1}{0.15} \approx -0.66 \Rightarrow |w_{\text{obs}}| < 1.64 = z_{\frac{\alpha}{2}} \text{ for $\alpha = 0.1$.}\]
+    Therefore, at size $\displaystyle \alpha = 0.1$, the hypothesis test retains the null hypothesis that the two algorithms are equivalent.
+\end{examplebox}
+\noindent Since the $\displaystyle p$-value depends on the observed evidence, it can be treated as a random variable. \newline
+Let $\displaystyle T$ be a test statistic for a null hypothesis and assume that $\displaystyle \mathcal{R}_{\alpha} \subset \mathcal{R}_{\alpha'}$ for $\displaystyle \alpha < \alpha'$: if $\sup_{\theta \in \Theta_0} \mathbb{P}_{\theta}(T(\mathcal{D}_n) \in \mathcal{R}_{\alpha}) \leq \alpha \text{ } \forall \alpha \in (0, 1)$, then the distribution of the $\displaystyle p$-value under the null hypothesis satisfies
+\[\mathbb{P}_{\theta}(p\text{-value}(\mathcal{D}_n) \leq u) \leq u \text{ } \forall u \in [0, 1]\]
+\begin{proofbox}
+    If $\displaystyle \theta \in \Theta_0$, the event $\displaystyle \{\mathbf{x}_n : p\text{-value}(\mathbf{x}_n) \leq u\}$ implies the event $\displaystyle \{\mathbf{x}_n : T(\mathbf{x}_n) \in \mathcal{R}_v\}$ for any size $\displaystyle v \ge u$, resulting in
+    \[\mathbb{P}_{\theta}(p\text{-value}(\mathcal{D}_n) \leq u) \leq u \leq \mathbb{P}_{\theta}(T(\mathcal{D}_n) \in \mathcal{R}_v) \leq v\]
+\end{proofbox}
+\noindent Moreover, if, for every $\displaystyle \theta \in \Theta_0$, one has $\displaystyle \mathbb{P}_{\theta}(T(\mathcal{D}_n) \in \mathcal{R}_{\alpha}) = \alpha \text{ } \forall \alpha \in (0, 1)$, then the distribution of the $\displaystyle p$-value under the null hypothesis satisfies
+\[\mathbb{P}_{\theta}(p\text{-value}(\mathcal{D}_n) \leq u) = u \text{ } \forall u \in [0, 1] \Rightarrow p\text{-value} \sim Unif(0, 1) \text{ under the null hypothesis.}\]
+\begin{proofbox}
+    Since the event $\displaystyle \{\mathbf{x}_n : p\text{-value}(\mathbf{x}_n) \in \mathcal{R}_{\alpha}\}$ implies the event $\displaystyle \{\mathbf{x}_n : p\text{-value}(\mathbf{x}_n) \leq u\}$, one has
+    \[\mathbb{P}_{\theta}(p\text{-value}(\mathcal{D}_n) \leq u) \ge \mathbb{P}_{\theta}(T(\mathcal{D}_n) \in \mathcal{R}_u) = u\]
+\end{proofbox}
+\section{The likelihood ratio test}
+For a parametric model $\displaystyle \mathcal{F} = \{f(x|\mathbf{\theta}) : \mathbf{\theta} \in \Theta \subseteq \mathbb{R}^k\}$, consider testing
+\[\begin{cases}
+    H_0: \mathbf{\theta} \in \Theta_0 \\
+    H_1: \mathbf{\theta} \notin \Theta_0 \\
+\end{cases}\]
+Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, the likelihood ratio test rejects the null hypothesis if $\displaystyle \lambda(\mathcal{D}_n) \leq c$, where
+\[\lambda(\mathcal{D}_n) = \frac{\sup_{\mathbf{\theta} \in \Theta_0} \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)}{\sup_{\mathbf{\theta} \in \Theta_0} \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)} = \frac{\mathcal{L}_n(\hat{\mathbf{\theta}}_0|\mathcal{D}_n)}{\mathcal{L}_n(\hat{\mathbf{\theta}}|\mathcal{D}_n)}\]
+Overall, the likelihood ratio test can be interpreted as a generalization of the Wald test. \newline
+In fact, for a scalar parameter $\displaystyle \theta \in \mathbb{R}$, under the null hypothesis it is the case that
+\[T(\mathcal{D}_n) = -2\log(\lambda(\mathcal{D}_n)) \rightsquigarrow \chi_1^2 \Rightarrow \lim_{n \to +\infty} \mathbb{P}_{\theta_0}(T(\mathcal{D}_n) > \chi_{1, \alpha}^2) = \alpha\]
+On the other hand, for a vector-valued parameter $\displaystyle \mathbf{\theta} \in \mathbb{R}^k$, under suitable conditions one has
+\[T(\mathcal{D}_n) = -2\log(\lambda(\mathcal{D}_n)) \rightsquigarrow \chi_{\nu}^2 \text{, with $\nu = dim(\Theta) - dim(\Theta_0)$.}\]
+For the vector-valued case, an asymptotic level $\displaystyle \alpha$ test rejects the null hypothesis if $\displaystyle T > \chi_{\nu, \alpha}^2$.
+\section{Student's $\displaystyle t$ test}
+Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim \mathcal{N}(\mu, \sigma^2)$, consider testing
+\[\begin{cases}
+    H_0: \mu = \mu_0 \\
+    H_1: \mu \neq \mu_0
+\end{cases} \text{ using } \lambda(\mathcal{D}_n) = \frac{\mathcal{L}_n(\mu_0, \hat{\sigma}_0|\mathcal{D}_n)}{\mathcal{L}_n(\hat{\mu}, \hat{\sigma}|\mathcal{D}_n)} \text{, where $\hat{\sigma}_0 = \underset{\hat{\sigma}}{\arg\max} \text{ } \mathcal{L}_n(\mu_0, \hat{\sigma}|\mathcal{D}_n)$.}\]
+It can be shown that $\displaystyle \lambda(\mathcal{D}_n) \leq c$ is equivalent to having $\displaystyle T(\mathcal{D}_n) > c'$, where
+\[T(\mathcal{D}_n) = \frac{\overline{X}_n - \mu_0}{\frac{S_n}{\sqrt{n}}} \text{, which follows a $t(n - 1)$ distribution under the null hypothesis.}\]
+Therefore, the two-sided $\displaystyle t$ test rejects the null hypothesis if $\displaystyle |T| > t_{n - 1, \frac{\alpha}{2}}$.
+\section{The $\displaystyle \chi^2$ goodness-of-fit test}
+For a parametric model $\displaystyle \mathcal{F} = \{f(x|\mathbf{\theta}) : \mathbf{\theta} \in \Theta \subseteq \mathbb{R}^k\}$, consider testing
+\[\begin{cases}
+    H_0: \mathcal{F} \text{ is well-specified} \\
+    H_1: \mathcal{F} \text{ is not well-specified} \\
+\end{cases}\]
+Consider a sequence of disjoint intervals $\displaystyle I_1, \dots, I_m$ and evaluate the theoretical probability that an observation from a sample $\displaystyle \mathcal{D}_n$ belongs to some interval as
+\[p_j(\mathbf{\theta}) = \int_{I_j} f(x|\mathbf{\theta}) \ d\mathbf{\theta} \text{, for each interval in the sequence.}\]
+Assuming $\displaystyle N_j$ denotes the number of observations that belong to interval $\displaystyle I_j$, it is possible to find an estimate $\displaystyle \tilde{\mathbf{\theta}}$ of $\displaystyle \mathbf{\theta}$ by maximizing the induced multinomial likelihood function
+\[Q(\mathbf{\theta}) = \prod_{j = 1}^m p_j(\mathbf{\theta})^{N_j}\]
+Therefore, the $\displaystyle \chi^2$ goodness-of-fit test makes use of a test statistic of type
+\[Q = \sum_{j = 1}^m \frac{(N_j - np_j(\tilde{\mathbf{\theta}}))^2}{np(\tilde{\mathbf{\theta}})} \text{, which converges to a $\chi_{m - (p + 1)}^2$ distribution under the null hypothesis.}\]
+\section{The Kolmogorov-Smirnov goodness-of-fit test}
+Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, the Kolmogorov-Smirnov goodness-of-fit test evaluates an entire cumulative distribution function $\displaystyle F(x)$ by defining the test statistic
+\[T = \sup_{x \in \mathbb{R}} |\hat{F}_n(x) - F(x)| \text{, where $\hat{F}_n = \frac{1}{n}\sum_{i = 1}^n \mathbb{I}(X_i \leq x)$.}\]
+Even though this test is asymptotically validity, it has limited applicability because it requires specifying the entire null model.
+\section{The permutation test}
+Given a couple of independent and identically distributed random samples $\displaystyle \{X_1, \dots, X_n\} \sim F$ and $\displaystyle \{Y_1, \dots, Y_m\} \sim G$, consider testing
+\[\begin{cases}
+    H_0: F = G \\
+    H_0: F \neq G \\
+\end{cases}\]
+Let $\displaystyle Z = \begin{pmatrix}
+    X_1, \dots, X_n, Y_1, \dots, Y_m \\
+\end{pmatrix}$ and create a sequence of labels
+\[L = \begin{pmatrix}
+    \underbrace{1, \dots, 1}_{n \text{ times}}, \underbrace{2, \dots, 2}_{m \text{ times}} \\
+\end{pmatrix}\]
+A permutation test uses a test statistic $\displaystyle T = g(Z, L)$ that is expressed as a function of $\displaystyle Z$ and $\displaystyle L$. \newline
+In particular, define
+\[p = \frac{1}{(n + m)!}\sum_{\pi \text{ is a permutation of } L} \mathbb{I}(g(L_{\pi}, Z) > g(L, Z))\]
+Since, under the null hypothesis, $\displaystyle p \approx Unif(0, 1)$, a level $\displaystyle \alpha$ permutation test rejects the null hypothesis if $\displaystyle p < \alpha$.
+\section{Performing multiple hypothesis tests}
+For a sequence of $\displaystyle m$ null hypotheses $\displaystyle \{H_0^{(1)}, \dots, H_0^{(m)}\}$, testing each null hypothesis at level $\displaystyle \alpha$ increases the probability of type I errors because
+\[\mathbb{P}(\{\text{At least one type I error}\}) = 1 - (1 - \alpha)^m = 1 - e^{m\log(1 - \alpha)} \approx 1 - e^{-m\alpha} \xrightarrow{m \to +\infty} 1\]
+For this reason, it is common practice to adjust the probability of committing a type I error by controlling the family-wise error rate, which describes the probability of committing at least one type I error, or the false discovery rate, which measures the proportion of type I errors.
 
 \end{document}
