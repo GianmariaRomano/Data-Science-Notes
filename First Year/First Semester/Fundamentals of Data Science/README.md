@@ -63,6 +63,7 @@
 | December 11 | Introduction to generative models and information theory. |
 | December 14 | Variational autoencoders. |
 | December 17 | **Project Presentations** |
+| December 18 | **Project Presentations** |
 
 </details>
 
