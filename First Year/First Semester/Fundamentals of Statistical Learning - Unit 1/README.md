@@ -58,6 +58,7 @@
 | December 11 | The (multivariate) $\delta$-method, parametric bootstrapping and model selection. |
 | December 16 | Hypothesis testing. |
 | December 17 | **Classwork 02** |
+| December 18 | Extra class on variational autoencoders. |
 
 </details>
 
