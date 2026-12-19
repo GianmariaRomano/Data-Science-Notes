@@ -179,7 +179,7 @@ Additionally, given a sequence of events $\displaystyle \{A_1, \dots, A_n\}$ on 
 \subsection{Sample space partitions}
 A sequence of events $\displaystyle \{A_1, \dots, A_n\}$ is said to form a partition on a sample space $\displaystyle \Omega$ if the following conditions are satisfied:
 \begin{enumerate}
-    \item $\displaystyle A_1 \cup \dots \cup A_n = \Omega$, typically requiring $\displaystyle A_i \neq \emptyset \text{ } \forall i =1, \dots, n$ as well.
+    \item $\displaystyle A_1 \cup \dots \cup A_n = \Omega$, typically requiring $\displaystyle A_i \neq \emptyset \text{ } \forall i \in \{1, \dots, n\}$ as well.
     \item The sets in the sequence are pairwise disjoint, meaning that $\displaystyle A_i \cap A_j = \emptyset \text{ } \forall i \neq j$.
 \end{enumerate}
 Generally speaking, partitions come in handy to explain the probability of an event by decomposing it as a union of disjoint sets with respect to a sequence of mutually exclusive hypotheses.
@@ -200,7 +200,7 @@ According to this definition, a probability measure function $\displaystyle \mat
     Knowing that, for any randomly chosen point $\displaystyle x_0$, evaluating $\displaystyle F(x_0)$ and $\displaystyle G(x_0)$ requires $\displaystyle O(d)$ time, it is possible to cut down complexity using a randomized algorithm:
     \RestyleAlgo{plain}
     \begin{algorithm}[H]
-        \KwData{$\displaystyle F(x), G(x)$}
+        \KwData{Two polynomials $\displaystyle F(x)$ and $\displaystyle G(x)$.}
         \KwResult{Whether $\displaystyle F(x) \equiv G(x)$.}
 
         Generate $\displaystyle r$ uniformly at random from a set $\displaystyle \mathcal{I} = \{1, \dots, 100d\}$\;
@@ -215,7 +215,7 @@ According to this definition, a probability measure function $\displaystyle \mat
     In fact, while $\displaystyle F(x) \equiv G(x)$ results in $\displaystyle F(r) = G(r) \text{ } \forall r$, it might be the case that, for some $\displaystyle r$, $\displaystyle F(r) = G(r)$ even if $\displaystyle F(x) \not\equiv G(x)$: this implies that the algorithm has one-sided error as it can make mistakes only when deciding that $\displaystyle F(x) \equiv G(x)$. \newline
     Therefore, define the event
     \[E = \{F(r) = G(r) \text{ but } F(x) \not\equiv G(x)\}\]
-    This event occurs if and only if $\displaystyle r$ is a root of the polynomial $\displaystyle H(x) = F(x) - G(x)$: since $\displaystyle H(x)$ will always have degree at most $\displaystyle d$, it will have at most $\displaystyle d$ roots, allowing to bound the error probability as follows:
+    This event occurs if and only if $\displaystyle r$ is a root of the polynomial $\displaystyle H(x) = F(x) - G(x)$: since $\displaystyle H(x)$ will always have degree at most $\displaystyle d$, it can have at most $\displaystyle d$ roots, allowing to bound the error probability as follows:
     \[\mathbb{P}(E) = \frac{|\{r \in \mathcal{I} : r \text{ is a root of } H(x)\}|}{|\mathcal{I}|} \leq \frac{d}{100d} = \frac{1}{100}\]
 \end{examplebox}
 \noindent As a consequence to Kolmogorov's axiomatic definition of probability, every probability space $\displaystyle (\Omega, \mathbb{P})$ satisfies the property that $\displaystyle \mathbb{P}(A^C) = 1 - \mathbb{P}(A) \text{ } \forall A \subseteq \Omega$.
@@ -235,7 +235,7 @@ Boole's inequality states that, for every sequence of events $\displaystyle \{A_
         \begin{align*}
             \mathbb{P}\Bigg(\bigcup_{i = 1}^{n + 1} A_i\Bigg) 
               &= \mathbb{P}\Bigg(\Bigg(\bigcup_{i = 1}^n A_i\Bigg) \cup A_{n + 1}\Bigg) = \mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i\Bigg) + \mathbb{P}(A_{n + 1}) - \mathbb{P}\Bigg(\Bigg(\bigcup_{i = 1}^n A_i\Bigg) \cap A_{n + 1}\Bigg) \\
-              &\stackrel{\mathbb{P}(.) \ge 0}{\le} \mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i\Bigg) + \mathbb{P}(A_{n + 1}) \stackrel{\text{hp. ind.}}{\le} \sum_{i=1}^{n} \mathbb{P}(A_i) + \mathbb{P}(A_{n+1}) = \sum_{i=1}^{n+1} \mathbb{P}(A_i)
+              &\stackrel{\mathbb{P}(\cdot) \ge 0}{\le} \mathbb{P}\Bigg(\bigcup_{i = 1}^n A_i\Bigg) + \mathbb{P}(A_{n + 1}) \stackrel{\text{Induction}}{\le} \sum_{i=1}^{n} \mathbb{P}(A_i) + \mathbb{P}(A_{n+1}) = \sum_{i=1}^{n+1} \mathbb{P}(A_i)
         \end{align*}
     \end{itemize}
     Having proved the base case and the inductive case, this inequality must be true $\displaystyle \forall n \in \mathbb{N}$, which implies that probability measure functions are always sub-additive.
@@ -290,7 +290,7 @@ More specifically, the conditional odds of event $\displaystyle A$ given that a 
 The multiplication rule allows to reformulate the joint probability of two events $\displaystyle A$ and $\displaystyle B$ according to the following equation:
 \[\mathbb{P}(A \cap B) = \mathbb{P}(A|B)\mathbb{P}(B) = \mathbb{P}(B|A)\mathbb{P}(A)\]
 In particular, repeatedly applying the multiplication rule to a sequence of events $\displaystyle \{A_1, \dots, A_n\}$ results in the chain rule, which can be formulated as
-\[\mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg) = \mathbb{P}(A_1)\cdot\mathbb{P}(A_2|A_1)\cdot\dots\cdot\mathbb{P}(A_n|A_1 \cap \dots A_{n + 1})\]
+\[\mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg) = \mathbb{P}(A_1)\cdot\mathbb{P}(A_2|A_1)\cdot\dots\cdot\mathbb{P}(A_n|A_1 \cap \dots \cap A_{n + 1})\]
 \section{Defining event independence}
 Two events $\displaystyle A$ and $\displaystyle B$ on a sample space $\displaystyle \Omega$ are said to be independent if knowing that $\displaystyle B$ occurred does not add information about the probability of $\displaystyle A$ occurring, resulting in
 \[A \bot B \Leftrightarrow \mathbb{P}(A|B) = \mathbb{P}(A) \text{ and } \mathbb{P}(B|A) = \mathbb{P}(B) \text{, resulting in $\mathbb{P}(A \cap B) = \mathbb{P}(A)\mathbb{P}(B)$.}\]
@@ -754,7 +754,7 @@ A random vector is said to be ``fully continuous'' if all its components are con
 For a bivariate distribution, the behaviour of a random vector $\displaystyle \mathbf{Z}$ is described using a joint probability density function such that
 \[\mathbb{P}((X, Y) \in A) = \int\int_A f_{X, Y}(x, y) \ dxdy \text{ } \forall A \subseteq S_X \times S_Y\]
 In practice, a joint probability density function is typically constructed by normalizing a non-negative ``kernel'' function $\displaystyle g(x, y)$, resulting in
-\[f_{X, Y}(x, y) = \frac{g(x, y)}{c} \text{, with } c = \int\int_{\mathbb{R}^2} g(x, y) \ dxdy < +\infty\]
+\[f_{X, Y}(x, y) = \frac{g(x, y)}{c} \text{, with $c = \int\int_{\mathbb{R}^2} g(x, y) \ dxdy < +\infty$.}\]
 Starting from the joint distribution, it is possible to retrieve the marginal distribution of a single variable by computing
 \begin{align*}
     f_X(x) &= \int_{S_Y} f_{X, Y}(x, y) \ dy \\
@@ -814,12 +814,12 @@ In particular, assuming $\displaystyle X$ is the discrete component while $\disp
             &= \int_{S_P} f(x|p)f(p) \ dp = \int_0^1 \binom{n}{x}p^x(1 - p)^{n - x} \ dp \\
             &\stackrel{\text{Beta integral}}{=} \frac{n!}{x!(n - x)!}\frac{x!(n - x)!}{(n + 1)!} = \frac{1}{n + 1}
     \end{align*}
-    \noindent This means that, on its support $\displaystyle S_X = \{0, \dots, n\}$, $\displaystyle X$ follows a discrete uniform distribution, which is a special case of the Beta-binomial distribution.
+    \noindent This means that, on its support $\displaystyle S_X = \{0, \dots, n\}$, $\displaystyle X$ follows a Beta-binomial distribution.
 \end{examplebox}
 \noindent An important application of mixed random vectors consists of studying the distributions that involve an observable random variable, which typically follows a simple distribution, and a latent random variable that models the variability of the sampled data.
 \begin{examplebox}[Finite mixture models]
     A bivariate random vector contains an observable discrete random variable $\displaystyle X$ and a latent discrete random variable $\displaystyle H$ whose distribution on the set $\displaystyle S_H = \{1, \dots, k\}$ is given by
-    \[\mathbb{P}(H = j) = \pi_j \text{, with } \pi_j \ge 0 \text{ } \forall j \in S_H \text{ and } \sum_{j = 1}^k \pi_j = 1\]
+    \[\mathbb{P}(H = j) = \pi_j \text{, with } \pi_j \ge 0 \text{ } \forall j \in S_H \text{ and $\sum_{j = 1}^k \pi_j = 1$.}\]
     This means that, if $\displaystyle (X|H = j) \sim f_j(x)$, the marginal distribution of $\displaystyle X$ can be formulated as
     \[f_X(x) = \sum_{i = 1}^k f_j(x)\pi_j \text{, which represents a finite mixture with $k$ sub-populations.}\]
     Assuming that, on the support $\displaystyle S_X = \{0, 1\}$, $\displaystyle (X|H = j) \sim Ber(\pi_j)$, the marginal distribution of $\displaystyle X$ can be modelled using the law of total probability:
@@ -838,13 +838,13 @@ Furthermore, whenever two random variables $\displaystyle X$ and $\displaystyle 
 \[F_{X, Y}(x, y) = F_X(x)F_Y(y) \text{ } \forall (x, y) \in \mathbb{R}^2\]
 \subsection{Building independent and identically distributed random samples}
 A random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ is said to be ``independent and identically distributed'' if all the sampled random variables are independent and come from the same population model $\displaystyle F_X$, allowing to define their joint distribution using the likelihood function, resulting in
-\[\mathbb{P}(\mathcal{D}_n) = F(x_1, \dots, x_n) = \mathbb{P}(X_1 \leq x_1, \dots, X_n \leq x_n) = \prod_{i = 1}^n \mathbb{P}(X_i \leq x_i) = \prod_{i = 1}^n F(x_i)\]
+\[\mathbb{P}(\mathcal{D}_n) = F(x_1, \dots, x_n) = \mathbb{P}(X_1 \leq x_1, \dots, X_n \leq x_n) = \prod_{i = 1}^n \mathbb{P}(X_i \leq x_i) = \prod_{i = 1}^n F_X(x_i)\]
 \begin{examplebox}[Maximum likelihood estimation on a Gaussian mixture model]
     Suppose that the data points of a random sample $\displaystyle \mathcal{D}_n$ are drawn independent and identically distributed from a $\displaystyle K$-mode ``mixture of Gaussians'' distribution, meaning that
     \[\mathbb{P}(x_i) = \sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|, \mu_j, \sigma_j^2) \text{ } \forall x_i \in \mathcal{D}_n\]
     Under the assumption of independence, the joint probability of the random sample can be expressed using the likelihood function, resulting in
     \[\mathbb{P}(\mathcal{D}_n) = \mathbb{P}(x_1, \dots, x_n) = \prod_{i = 1}^n \mathbb{P}(x_i) = \prod_{i = 1}^n\Bigg(\sum_{j = 1}^K \pi_j \cdot \mathcal{N}(x_i|\mu_j, \sigma_j^2)\Bigg)\]
-    If the parameters $\displaystyle \mathbf{\Theta} = \{(\pi_j, \mu_j, \sigma_j^2)\}_{j = 1}^K$ are unknown, one can learn the optimal parameters by performing maximum likelihood estimation:
+    If the parameters $\displaystyle \mathbf{\Theta} = \{(\pi_j, \mu_j, \sigma_j^2)\}_{j = 1}^K$ are unknown, one can learn the optimal parameters by performing maximum likelihood estimation, resulting in
     \[\hat{\mathbf{\Theta}} = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathcal{L}_n(\mathbf{\Theta}) = \underset{\mathbf{\Theta}}{\arg\max} \text{ } \mathbb{P}(\mathcal{D}_n)\]
     Overall, a machine learning model would need to learn $\displaystyle (3K - 1)$ parameters, although the number of modes is often counted as an additional parameter, but some solutions can cause the model to reach infinite likelihood.
 \end{examplebox}
@@ -1058,7 +1058,7 @@ In fact, given a linear combination $\displaystyle Y = \mathbf{\alpha}^T\mathbf{
 \begin{examplebox}[Modelling the sum of Bernoulli trials]
     Given a random vector $\displaystyle \mathbf{X} \in \mathbb{R}^n$ containing a sequence of Bernoulli random variables, define the random variable $\displaystyle Y$ as the sum of the components of $\displaystyle \mathbf{X}$. \newline
     Assuming all components are independent and identically distributed, meaning that $\displaystyle X_1, \dots, X_n \sim Ber(p)$, applying the linearity property gives
-    \[\mathbb{E}(Y) = \mathbb{E}\Bigg(\sum_{i = 1}^n X_i\Bigg) = \sum_{i = 1}^n \mathbb{E}(X_i) \stackrel{\mathbb{E}(Ber(p)) = p}{=} np \Rightarrow Y \sim Binom(n, p)\]
+    \[\mathbb{E}(Y) = \mathbb{E}\Bigg(\sum_{i = 1}^n X_i\Bigg) = \sum_{i = 1}^n \mathbb{E}(X_i) \stackrel{\mathbb{E}(Ber(p)) = p}{=} np \Rightarrow Y \sim Bin(n, p)\]
     If the components are independent but not identically distributed, meaning that $\displaystyle X_i \sim Ber(p_i)$, applying the linearity property results in
     \[\mathbb{E}(Y) = \mathbb{E}\Bigg(\sum_{i = 1}^n X_i \Bigg) = \sum_{i = 1}^n \mathbb{E}(X_i) \stackrel{\mathbb{E}(Ber(p)) = p}{=} \sum_{i = 1}^n p_i\]
     Additionally, this same result holds even if the components are not independent.
@@ -1088,9 +1088,9 @@ Whenever the conditioning variable acts as a random object, the law of total exp
 \end{proofbox}
 \noindent Overall, this strategy allows to simplify cumbersome computations in terms of latent variables.
 \begin{examplebox}[The mixing trick on a scale mixture of Gaussians]
-    A scale mixture of Gaussians is defined using two random variables $\displaystyle X$ and $\displaystyle \lambda$ such that $(X|\lambda) \sim \mathcal{N}(\mu, \frac{\sigma^2}{\lambda})$ and $\lambda \sim Gamma(\frac{\nu}{2}, \frac{\nu}{2})$: marginalizing the joint distribution over the latent variable $\displaystyle \lambda$ reveals that $\displaystyle X \sim t(\nu)$. \newline
+    A scale mixture of Gaussians is defined using two random variables $\displaystyle X$ and $\displaystyle \lambda$ such that $(X|\lambda) \sim \mathcal{N}\big(\mu, \frac{\sigma^2}{\lambda}\big)$ and $\lambda \sim Gamma\big(\frac{\nu}{2}, \frac{\nu}{2}\big)$: marginalizing the joint distribution over the latent variable $\displaystyle \lambda$ reveals that $\displaystyle X \sim t(\nu)$. \newline
     Since computing the mean of a $\displaystyle t$ distribution tends to be cumbersome, one can consider
-    \[\mathbb{E}_X(X) = \int_{\mathbb{R}} xf_X(x) \ dx \stackrel{\text{LTE}}{=} \mathbb{E}_{\lambda}(\mathbb{E}_{X|\lambda}(X|\lambda)) \stackrel{\mathbb{E}(\mathcal{N}(\mu, \frac{\sigma^2}{\lambda})) = \mu}{=} \mathbb{E}_{\lambda}(\mu) = \mu \text{, provided $\nu > 1$.}\]
+    \[\mathbb{E}_X(X) = \int_{\mathbb{R}} xf_X(x) \ dx \stackrel{\text{LTE}}{=} \mathbb{E}_{\lambda}(\mathbb{E}_{X|\lambda}(X|\lambda)) \stackrel{\mathbb{E}\big(\mathcal{N}\big(\mu, \frac{\sigma^2}{\lambda}\big)\big) = \mu}{=} \mathbb{E}_{\lambda}(\mu) = \mu \text{, provided $\nu > 1$.}\]
 \end{examplebox}
 \section{The (marginal) variance of a random vector}
 The variance of a random vector often comes in handy to model the variability of its components or to study how they interact. \newline
@@ -1109,7 +1109,7 @@ Therefore, the variance of a many-to-one linear predictor can be expressed as
 \begin{examplebox}[Modelling the sum of Bernoulli trials]
     Given a random vector $\displaystyle \mathbf{X} \in \mathbb{R}^n$ containing a sequence of Bernoulli random variables, define the random variable $\displaystyle Y$ as the sum of the components of $\displaystyle \mathbf{X}$. \newline
     Assuming all components are independent and identically distributed, meaning that $\displaystyle X_1, \dots, X_n \sim Ber(p)$, it is possible to state that
-    \[\mathbb{V}(Y) = \mathbb{V}\Bigg(\sum_{i = 1}^n X_i\Bigg) \stackrel{\text{IID}}{=} \sum_{i = 1}^n \mathbb{V}(X_i) \stackrel{\mathbb{V}(Ber(p)) = p(1 - p)}{=} np(1 - p) \Rightarrow Y \sim Binom(n, p)\]
+    \[\mathbb{V}(Y) = \mathbb{V}\Bigg(\sum_{i = 1}^n X_i\Bigg) \stackrel{\text{IID}}{=} \sum_{i = 1}^n \mathbb{V}(X_i) \stackrel{\mathbb{V}(Ber(p)) = p(1 - p)}{=} np(1 - p) \Rightarrow Y \sim Bin(n, p)\]
     If the component are independent but not identically distributed, meaning that $\displaystyle X_i \sim Ber(p_i)$, the result changes to
     \[\mathbb{E}(Y) = \mathbb{E}\Bigg(\sum_{i = 1}^n X_i\Bigg) \stackrel{\text{Independence}}{=} \sum_{i = 1}^n \mathbb{V}(X_i) \stackrel{\mathbb{V}(Ber(p)) = p(1 - p)}{=} \sum_{i = 1}^n p_i(1 - p_1)\]
     However, if the components of the vector are not independent, it is necessary to consider the interactions between variables because the variance of $\displaystyle Y$ will be given by
@@ -1139,12 +1139,12 @@ Whenever the conditioning variable acts as a random object, the law of total var
 \end{proofbox}
 \noindent Overall, this strategy allows to simplify cumbersome computations in terms of latent variables.
 \begin{examplebox}[The mixing trick on a scale mixture of Gaussians]
-    A scale mixture of Gaussians is defined using two random variables $\displaystyle X$ and $\displaystyle \lambda$ such that $(X|\lambda) \sim \mathcal{N}(\mu, \frac{\sigma^2}{\lambda})$ and $\lambda \sim Gamma(\frac{\nu}{2}, \frac{\nu}{2})$: marginalizing the joint distribution over the latent variable $\displaystyle \lambda$ reveals that $\displaystyle X \sim t(\nu)$. \newline
+    A scale mixture of Gaussians is defined using two random variables $\displaystyle X$ and $\displaystyle \lambda$ such that $(X|\lambda) \sim \mathcal{N}\big(\mu, \frac{\sigma^2}{\lambda}\big)$ and $\lambda \sim Gamma\big(\frac{\nu}{2}, \frac{\nu}{2}\big)$: marginalizing the joint distribution over the latent variable $\displaystyle \lambda$ reveals that $\displaystyle X \sim t(\nu)$. \newline
     Therefore, applying the law of total variance results in
     \begin{align*}
         \mathbb{V}_X(X)
             &= \mathbb{E}_{\lambda}(\mathbb{V}_{X|\lambda}(X|\lambda)) + \mathbb{V}_{\lambda}(\mathbb{E}_{X|\lambda}(X|\lambda)) \\
-            &\stackrel{(X|\lambda) \sim \mathcal{N}(\mu, \frac{\sigma^2}{\lambda})}{=} \mathbb{E}_{\lambda}\Bigg(\frac{\sigma^2}{\lambda}\Bigg) + \mathbb{V}_{\lambda}(\mu) \\
+            &\stackrel{(X|\lambda) \sim \mathcal{N}\big(\mu, \frac{\sigma^2}{\lambda}\big)}{=} \mathbb{E}_{\lambda}\Bigg(\frac{\sigma^2}{\lambda}\Bigg) + \mathbb{V}_{\lambda}(\mu) \\
             &\stackrel{\mathbb{V}(\mu) = 0}{=} \sigma^2\mathbb{E}_{\lambda}\Bigg(\frac{1}{\lambda}\Bigg) \stackrel{\mathbb{E}(InvGamma(\alpha, \beta)) = \frac{\beta}{\alpha - 1}}{=} \frac{\sigma^2\nu}{\nu - 2} \text{, provided $\nu > 2$.}
     \end{align*}
 \end{examplebox}
@@ -1321,12 +1321,12 @@ Since the resulting principal components are mutually uncorrelated, with each co
 For this reason, by exploiting the preservation of variance under orthogonal transformation, it is possible to see that
 \[\sum_{j = 1}^p \mathbb{V}(X_j) = tr(\mathbf{\Sigma}) = \sum_{j = 1}^p \lambda_j = tr(\mathbf{D}) = \sum_{j = 1}^p \mathbb{V}(Z_j)\]
 \section{Partial correlation given a confounder}
-If two random variables $\displaystyle X$ and $\displaystyle Y$ depend on a confounder $\displaystyle \mathbf{Z}$, describing their relationship using the linear correlation coefficient tends to be misleading. \newline
+If two random variables $\displaystyle X$ and $\displaystyle Y$ depend on a latent confounder $\displaystyle \mathbf{Z}$, describing their relationship using the linear correlation coefficient tends to be misleading. \newline
 In this case, partial correlation allows to measure the association between $\displaystyle X$ and $\displaystyle Y$ after removing the effect of $\displaystyle \mathbf{Z}$. \newline
 This quantity is formally defined as the linear correlation between the residuals $\displaystyle \varepsilon_X = X - \Pi_{\mathbf{Z}}(X)$ and $\displaystyle \varepsilon_Y = Y - \Pi_{\mathbf{Z}}(Y)$, where the projections are defined as
 \begin{align*}
-    \Pi_{\mathbf{Z}}(X) &= \hat{\mathbf{\beta}}^T\mathbf{Z} \quad \hat{\mathbf{\beta}} = \arg\min_{\text{All } \mathbf{\beta}} \mathbb{E}((X - \mathbf{\beta}^T\mathbf{Z})^2) = \mathbb{E}((\mathbf{ZZ}^T)^{-1})\mathbb{E}(X\mathbf{Z}) \\
-    \Pi_{\mathbf{Z}}(Y) &= \hat{\mathbf{\beta}}^T\mathbf{Z} \quad \hat{\mathbf{\beta}} = \arg\min_{\text{All } \mathbf{\beta}} \mathbb{E}((Y - \mathbf{\beta}^T\mathbf{Z})^2) = \mathbb{E}((\mathbf{ZZ}^T)^{-1})\mathbb{E}(Y\mathbf{Z})
+    \Pi_{\mathbf{Z}}(X) &= \hat{\mathbf{\beta}}^T\mathbf{Z} \quad \hat{\mathbf{\beta}} = \underset{\text{All } \mathbf{\beta}}{\arg\min} \text{ } \mathbb{E}((X - \mathbf{\beta}^T\mathbf{Z})^2) = \mathbb{E}((\mathbf{ZZ}^T)^{-1})\mathbb{E}(X\mathbf{Z}) \\
+    \Pi_{\mathbf{Z}}(Y) &= \hat{\mathbf{\beta}}^T\mathbf{Z} \quad \hat{\mathbf{\beta}} = \underset{\text{All } \mathbf{\beta}}{\arg\min} \text{ } \mathbb{E}((Y - \mathbf{\beta}^T\mathbf{Z})^2) = \mathbb{E}((\mathbf{ZZ}^T)^{-1})\mathbb{E}(Y\mathbf{Z})
 \end{align*}
 \begin{figure}[H]
     \centering
@@ -1342,7 +1342,7 @@ This quantity is formally defined as the linear correlation between the residual
 \end{examplebox}
 \section{Non-linear correlation metrics}
 The main issue of (partial) linear correlation lies in the fact that it fails to properly describe non-linear associations between random variables. \newline
-For this reason, common alternative include rank correlation, which measures monotonic order relationships between two random variables, or distance correlation, which quantifies the dependence between two random vectors.
+For this reason, common alternatives include rank correlation, which measures monotonic order relationships between two random variables, or distance correlation, which quantifies the dependence between two random vectors.
 \subsection{Kendall's rank correlation coefficient}
 Let $\displaystyle (X, Y)$ be a random vector with joint cumulative distribution function $\displaystyle F_{X, Y}(x, y)$ and define $\displaystyle (X', Y')$ as an independent copy drawn from the same distribution: the two pairs are said to be ``concordant'' if $\displaystyle (X - X')(Y - Y') \ge 0$, and ``discordant'' otherwise. \newline
 Using this information, Kendall's rank correlation coefficient is formally defined as
@@ -1375,7 +1375,7 @@ In general, given a sequence of random variables $\displaystyle X_1, \dots, X_n$
     \item A sequence of random variables $\displaystyle X_1, \dots, X_n$ converges ``in distribution'' to the random variable $\displaystyle X$, which is written as $\displaystyle X_n \rightsquigarrow X$, if
     \[\lim_{n \to +\infty} F_n(t) = F(t) \text{ for every point where $F$ is continuous.}\]
     In particular, if $\displaystyle X_n \rightsquigarrow X$, then, for a bounded and continuous function $\displaystyle g$, one has
-    \[\lim_{n \to +\infty} \mathbb{E}(g(X_n)) = \mathbb{E}(g(X)) \text{, wherever $g$ is continuous.}\]
+    \[\lim_{n \to +\infty} \mathbb{E}(g(X_n)) = \mathbb{E}(g(X)) \text{ wherever $g$ is continuous.}\]
 \end{enumerate}
 \section{Concentration inequalities}
 Concentration inequalities establish boundaries on the fluctuation of a random variable in order to measure its convergence rate. \newline
@@ -1397,7 +1397,7 @@ For instance, Markov's inequality states that, if $\displaystyle X$ is a non-neg
     \[\mathbb{P}(|X - \mathbb{E}(X)| \ge t) = \mathbb{P}((X - \mathbb{E}(X))^2 \ge t^2) \stackrel{\text{Markov}}{\leq} \frac{\mathbb{E}((X - \mathbb{E}(X))^2)}{t^2} = \frac{\mathbb{V}(X)}{t^2}\]
 \end{proofbox}
 \noindent This inequality can be used to observe that, for a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim F_n$, each having finite mean $\displaystyle \mu$ and variance $\displaystyle \sigma^2$, the sampling distribution of their sample mean $\displaystyle \overline{X}_n$ satisfies
-\[\mathbb{P}(|\overline{X}_n - \mu| \ge t) \leq = \frac{\sigma^2}{nt^2} \Rightarrow \mathbb{P}(|\overline{X}_n - \mu| \ge t) = O(n^{-1})\]
+\[\mathbb{P}(|\overline{X}_n - \mu| \ge t) \leq \frac{\sigma^2}{nt^2} \Rightarrow \mathbb{P}(|\overline{X}_n - \mu| \ge t) = O(n^{-1})\]
 Additionally, a sharper bound for convergence can be obtained through Chernoff's method. \newline
 In fact, for a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim F$, which are almost surely bounded in some interval $\displaystyle [a, b]$, Hoeffding's inequality states that, for any threshold $\displaystyle t > 0$, the sampling distribution of their sample mean $\displaystyle \overline{X}_n$ satisfies
 \[\mathbb{P}(|\overline{X}_n - \mu| \ge t) \leq 2e^{-\frac{2nt^2}{(b - a)^2}} \Rightarrow \mathbb{P}(|\overline{X}_n - \mu| \ge t) = O(e^{-n})\]
@@ -1466,7 +1466,7 @@ In general, for two independent discrete random variables $\displaystyle X$ and 
         \hline
         $\displaystyle Y = \sum_{i = 1}^n Pois(\mu_i)$ & $\displaystyle Y \sim Pois\Bigg(\sum_{i = 1}^n \mu_i\Bigg)$ \\
         \hline
-        $\displaystyle Y = \sum_{i = 1}^ \mathcal{N}(\mu_i, \sigma_i^2)$ & $\displaystyle Y \sim \mathcal{N}\Bigg(\sum_{i = 1}^n \mu_i, \sum_{i = 1}^n \sigma_i^2\Bigg)$ \\
+        $\displaystyle Y = \sum_{i = 1}^n \mathcal{N}(\mu_i, \sigma_i^2)$ & $\displaystyle Y \sim \mathcal{N}\Bigg(\sum_{i = 1}^n \mu_i, \sum_{i = 1}^n \sigma_i^2\Bigg)$ \\
         \hline
         $\displaystyle Y = \sum_{i = 1}^n Exp(\lambda)$ & $\displaystyle Y \sim Gamma(n, \lambda)$ \\
         \hline
@@ -1546,7 +1546,7 @@ Simulations come in handy to investigate the typical behaviour of a system and i
 A pseudorandom number generator is a deterministic algorithm that, starting from an initial ``seed'' $\displaystyle u_0$, produces a sequence of numbers that resembles a random sequence. \newline
 For this reason, a pseudorandom number generator can be modelled as a function $\displaystyle \mathbf{f}: (0, 1) \to (0, 1)$ such that, for any seed $\displaystyle u_0$, the resulting sequence
 \[\{u_0, \mathbf{f}(u_0), \dots, \mathbf{f}^n(u_0)\} \text{ behaves like a $Unif(0, 1)$ independent and identically distributed sequence.}\]
-A common method for pseudorandom number generation is the linear congruential generator, which, on the set $\displaystyle \{1, \dots, M\}$, is defined as
+A common pseudorandom number generation algorithm is the linear congruential generator, which, on the set $\displaystyle \{1, \dots, M\}$, is defined as
 \[\mathbf{f}(x) = (\alpha + \beta x) \bmod M\]
 \begin{lstlisting}[
   language=R,
@@ -1574,7 +1574,7 @@ A common method for pseudorandom number generation is the linear congruential ge
 \noindent The quality of a linear congruential generator can be evaluated using the Chebyshev distance between the target probability density function $\displaystyle f_u$ and the generated probability density function $\displaystyle \hat{f}$, which is defined as
 \[D(f_u, \hat{f}) = \max_{u \in \mathbb{R}} |f_u(u) - \hat{f}(u)|\]
 Ideally, a well-performing linear congruent generator should achieve consistent convergence, which means that, for any data sequence, the maximum loss approaches $\displaystyle 0$ as the sequence grows infinitely large, meaning that
-\[\max_{\text{all data}} D(f_u, \hat{f}) \xrightarrow{n \to +\infty} 0\]
+\[\max_{\text{All data}} D(f_u, \hat{f}) \xrightarrow{n \to +\infty} 0\]
 Most of the time, however, it is sufficient to have the average error to vanish for a linear congruential generator to be good.
 \subsection{The period of a linear congruential generator}
 For certain choices of $\displaystyle \alpha$ and $\displaystyle \beta$, a linear congruential generator has a period equal to $\displaystyle M$ and, when scaled by $\displaystyle (M + 1)$, it can act as a generator on $\displaystyle (0, 1)$. \newline
@@ -1653,7 +1653,7 @@ Therefore, given two open sets $\displaystyle A, B \subseteq \mathbb{R}^p$, cons
 \end{align*}
 \begin{examplebox}[Creating a $\displaystyle t$ distribution using a deterministic transformation]
     Consider two independent random variables $\displaystyle Z \sim \mathcal{N}(0, 1)$ and $\displaystyle W \sim \chi^2_{\nu}$: it is possible to show that
-    \[T_{\nu} = \frac{Z}{\sqrt{\frac{W}{\nu}}} \sim t_{\nu} \Rightarrow f_T(t) \propto \Bigg(1 + \frac{t^2}{\nu}\Bigg)^{-\frac{\nu + 1}{2}}\]
+    \[T_{\nu} = \frac{Z}{\sqrt{\frac{W}{\nu}}} \sim t(\nu) \Rightarrow f_T(t) \propto \Bigg(1 + \frac{t^2}{\nu}\Bigg)^{-\frac{\nu + 1}{2}}\]
     Since a many-to-one transformation is not bijective, it is possible to introduce a new variable $\displaystyle X \sim \chi^2_{\nu}$ so that $\displaystyle f_{T_\nu}(t)$ can be retrieved from the joint probability density function $\displaystyle f_{T_{\nu}, X}(t, x)$. \newline
     For this reason, define the following many-to-many transformation:
     \[\begin{pmatrix}
@@ -2033,7 +2033,7 @@ Overall, an association indicates a passive conditioning based on observations, 
         y[i] ~ p(y, u[i], x)
     }
 \end{lstlisting}
-\noindent However, a causal distribution cannot be estimated directly because it depends on a collection of not (entirely) observable variables, requiring to collect data in order to measure (some elements) of $\displaystyle \mathbf{U}$.
+\noindent However, a causal distribution cannot be estimated directly because it depends on a collection of not (entirely) observable variables, requiring to collect data in order to measure (some elements of) $\displaystyle \mathbf{U}$.
 \section{Causal estimands}
 A causal estimand is a population-level summary of the effect of a treatment $\displaystyle X$ that is measured during causal inference. \newline
 Assuming the treatment is modelled as a discrete binary variable, the ``average treatment effect'' measures the difference in the average outcome $\displaystyle Y$ between a treated population and an untreated population, meaning that
@@ -2131,7 +2131,7 @@ Overall, an estimator is said to be unbiased if $\displaystyle bias(\hat{\theta}
             &= \mathbb{V}(\hat{\theta}_n) + bias^2(\hat{\theta}_n)
     \end{align*}
     For instance, given an observation from a model $\displaystyle X \sim \mathcal{N}(\theta, 1)$, estimating the parameter using $\displaystyle \hat{\theta}_1 = X$ and $\displaystyle \hat{\theta}_2 = 3$ results in
-    \[R_{\theta}(\hat{\theta}_1) \stackrel{bias(\hat{\theta}_1) = 0}{=} \mathbb{V}(X) = 1 \quad R_{\theta}(\hat{\theta}_2) \stackrel{\mathbb{V}(\hat{\theta}_2) = 0}{=} bias^2(\hat{\theta}_2)) = (3 - \theta)^2\]
+    \[R_{\theta}(\hat{\theta}_1) \stackrel{bias(\hat{\theta}_1) = 0}{=} \mathbb{V}(X) = 1 \quad R_{\theta}(\hat{\theta}_2) \stackrel{\mathbb{V}(\hat{\theta}_2) = 0}{=} bias^2(\hat{\theta}_2) = (3 - \theta)^2\]
     These results reveal that neither estimator dominates the other uniformly over $\displaystyle \mathbb{R}$.
 \end{examplebox}
 \noindent In particular, an estimator is said to be ``risk consistent'' if $\displaystyle R_{\theta}(\hat{\theta}_n) \to 0$ as $\displaystyle n \to +\infty$, which also implies that the estimator converges in probability to the true parameter $\displaystyle \theta$. \newline
@@ -2399,7 +2399,7 @@ The ``method of moments'' estimator $\displaystyle \hat{\mathbf{\theta}}_n$ is t
     \[\sigma^2 + \mu_0^2 = \frac{1}{n}\sum_{i = 1}^n X_i^2 \Leftrightarrow \hat{\sigma}^2 = \frac{1}{n}\sum_{i = 1}^n X_i^2 - \mu_2\]
     However, this formulation is ill-posed because, under some circumstances, one can end up having $\displaystyle \hat{\sigma}^2 < 0$.
 \end{examplebox}
-\noindent Under come conditions, the method of moments estimator exists and it will be consistent, meaning that $\displaystyle \hat{\mathbf{\theta}}_n \xrightarrow{P} \mathbf{\theta}$, and asymptotically normal, which means that $\displaystyle \sqrt{n}(\hat{\mathbf{\theta}}_n - \mathbf{\theta}) \rightsquigarrow \mathcal{N}(\mathbf{0}, \mathbf{\Sigma})$. \newline
+\noindent Under come conditions, the method of moments estimator exists and it will be consistent, meaning that $\displaystyle \hat{\mathbf{\theta}}_n \xrightarrow{P} \mathbf{\theta}$, and asymptotically normal, which means that $\displaystyle \sqrt{n}(\hat{\mathbf{\theta}}_n - \mathbf{\theta}) \rightsquigarrow \mathcal{N}_k(\mathbf{0}, \mathbf{\Sigma})$. \newline
 However, method of moments estimators tend to be sub-optimal because they may exhibit higher variance compared to other estimators.
 \section{Maximum likelihood estimation}
 Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$ from the probability mass/density function $\displaystyle f(x|\mathbf{\theta})$, the (log-)likelihood function represents the (scaled) joint distribution of the random sample as a function of the parameter vector, meaning that
@@ -2624,7 +2624,7 @@ By contrast, a ``one-sided'' hypothesis test aims to check a composite null hypo
     H_1: \theta < \theta_0 \\
 \end{cases}\]
 \subsection{The two-sided Wald test}
-When considering a two-sided hypothesis, let $\displaystyle \hat{\theta}$ be an (at least) asymptotically normal estimator for $\displaystyle \theta$: under the null hypothesis, it will be the case that
+When considering a two-sided hypothesis test, let $\displaystyle \hat{\theta}$ be an (at least) asymptotically normal estimator for $\displaystyle \theta$: under the null hypothesis, it will be the case that
 \[W = \frac{\hat{\theta} - \theta}{\hat{se}} \rightsquigarrow \mathcal{N}(0, 1) \text{, with $\hat{se} \approx se(\hat{\theta})$.}\]
 Therefore, a level $\displaystyle \alpha$ Wald test rejects the null hypothesis when $\displaystyle |W| > z_{\frac{\alpha}{2}}$.
 \begin{examplebox}[Comparing the performance of two prediction algorithms]

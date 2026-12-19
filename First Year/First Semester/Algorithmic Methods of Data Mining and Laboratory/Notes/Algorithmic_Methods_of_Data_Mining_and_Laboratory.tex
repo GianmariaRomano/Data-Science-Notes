@@ -204,7 +204,7 @@ Set data can be seen as an efficient way of representing collections through bin
 \subsection{Ordered data}
 Ordered data consists of ordered sequences of values that come in handy for genomics or for time-series forecasting.
 \subsection{Graph data}
-Graph data allows to summarise web network data using a (directed) graph $\displaystyle G(V, E)$ whose nodes represent pages or users and whose edges denote connections, such as links or interactions, between pages or users.
+Graph data allows to summarise web network data using a (directed) graph $\displaystyle G = (V, E)$ whose nodes represent pages or users and whose edges denote connections, such as links or interactions, between pages or users.
 \section{Storing data}
 Most of the time, data is stored using a cloud infrastructure that consists of clustered server racks that can store large amounts of data that might not fit on a normal computer. \newline
 From a low-level perspective, computers normally store information as bytes or words that can be accessed by referencing their memory address. \newline
@@ -375,14 +375,14 @@ Mergesort is a ``divide-et-impera'' algorithm that recursively splits an array i
     c &\quad\text{if $n \leq 1$} \\
     2T\big(\frac{n}{2}\big) + c_2n + c_3 &\quad\text{otherwise}
 \end{cases}\]
-Unrolling the recursive case of this formulation reveals that
+In particular, unrolling the recursive case of this recurrence reveals that
 \begin{align*}
     T(n) &= 2\bigg(2T\bigg(\frac{n}{4}\bigg) + c_2\frac{n}{2} + c_3\bigg) + c_2n + c_3 \\
          &= 4T\bigg(\frac{n}{4}\bigg) + 2c_2n + 3c_3 \\
          &= \dots \\
          &= 2^iT\bigg(\frac{n}{2^i}\bigg) + ic_2n + (2^i - 1)c_3
 \end{align*}
-Since the recursive calls can be executed until the base case, where $\displaystyle \frac{n}{2^i} = 1 \Leftrightarrow i = \log_2(n)$, the recurrence can be solved as
+Since the recursive calls can be executed until the base case, where $\frac{n}{2^i} = 1 \Leftrightarrow i = \log_2(n)$, the recurrence can be solved as
 \begin{align*}
     T(n) &= 2^{\log_2(n)}T(1) + c_2n\log_2(n) + (2^{\log_2(n)} - 1)c_3 \\
          &= cn + c_2n\log_2(n) + (n - 1)c_3 \\
@@ -416,8 +416,8 @@ For this reason, it is possible to define the complexity classes $\displaystyle 
 While it is trivially known that $\displaystyle \mathbf{P} \subseteq \mathbf{NP}$, the question on whether $\displaystyle \mathbf{P} = \mathbf{NP}$ remains open. \newline
 In this setting, a problem $\displaystyle \mathbf{X}$ is said to be ``$\displaystyle \mathbf{NP}$-complete'' if $\displaystyle \mathbf{X} \in \mathbf{NP}$ and $\displaystyle \mathbf{X}$ is $\displaystyle \mathbf{NP}$-hard, which means that every problem $\displaystyle \mathbf{Y} \in \mathbf{NP}$ can be reduced to $\displaystyle \mathbf{X}$ in polynomial time.
 \begin{examplebox}[The travelling salesman problem]
-    When formulated as a decision problem, the travelling salesman problem aims to determine whether a graph $\displaystyle G = (V, E)$ contains a path that visits all node in the graph while maintaining an overall cost of at most $\displaystyle c$. \newline
-    Using some polynomial time reductions, it is possible to prove that this problem is $\displaystyle \mathbf{NP}$-complete.
+    When formulated as a decision problem, the travelling salesman problem aims to determine whether a graph $\displaystyle G = (V, E)$ contains a path that visits all nodes in the graph while maintaining an overall cost of at most $\displaystyle c$. \newline
+    Using some polynomial time reductions, it is possible to prove that this problem belongs to the class of $\displaystyle \mathbf{NP}$-complete problems.
 \end{examplebox}
 \noindent To prove that a problem $\displaystyle \mathbf{X}$ is $\displaystyle \mathbf{NP}$-complete, it is typically sufficient to show that $\displaystyle \mathbf{X} \in \mathbf{NP}$ and that some problem $\displaystyle \mathbf{Y} \in \mathbf{NP}$ can be reduced in polynomial time to $\displaystyle \mathbf{X}$.
 \subsection{Solving $\mathbf{NP}$-complete problems via heuristics}
@@ -463,7 +463,7 @@ A heap is a concrete data structure that stores data using a (binary) tree that 
     \item The tree is built top-down, starting from the root and and filling each tree level left-to-right before moving to the next one. \newline
     This implies that the height of a tree containing $\displaystyle n$ nodes will be $\displaystyle \lceil\log_2(n)\rceil$.
     \item The value of a node is always greater or equal than the values of its children, which, however, are not necessarily sorted because this property only holds locally.
-    \item If a heap is implemented as an array, the child nodes of the element at position $\displaystyle i$ are located at positions $\displaystyle 2i$ and $\displaystyle (2i + 1)$, respectively, whereas the parent node is located at position $\displaystyle \bigg\lfloor\frac{i}{2}\bigg\rfloor$.
+    \item If a heap is implemented as an array, the child nodes of the element at position $\displaystyle i$ are located at positions $\displaystyle 2i$ and $\displaystyle (2i + 1)$, respectively, whereas the parent node is located at position $\big\lfloor\frac{i}{2}\big\rfloor$.
 \end{itemize}
 For this reason, a heap is useful because it allows to implement the Heapsort algorithm for sorting the values in an array.
 \section{Priority queues}
@@ -501,7 +501,7 @@ A dictionary is an abstract data type that stores pairs of keys, which are uniqu
     \item \texttt{D.exists(k)}: The dictionary checks whether it contains key \texttt{k}.
 \end{itemize}
 Assuming all keys in a dictionary are numeric values, this data type can efficiently be implemented using an array, which stores each key in the dictionary, and a linked list, which points each key to the corresponding value. \newline
-On the other hand, generic non-numeric keys first need to be mapped onto numeric representations, although it is necessary to discard letter case and avoid collisions, which occur when different items are mapped onto the same value. \newline
+On the other hand, generic non-numeric keys first need to be mapped onto numeric representations, although it is necessary to avoid collisions, which occur when different items are mapped onto the same value. \newline
 Therefore, dictionaries are organized using a hash function $\displaystyle h: [0, \dots, 2^m - 1] \to [0, \dots, 2^n - 1]$, typically having $\displaystyle m \gg n$, that minimizes the risk of collisions between keys. \newline
 For instance, when using a random hash map, the probability of a collision between two keys $\displaystyle x \neq y$ is given by
 \[\mathbb{P}(h(x) = h(y)) = \frac{1}{2^n} \text{ } \forall x, y \in [0, \dots, 2^m - 1]\]
@@ -565,7 +565,7 @@ As $\displaystyle p \to +\infty$, the $\displaystyle L^p$ distance function beco
     \end{pmatrix}$: using some common distances from the $\displaystyle L^p$ family results in
     \begin{align*}
         d_1(\mathbf{x}, \mathbf{y}) &= 1 + 2 + 10 + 5 + 2 = 20 \\
-        d_2(\mathbf{x}, \mathbf{y}) &= 1 + 4 + 100 + 25 + 4 = \sqrt{134} \approx 11.57 \\
+        d_2(\mathbf{x}, \mathbf{y}) &= \sqrt{1 + 4 + 100 + 25 + 4} = \sqrt{134} \approx 11.57 \\
         d_{\infty}(\mathbf{x}, \mathbf{y}) &= 10
     \end{align*}
 \end{examplebox}
@@ -605,14 +605,12 @@ Additionally, since similarity functions are often normalized, they can be turne
 \subsection{The Jaccard index}
 When working with set data, the Jaccard index can be used to measure the similarity between the elements of two sets $\displaystyle A$ and $\displaystyle B$ by computing
 \[s(A, B) = \frac{|A \cap B|}{|A \cup B|}\]
-In particular, the Jaccard index can be expressed as a distance by setting
+In particular, the Jaccard index can be converted into a distance function by setting
 \[d(A, B) = 1 - s(A, B) = 1 - \frac{|A \cap B|}{|A \cup B|} = \frac{|A \cup B| - |A \cap B|}{|A \cup B|} = \frac{|A| + |B| - 2|A \cap B|}{|A \cup B|}\]
 \subsection{The cosine similarity}
 If $\displaystyle \mathcal{U} = \mathbb{R}^m$, the cosine similarity measures how similar the directions of two vectors are in terms of the angle between them. \newline
-Using the dot product, this metric can be formulated a
-\[\mathbf{x} \cdot \mathbf{y} = \lVert \mathbf{x} \rVert_2 \lVert \mathbf{y} \rVert_2 \cos(\theta) 
-\quad \implies \quad 
-\cos(\theta) = \frac{\mathbf{x} \cdot \mathbf{y}}{\lVert \mathbf{x} \rVert_2 \lVert \mathbf{y} \rVert_2} = \frac{\sum_{i = 1}^m \mathbf{x}_i\mathbf{y}_i}{\sqrt{\sum_{j = 1}^m \mathbf{x}_j^2}\sqrt{\sum_{j = 1}^m \mathbf{y}_j^2}}\]
+Using the dot product, this metric can be formulated as
+\[\mathbf{x} \cdot \mathbf{y} = \lVert \mathbf{x} \rVert_2 \lVert \mathbf{y} \rVert_2 \cos(\theta) \Rightarrow \cos(\theta) = \frac{\mathbf{x} \cdot \mathbf{y}}{\lVert \mathbf{x} \rVert_2 \lVert \mathbf{y} \rVert_2} = \frac{\sum_{i = 1}^m \mathbf{x}_i\mathbf{y}_i}{\sqrt{\sum_{j = 1}^m \mathbf{x}_j^2}\sqrt{\sum_{j = 1}^m \mathbf{y}_j^2}}\]
 Therefore, this similarity will be maximum when the two vectors are parallel, meaning that they point towards the same direction, and minimum when the two vectors are anti-parallel, meaning that they point towards different directions.
 
 \chapter{Text mining}
@@ -752,7 +750,7 @@ However, this approximation algorithm is not optimal because the solution is loc
     \caption{Different solutions provided by Lloyd's method for the same $\displaystyle K$-means problem.}
     \label{fig:lloyds_method_solns}
 \end{figure}
-\noindent Overall, while the worst-case scenario requires exponential time, Lloyd's method normally converges in $\displaystyle O(TnK)$ time if convergence is reached after $\displaystyle T$ iterations.
+\noindent Overall, while the worst-case scenario requires exponential time, Lloyd's method normally runs in $\displaystyle O(TnK)$ time if convergence is reached after $\displaystyle T$ iterations.
 \subsection{Approximating $K$-means using the $K$-means$++$ algorithm}
 $\displaystyle K$-means$\displaystyle ++$ is an approximation algorithm that aims to improve the initialization phase of Lloyd's method by ensuring that the initial centroids are as far as possible from each other. \newline
 In fact, if the set $\displaystyle A = \{\mathbf{c}_1, \dots, \mathbf{c}_m\}$ keeps track of the already selected centroids, the next centroid $\displaystyle \mathbf{c}_{m + 1}$ will be chosen according to the following probability distribution:
@@ -936,8 +934,8 @@ Since the length of a path can be represented by the number of edges forming a p
 Generally speaking, a connected component within an undirected graph $\displaystyle G = (V, E)$ is a subgraph $\displaystyle G' = (V', E')$, with $\displaystyle V' \subseteq V$, such that each pair of distinct nodes is connected by a path. \newline
 For this reason, a graph is said to be ``connected'' if it consists of a single connected component.
 \subsection{Forests and trees}
-A tree is defined as an undirected acyclic graph that is connected. \newline
-Generally speaking, an undirected graph $\displaystyle G = (V, E)$, which has $\displaystyle n$ nodes and $\displaystyle m$ edges, is said to be a tree if (at least) two of the following conditions are satisfied:
+A forest is defined as an undirected acyclic graph. \newline
+In particular, an undirected graph $\displaystyle G = (V, E)$, which has $\displaystyle n$ nodes and $\displaystyle m$ edges, is said to be a tree if (at least) two of the following conditions are satisfied:
 \begin{enumerate}
     \item The graph is connected.
     \item The graph is acyclic.
@@ -1370,7 +1368,7 @@ Therefore, the relevance of a candidate item $\displaystyle \mathbf{v}$ can be e
 \[s = \mathbf{u}^T\mathbf{v} = \lVert \mathbf{u} \rVert_2 \lVert \mathbf{v} \rVert_2\cos(\theta)\]
 Even though a content-based recommended system is useful when preferences drive purchases, it tends to fail when a user has very specific preferences.
 \section{Collaborative filtering recommender systems}
-If two users have shown similar preferences in the past, the current preferences of one user can be used to predict what items may be relevant to the other user. \newline
+If two users have shown similar preferences in the past, the current preferences of one user can be used to predict what items may be relevant for the other user. \newline
 In fact, a recommender system based on collaborative filtering suggests items by considering both explicit feedback and implicit interactions.
 \begin{figure}[H]
     \centering
@@ -1392,8 +1390,8 @@ The loss function is generally optimized using the gradient descent algorithm, w
 However, the matrix factorization algorithm tends to fail when user preferences shift over time or if context and temporal dynamics matter. \newline
 For this reason, simpler alternatives are based on Naive Bayes classifiers, which estimate posterior probabilities under the assumption of conditional independence, or $\displaystyle k$-nearest neighbours, which predicts ratings based on the preferences expressed by similar users or by finding items that are similar to what a user has previously liked.
 \section{Sequential recommender systems}
-A sequential recommender system predicts the next interaction in a chronologically order sequence of user-item interactions. \newline
-Early sequential approaches were based on $\displaystyle k^{th}$-order Markov chains, which esimate the probability of the next item from the previous $\displaystyle k$ interactions, resulting in a probability distribution of type
+A sequential recommender system predicts the next interaction in a chronologically ordered sequence of user-item interactions. \newline
+Early sequential approaches were based on $\displaystyle k^{th}$-order Markov chains, which estimate the probability of the next item from the previous $\displaystyle k$ interactions, resulting in a probability distribution of type
 \[\mathbb{P}(i_{n + 1}|i_{n - k}, \dots, i_n) \text{, which becomes sparse for large values of $k$.}\]
 Recent research currently focuses on implementing recommender systems based on large language models, although these algorithms remain vulnerable to position and popularity biases.
 \subsection{Sequence-to-one recommender systems}
@@ -1406,7 +1404,7 @@ For this reason, modern sequential recommender systems perform autoregressive se
 In particular, the SasRec model makes use of causal self-attention, where the next element depends solely on the terms observed before or at the current step, whereas the Bert4Rec model implements full self-attention. \newline
 However, transformer-based recommender systems remain computationally and memory expensive because they need to process massive embedding tensors.
 \section{Graph-based recommender systems}
-A graph-based recommender system represents interactions between users and items using a bipartite network $\displaystyle G = (V, E)$ such that the node set $\displaystyle V$ is a bi-partition containing user nodes and item nodes, while the edge set $\displaystyle E$ represents interactions by connecting only nodes from different groups. \newline
+A graph-based recommender system represents interactions between users and items using a bipartite network $\displaystyle G = (V, E)$ such that the node set $\displaystyle V$ is a bi-partition containing user nodes and item nodes, while the edge set $\displaystyle E$ represents observed interactions between users and items. \newline
 In particular, user-item interactions can be represented using unsigned connections, which simply record an interaction, or signed connections, which provide interaction feedback as well.
 \begin{figure}[H]
     \centering
@@ -1415,7 +1413,7 @@ In particular, user-item interactions can be represented using unsigned connecti
     \label{fig:graph_based}
 \end{figure}
 \noindent In general, a graph-based recommender system can be summarized using its bi-adjacency matrix, where $\displaystyle \mathbf{R}_{u, v} = 1$ if and only if user $\displaystyle u$ interacted with item $\displaystyle v$. \newline
-Today, most graph-based recommender systems are based on a personalized PageRank algorithm in which the teleporting probability varies across nodes, allowing to mitigate the popularity bias.
+Today, most graph-based recommender systems are based on the Personalized PageRank algorithm, which mitigates the popularity bias by varying the teleporting probability across nodes.
 \section{Performance metrics for recommender systems}
 A recommender system is typically evaluated according to one of the following groups of metrics:
 \begin{itemize}

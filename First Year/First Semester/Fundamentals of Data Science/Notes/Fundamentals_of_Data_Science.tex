@@ -237,7 +237,7 @@ When dealing with a non-standard basis, the new vector $\displaystyle \mathbf{w}
     Expressing a vector using the equation $\displaystyle \mathbf{x}_p = w_{1, p}\mathbf{c}_1 + w_{2, p}\mathbf{c}_2$ reveals that this basis corresponds to a transformation that consists of a rotation followed by a vector shearing.
 \end{examplebox}
 \section{Vector subspaces}
-When representing $\displaystyle N$-dimensional data points $\displaystyle \{\mathbf{x}_p\}_p^P \in \mathbb{R}^N$ using $\displaystyle K \leq N$ basis vectors, the representation incurs in a loss of information because the data points are projected onto a lower-dimensional subspace.
+When representing $\displaystyle N$-dimensional data points $\displaystyle \{\mathbf{x}_p\}_{p = 1}^P \in \mathbb{R}^N$ using $\displaystyle K \leq N$ basis vectors, the representation incurs in a loss of information because the data points are projected onto a lower-dimensional subspace.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\linewidth]{images/subspace_projections.png}
@@ -292,14 +292,14 @@ Since zero-order optimization simply involves analysing the values taken by the 
 \end{itemize}
 \begin{examplebox}[Zero-order optimization on a sinusoidal function]
     Consider the scalar function $\displaystyle g(w) = \sin(w)$: since this function has period equal to $\displaystyle 2\pi$, it is possible to observe that it has infinitely many global maxima and global minima. \newline
-    More specifically the points $\displaystyle w^* = \frac{3\pi}{2} + 2k\pi$, with $\displaystyle k \in \mathbb{Z}$, act as global minima for the function, whereas the points $\displaystyle w^* = \frac{\pi}{2} + 2k\pi$, with $\displaystyle k \in \mathbb{Z}$, act as global maxima for the function.
+    More specifically the points $w^* = \frac{3\pi}{2} + 2k\pi$, with $\displaystyle k \in \mathbb{Z}$, act as global minima for the function, whereas the points $w^* = \frac{\pi}{2} + 2k\pi$, with $\displaystyle k \in \mathbb{Z}$, act as global maxima for the function.
 \end{examplebox}
 \subsection{First-order optimization}
 First-order optimization involves using (partial) derivatives to find candidate optima by exploiting the fact that, at an extremum of a differentiable function, it is always the case that
 \[g'(w^*) = 0 \text{ or, for a multivariate function, } \nabla g(\mathbf{w}^*) = \mathbf{0}_{n \times 1}\]
 \begin{examplebox}[First-order optimization on a sinusoidal function]
-    Consider the scalar function $\displaystyle g(w) = \sin(w)$: solving $\displaystyle g'(w) = \cos(w) = 0$ reveals that the points $\displaystyle w^* = \frac{\pi}{2} + k\pi$, with $\displaystyle k \in \mathbb{Z}$, act as extrema for the function. \newline
-    Using the second derivative $\displaystyle g''(w) = -\sin(w)$ reveals that the points $\displaystyle w^* = \frac{3\pi}{2} + 2k\pi$ act as global minima for the function, whereas the points $\displaystyle w^* = \frac{\pi}{2} + 2k\pi$ act as global maxima for the function.
+    Consider the scalar function $\displaystyle g(w) = \sin(w)$: solving $\displaystyle g'(w) = \cos(w) = 0$ reveals that the points $w^* = \frac{\pi}{2} + k\pi$, with $\displaystyle k \in \mathbb{Z}$, act as extrema for the function. \newline
+    Using the second derivative $\displaystyle g''(w) = -\sin(w)$ reveals that the points $w^* = \frac{3\pi}{2} + 2k\pi$ act as global minima for the function, whereas the points $w^* = \frac{\pi}{2} + 2k\pi$ act as global maxima for the function.
 \end{examplebox}
 \section{Hyperplanes}
 A hyperplane can be seen as a $\displaystyle N$-dimensional generalization of a line that can be defined as
@@ -307,7 +307,7 @@ A hyperplane can be seen as a $\displaystyle N$-dimensional generalization of a 
 Since any point $\displaystyle \mathbf{w}_0$ admits infinitely many direction vectors $\displaystyle \mathbf{d}$, it is possible to find the direction of maximum increase or decrease by evaluating
 \[h(\mathbf{w}_0 + \mathbf{d}) = a + \mathbf{b}^T(\mathbf{w}_0 + \mathbf{d}) = a + \mathbf{b}^T\mathbf{w}_0 + \mathbf{b}^T\mathbf{d} \text{, which means that}\]
 \[\max_{\mathbf{d}} h(\mathbf{w}_0 + \mathbf{d}) \text{ subject to } \lVert \mathbf{d} \rVert_2^2 = 1 \equiv \max_d \mathbf{b}^T\mathbf{d} = \max_d \lVert \mathbf{b} \rVert_2^2\lVert \mathbf{d} \rVert_2^2 \cos(\theta) \stackrel{\lVert \mathbf{d} \rVert = 1}{=} \max_{\theta} \cos(\theta)\]
-Solving this problem reveals that the maximum increase happens whenever $\displaystyle \theta = 0$, which corresponds to the direction vector $\displaystyle \mathbf{d} = \frac{\mathbf{b}}{\lVert \mathbf{b} \rVert_2^2}$, whereas the maximum decrease happens whenever $\displaystyle \theta = \pi$, which corresponds to the direction vector $\displaystyle \mathbf{d} = -\frac{\mathbf{b}}{\lVert \mathbf{b} \rVert_2^2}$.
+Solving this problem reveals that the maximum increase happens whenever $\displaystyle \theta = 0$, which corresponds to the direction vector $\mathbf{d} = \frac{\mathbf{b}}{\lVert \mathbf{b} \rVert_2^2}$, whereas the maximum decrease happens whenever $\displaystyle \theta = \pi$, which corresponds to the direction vector $\mathbf{d} = -\frac{\mathbf{b}}{\lVert \mathbf{b} \rVert_2^2}$.
 \section{Local linear approximation}
 The gradient of a multivariate function $\displaystyle g(\mathbf{w})$ is a vector $\displaystyle \nabla g(\mathbf{w})$ that contains all the partial derivatives of the function: this vector points towards the direction of maximum ascent, with its magnitude representing the rate of increase in this direction. \newline
 Since the gradient vector provides information about ascent and descent, it is possible to approximate the direction of steepest descent of a function $\displaystyle g$ at a point $\displaystyle \mathbf{w}_0$ using the tangent hyperplane
@@ -329,10 +329,10 @@ A computation graph allows to simplify programmatic computations by decomposing 
     \label{fig:computation_graph_1}
 \end{figure}
 \noindent Using ``forward mode'', the graph is traversed left-to-right and each node computes both its value and its gradient with respect to the starting input, providing a simple method for differentiation.
-\begin{examplebox}[Running the forward method in a computation graph.]
+\begin{examplebox}[Running the forward method in a computation graph]
     Given the function $\displaystyle g(w) = \tanh(w)\cos(w) + \log(w)$, define the following nodes:
     \[a = \tanh(w) \quad b = \cos(w) \quad c = \log(w) \quad d = ab \quad e = c + d\]
-    For a starting value $\displaystyle w$, exploit $\displaystyle \frac{dw}{dw} = 1$ to compute the gradient of the child nodes:
+    For a starting value $\displaystyle w$, exploit $\frac{dw}{dw} = 1$ to compute the gradient of the child nodes:
     \[\frac{da}{dw} = 1 - \tanh^2(w) \quad \frac{db}{dw} = -\sin(w) \quad \frac{dc}{dw} = \frac{1}{w}\]
     Using this information, it is possible to compute the remaining gradients as well.
     \begin{align*}
@@ -361,7 +361,7 @@ This means that, for an appropriate learning rate $\displaystyle \alpha$, the mo
     Principal component analysis is an unsupervised learning algorithm that is commonly used to compress high-dimensional data onto a lower-dimensional subspace while retaining data variability in order to preserve information. \newline
     While the algorithm can be optimized by maximizing data variance, one can also apply gradient descent to minimize the loss function, resulting in
     \begin{align*}
-        \min_{\mathbf{C}} L(\mathbf{C}) &= \lVert \mathbf{CC}^T\mathbf{X} - \mathbf{X} \rVert_2^2 \text{ subject to } \mathbf{C}^T\mathbf{C} = \mathbf{I} \\
+        \min_{\mathbf{C}} L(\mathbf{C}) &= \lVert \mathbf{CC}^T\mathbf{X} - \mathbf{X} \rVert_2^2 \text{ subject to $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.} \\
         \nabla_{\mathbf{C}}L(\mathbf{C}) &= 2(\mathbf{CC}^T\mathbf{X} - \mathbf{X})\mathbf{X}^T\mathbf{C} \\
         \mathbf{C}_k &= \mathbf{C}_{k - 1} -\alpha\nabla_{\mathbf{C}}L(\mathbf{C}) \text{, with $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.}
     \end{align*}
@@ -425,12 +425,12 @@ However, if $\displaystyle \mathbf{C}$ is assumed to be orthonormal, it is possi
             &= \mathbf{x}_p^T\mathbf{C}^T\mathbf{CCC}^T\mathbf{x}_p -2\mathbf{x}_p^T\mathbf{CC}^T\mathbf{x}_p + \mathbf{x}_p^T\mathbf{x}_p \\
             &\stackrel{\mathbf{C}^T\mathbf{C} = \mathbf{I}}{=} -\mathbf{x}_p^T\mathbf{CC}^T\mathbf{x}_p + \mathbf{x}_p^T\mathbf{x}_p = -\lVert \mathbf{C}^T\mathbf{x}_p \rVert_2^2 + \lVert \mathbf{x}_p \rVert_2^2
     \end{align*}
-    Since $\displaystyle \mathbf{x}_p$ is fixed with respect to the optimization over the basis matrix, minimizing the mean reconstruction error is equivalent to maximizing $\displaystyle \lVert \mathbf{C}^T\mathbf{x}_p \rVert$.
+    Since $\displaystyle \mathbf{x}_p$ is fixed with respect to the optimization over the basis matrix, minimizing the mean reconstruction error is equivalent to maximizing $\displaystyle \lVert \mathbf{C}^T\mathbf{x}_p \rVert_2$.
 \end{proofbox}
-\noindent In particular, the assumption that the basis is orthonormal allows to learn each vector independently as the objective function decouples into
+\noindent In particular, the assumption that the basis is orthonormal allows to learn each vector independently because the objective function decouples into
 \[g(\mathbf{C}) = -\frac{1}{P}\sum_{p = 1}^P\sum_{k = 1}^K (\mathbf{c}_k^T\mathbf{x}_p)^2\]
 \section{Optimizing a single basis vector}
-Assuming the dataset has been mean-centered and that the basis vector $\displaystyle \mathbf{c}_1$ has unit norm, the quantity
+If the dataset has been mean-centered and the basis vector $\displaystyle \mathbf{c}_1$ has unit norm, the quantity
 \[h(\mathbf{c}_1) = \frac{1}{P}\sum_{p = 1}^P (\mathbf{c}_1^T\mathbf{x}_p)^2 \text{ represents the sample variance along direction $\mathbf{c}_1$.}\]
 By stacking the data points into a matrix $\displaystyle \mathbf{X} = [\mathbf{x}_1, \dots, \mathbf{x}_p] \in \mathbb{R}^{N \times P}$, one can reformulate this quantity as
 \[h(\mathbf{c}_1) = \frac{1}{P}\mathbf{c}_1^T\mathbf{XX}^T\mathbf{c}_1 = \mathbf{c}_1^T\Bigg(\frac{1}{P}\mathbf{XX}^T\Bigg)\mathbf{c}_1 = \mathbf{c}_1^T\mathbf{\Sigma c}_1\]
@@ -482,7 +482,7 @@ More specifically, the scaled eigenvector is known as the ``first principal comp
                 \frac{2}{3} - \lambda & \frac{1}{3} \\
                 \frac{1}{3} & \frac{2}{3} - \lambda \\
             \end{pmatrix} \\
-            &= \Bigg(\frac{2}{3} - \lambda\Bigg)^2 - \frac{1}{9} = \frac{4}{9} - \frac{4\lambda}{3} + \lambda^2 - \frac{1}{9} = \lambda^2 - \frac{4\lambda}{3} + \frac{1}{3} = 0 \\
+            &= \Bigg(\frac{2}{3} - \lambda\Bigg)^2 - \frac{1}{9} = \frac{4}{9} - \frac{4\lambda}{3} + \lambda^2 - \frac{1}{9} = \lambda^2 - \frac{4\lambda}{3} + \frac{1}{3} = 0
     \end{align*}
     \[\Delta = \frac{4}{9} > 0 \Rightarrow \lambda_{1, 2} = \frac{\frac{4}{3} \pm \frac{2}{3}}{2} \Rightarrow \lambda_1 = 1, \quad \lambda_2 = \frac{1}{3}\]
     Using these eigenvalues, solving $\displaystyle (\mathbf{\Sigma} - \lambda\mathbf{I})\mathbf{X} = 0$ allows to find the following eigenvectors:
@@ -506,7 +506,7 @@ More specifically, the scaled eigenvector is known as the ``first principal comp
     In particular, the proportion of data variance explained by the two components will be
     \[EVR_1 = \frac{\lambda_1}{\lambda_1 + \lambda_2} = 0.75 \text{ and } EVR_2 = \frac{\lambda_2}{\lambda_1 + \lambda_2} = 0.25\]
 \end{examplebox}
-\noindent It should be noticed that the same reasoning can be applied to the other basis vectors when analysing the other principal components.
+\noindent In particular, the same reasoning can be applied to the other basis vectors when analysing the other principal components.
 \subsection{Eigenvalue decompositions}
 For a real-valued and symmetric covariance matrix $\mathbf{\Sigma}$, one can compute an orthonormal matrix $\displaystyle \mathbf{V} = [\mathbf{v}_1, \dots, \mathbf{v}_d]$, which is obtained by stacking the eigenvectors of the covariance matrix, and a diagonal matrix $\displaystyle \mathbf{\Lambda}$, which contains the eigenvalues of the covariance matrix, to formulate
 \[\mathbf{\Sigma} = \mathbf{V\Lambda V}^T \text{, implying that $\mathbf{\Sigma}$ is always positive semi-definite.}\]
@@ -515,7 +515,7 @@ Principal component analysis can be used as an unsupervised learning algorithm t
 
 \chapter{Linear models}
 \section{The risk minimization problem in supervised learning}
-Assuming data is generated by an unknown function $\displaystyle f$, a generic machine learning algorithm uses a dataset $\displaystyle Z$ to output a model $\displaystyle f^*$ that best ``approximates'' the input data. \newline
+Assuming data is generated by an unknown function $\displaystyle f$, a generic machine learning algorithm uses a dataset $\displaystyle \mathcal{D}$ to output a model $\displaystyle f^*$ that best ``approximates'' the input data. \newline
 Therefore, a machine learning algorithm aims to find an approximation $\displaystyle f \approx f^*$ by knowing that $\displaystyle f^*$ belongs to some model family $\displaystyle F$. \newline
 From a broader perspective, a supervised learning problem provides a dataset $\displaystyle \mathcal{D} = \{(\mathbf{x}_i, y_i)\}_{i = 1}^N$, where each data point has been sampled independent and identically distributed from an unknown distribution $\displaystyle p(\mathbf{x}, y)$, and introduces a loss function that gives the model a penalty if it uses a predicted value instead of the true label. \newline
 For this reason, the goal of a machine learning problem can be formulated as finding a function that can model the training data and generalize to make predictions on unseen data, resulting in
@@ -563,11 +563,11 @@ However, since these strategies often result in performance degradation or compu
 Other common performance metrics used to evaluate a linear regression model include the mean absolute error and the mean relative error, which are defined as follows:
 \[MAE(\mathbf{\beta}, \mathcal{D}) = \frac{1}{N}\sum_{i = 1}^N |y_i - \hat{y}_i| \quad MRE(\mathbf{\beta}, \mathcal{D}) = \frac{1}{N}\sum_{i = 1}^N \frac{|y_i - \hat{y}_i|}{|y_i|}\]
 Alternatively, one can opt for the determination coefficient, which describes how well the model is able to explain the variance of the data points by computing
-\[R^2 = 1 - \frac{MSE}{Var(y)}\]
+\[R^2 = 1 - \frac{MSE}{\mathbb{V}(y)}\]
 \subsection{Vectorized linear regression}
 The linear regression algorithm can be made more efficient by stacking the data points and labels into matrices. \newline
 Using this formulation, the mean squared error loss function is expressed as
-\[\mathcal{L}(\mathbf{\beta}, \mathcal{D}) = \frac{1}{N}\lVert \mathbf{Y} - \mathbf{X\beta} \rVert_2^2 \text{, which can be expanded to } N\mathcal{L}(\mathbf{\beta}, \mathcal{D}) = \mathbf{Y}^T\mathbf{Y} - 2\mathbf{Y}^T\mathbf{X\beta} + \mathbf{\beta}^T(\mathbf{X}^T\mathbf{X})\mathbf{\beta}\]
+\[\mathcal{L}(\mathbf{\beta}, \mathcal{D}) = \frac{1}{N}\lVert \mathbf{Y} - \mathbf{X\beta} \rVert_2^2 \text{, which can be expanded to $N\mathcal{L}(\mathbf{\beta}, \mathcal{D}) = \mathbf{Y}^T\mathbf{Y} - 2\mathbf{Y}^T\mathbf{X\beta} + \mathbf{\beta}^T(\mathbf{X}^T\mathbf{X})\mathbf{\beta}$.}\]
 In particular, the gradient of the loss function will be given by
 \[\nabla_{\mathbf{\beta}}\mathcal{L}(\mathbf{\beta}, \mathcal{D}) = -\frac{2}{N}\mathbf{X}^T\mathbf{Y} + \frac{2}{N}\mathbf{X}^T\mathbf{X{\beta}}\]
 Therefore, performing gradient descent on the loss function allows to find the following closed-form solution for the optimal parameters:
@@ -830,7 +830,7 @@ From a broader perspective, the impurity of a node $\displaystyle Z$, where a se
 \end{enumerate}
 In particular, the quality of a decision tree can be evaluated in terms of information gain, which measures the reduction in impurity upon a split: assuming a node $\displaystyle Z$, which contains $\displaystyle n$ data points, is split into the nodes $\displaystyle Z_L$ and $\displaystyle Z_R$, which contain $\displaystyle n_L$ and $\displaystyle n_R$ nodes respectively, the resulting information gain is given by
 \[IG(Z, \text{split}) = I(Z) - \Bigg(\frac{n_L}{n}I(Z_L) + \frac{n_R}{n}I(Z_R)\Bigg)\]
-At each level, a decision tree finds the best split by sorting unique feature values $\displaystyle v_1, \dots, v_m$ and tests candidate thresholds $\displaystyle t \in \Bigg\{\frac{v_i + v_{i + 1}}{2}\Bigg\}_{i = 1}^{m - 1}$ in order to greedily select the feature-threshold pair that maximizes the information gain. \newline
+At each level, a decision tree finds the best split by sorting unique feature values $\displaystyle v_1, \dots, v_m$ and tests candidate thresholds $t \in \big\{\frac{v_i + v_{i + 1}}{2}\big\}_{i = 1}^{m - 1}$ in order to greedily select the feature-threshold pair that maximizes the information gain. \newline
 Overall, concerning the bias-variance trade-off, implementing a shallow decision tree results in high bias and makes the model prone to underfitting, whereas opting for a deep decision tree makes the model prone to overfitting due to high variance. \newline
 However, it is possible to mitigate the risk of overfitting by introducing a regularization term or by performing post-pruning, which consists of recursively replacing decision nodes with leaf nodes and evaluating performance improvements using a validation dataset.
 \subsection{Using decision trees for regression tasks}
@@ -857,7 +857,7 @@ Common boosting models include:
 \begin{itemize}
     \item \textbf{Adaptive Boosting: }This model initially assigns equal importance to each training data point and, for each round, updates sample weights to give more importance to misclassified data points. \newline
     Assuming training lasts $\displaystyle T$ steps, the resulting model will be
-    \[F(x) = sign\Bigg(\sum_{t = 1}^T \mathbf{\beta}_tf_t(\mathbf{x})\Bigg)\]
+    \[F(\mathbf{x}) = sign\Bigg(\sum_{t = 1}^T \mathbf{\beta}_tf_t(\mathbf{x})\Bigg)\]
     \item \textbf{Gradient Boosting: }Rather than updating weights for data points, this model sequentially builds new learners that predict the residuals of the previous learners. \newline
     Starting from an initial model $\displaystyle F_0(\mathbf{x})$, a generic residual is computed as $\displaystyle r_t = y - F_{t - 1}(\mathbf{x})$: a new weak learner $\displaystyle h_t(\mathbf{x})$ is trained to predict the residual so that the ensemble can be updated using a learning rate $\displaystyle \nu$, resulting in
     \[F_t(\mathbf{x}) = F_{t - 1}(\mathbf{x}) + \nu h_t(\mathbf{x})\]
@@ -986,11 +986,11 @@ Scheduling consists of handling how the learning rate changes throughout trainin
 While many models simply update the learning rate based on a pre-determined rule, other popular approaches include linear warmups with cosine decay, where the learning rate initially increases until a peak before decaying with respect to a cosine wave, or plateau scheduling, where the learning rate is decreased as soon as validation performance stops improving significantly.
 \subsection{Model initialization and stabilization}
 While biases can be initialized to zero, initializing zero or random weights causes the model to face many problems during optimization. \newline
-For this reason, (deep) neural networks are often initialized using Glorot initialization, which samples weights $W_{i, j} \sim \mathcal{N}(0, \frac{2}{d_{in} + d_{out}})$, or He initialization, which samples weights $W_{i, j} \sim \mathcal{N}(0, \frac{2}{d_{in}})$. \newline
+For this reason, (deep) neural networks are often initialized using Glorot initialization, which samples weights $W_{i, j} \sim \mathcal{N}\big(0, \frac{2}{d_{in} + d_{out}}\big)$, or He initialization, which samples weights $W_{i, j} \sim \mathcal{N}\big(0, \frac{2}{d_{in}}\big)$. \newline
 In addition, it is common practice to normalize the training features by standard scaling, which is  often implemented using one of the following strategies:
 \begin{itemize}
     \item \textbf{Batch normalization: }Features are standardized using statistics computed from the current mini-batch, meaning that
-    \[y_i = \gamma\hat{x}_i + \beta \text{, where } \hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}\]
+    \[y_i = \gamma\hat{x}_i + \beta \text{, where $\hat{x}_i = \frac{x_i - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}$.}\]
     By default, this strategy uses running estimates of the statistics obtained during training.
     \item \textbf{Layer normalization: }Features are standardized with respect to one example, resulting in
     \[y_i = \gamma_i\frac{x_i - \mu(x)}{\sqrt{\sigma^2(x) + \varepsilon}} + \beta_i\]
@@ -1026,7 +1026,7 @@ For this reason, many modern models use larger patches, which are able to preser
     \caption{Image classification using disjoint tiles.}
     \label{fig:image_grid}
 \end{figure}
-\noindent Therefore, image processing models are characterized by translation equivariance, which means that shifting the input shifts the output mask identically, although whole-image classification models also require translation-invariance, where shifting the input keeps the global label unchanged.
+\noindent Therefore, image processing models are characterized by translation equivariance, which means that shifting the input shifts the output mask identically, although whole-image classification models also require translation invariance, where shifting the input keeps the global label unchanged.
 \section{The convolution operation}
 The convolution operation is often seen as a local rule that is applied to each pixel neighbourhood using a kernel $\displaystyle \mathbf{w}$ across overlapping patches.
 \begin{table}[H]
@@ -1156,7 +1156,7 @@ A recurrent neural network introduces a hidden state, which encodes information 
     On the input sequence $\displaystyle \mathbf{x} = (x_1, x_2, x_3) = (1, 2, 0)$, the model makes the following updates:
     \[h_1 = (0.5 \cdot 0) + 1 = 1 \quad h_2 = (0.5 \cdot 1) + 2 = 2.5 \quad h_3 = (0.5 \cdot 2.5) + 0 = 1.25\]
     Indeed, the same final result can be obtained by unrolling the recurrence and setting
-    \[h_3 = 0.5(0.5x_1 + x_2) + x_3 = 0.25x_1 + 0.5x_2 + x_3\]
+    \[h_3 = 0.5(0.5x_1 + x_2) + x_3 = 0.25x_1 + 0.5x_2 + x_3 = 1.25\]
 \end{examplebox}
 \noindent For this reason, under the Markov assumption, a recurrent neural network only needs to retain the current hidden state $\displaystyle h_{t + 1} = F(h_t, x_{t + 1})$ to predict the next element in the sequence.
 \begin{figure}[H]
@@ -1309,7 +1309,7 @@ In particular, domain adaptation can follow a zero-shot setup, where the model i
 \section{Model adaptation}
 After a model has learned useful representations, it can be adapted to a new task in several ways. \newline
 For instance, freezing a model keeps the feature extractor's weights fixed and only trains the new output layer, making this approach useful to assess what information the source task makes available, whereas full fine-tuning allows to train both the pre-trained feature extractor and the new output layer. \newline
-When working with large model, low-rank adaptation keeps the original layer weights frozen and focuses on training a bottleneck branch whose output is added to the original layer output.
+When working with large models, low-rank adaptation keeps the original layer weights frozen and focuses on training a bottleneck branch whose output is added to the original layer output.
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.35\linewidth]{images/lora.png}
@@ -1356,13 +1356,13 @@ In particular, a generative model can be trained to perform unconditional genera
 \end{examplebox}
 \section{Analysing generative models using information theory}
 In general, the behaviour of a generative model can often be described using binary questions that can be encoded using bit strings. \newline
-In fact, this approach allows to measure the information learned by observing an event $\displaystyle x$, which occurs with probability $\displaystyle P(x)$ as $\displaystyle I(x) = -\log_2((P(x))$. \newline
+In fact, this approach allows to measure the information learned by observing an event $\displaystyle x$, which occurs with probability $\displaystyle P(x)$, as $\displaystyle I(x) = -\log_2((P(x))$. \newline
 In particular, the entropy of the true distribution $\displaystyle P$ measures the average uncertainty of an outcome under this distribution, meaning that
 \[H(P) = -\sum_x P(x)\log_2(P(x))\]
 Assuming the outcomes drawn from the true distribution $\displaystyle P$ are represented with encodings from an approximation $\displaystyle Q$, the cross-entropy between $\displaystyle P$ and $\displaystyle Q$ is measured as
 \[H(P, Q) = -\sum_x P(x)\log_2(Q(x))\]
 Overall, these two quantities are related by the Kullback-Leibler divergence, which quantifies the bit penalty incurred when $\displaystyle Q$ does not match $\displaystyle P$, meaning that
-\[H(P, Q) = H(P) + D_{KL}(P \parallel Q) \Rightarrow D_{KL}(P \parallel Q) = \mathbb{E}_P\Bigg(\log_2\Bigg(\frac{P(x)}{Q(x)}\Bigg)\Bigg)\]
+\[H(P, Q) = H(P) + D_{KL}(P \parallel Q) \Rightarrow D_{KL}(P \parallel Q) = \mathbb{E}_P\Bigg[\log_2\Bigg(\frac{P(x)}{Q(x)}\Bigg)\Bigg]\]
 \begin{examplebox}[Computing information for the ``mix of marbles'' model]
     The following table compares bit costs for encoding an observation using the encodings of the true distribution $\displaystyle P$ and the encodings of a uniform distribution $\displaystyle Q$:
     \begin{table}[H]
@@ -1429,7 +1429,7 @@ By contrast, during generation, the model instead draws a latent code $\displays
     \label{fig:vae_reconstruction}
 \end{figure}
 \noindent Therefore, the loss function of a variational autoencoder considers both a prior matching regularization term, which describes how much observing a sample $\displaystyle x$ shifts the code distribution from the prior, and the reconstruction cost, which measures how well the decoder explains the sample $\displaystyle x$ given the latent code $\displaystyle z$, resulting in
-\[\mathcal{L} = \underbrace{\mathbb{E}_q(-\log_2(p_{\mathbf{\theta}}(x|z)))}_{\text{Reconstruction cost}} + \underbrace{D_{KL}(q_{\mathbf{\phi}}(z|x) \parallel p(z))}_{\text{Prior matching regularization}}\]
+\[\mathcal{L} = \underbrace{\mathbb{E}_q[-\log_2(p_{\mathbf{\theta}}(x|z))]}_{\text{Reconstruction cost}} + \underbrace{D_{KL}(q_{\mathbf{\phi}}(z|x) \parallel p(z))}_{\text{Prior matching regularization}}\]
 To allow gradient-based optimization, a variational autoencoder makes use of the ``reparametrization trick'', which consists predicting a center $\displaystyle \mu_{\mathbf{\phi}}(x)$ and a spread $\displaystyle \sigma_{\mathbf{\phi}}(x)$ to express the latent code as $\displaystyle z = \mu_{\mathbf{\phi}}(x) + \sigma_{\mathbf{\phi}}(x)\varepsilon$, where $\displaystyle \varepsilon \sim \mathcal{N}(0, 1)$ represents a parameter-free noise.
 \begin{figure}[H]
     \centering
@@ -1437,7 +1437,7 @@ To allow gradient-based optimization, a variational autoencoder makes use of the
     \caption{Performing the reparametrization trick on a variational autoencoder.}
     \label{fig:vae_reparametrization}
 \end{figure}
-\noindent Since a variational autoencoder is trained on mini-batches of $\displaystyle B$ samples, where, for each sample $\displaystyle x_i$, the model draws a latent code $\displaystyle z_i \sim q_{\mathbf{\phi}}(z|x_i)$, the batch loss can be expressed as
+\noindent Since a variational autoencoder is trained on mini-batches of $\displaystyle B$ samples, where, for each sample $\displaystyle x_b$, the model draws a latent code $\displaystyle z_b \sim q_{\mathbf{\phi}}(z|x_i)$, the batch loss can be expressed as
 \[\mathcal{L}_{\text{batch}} = \frac{1}{B} \sum_{b=1}^{B} (-\log p_{\mathbf{\theta}}(x_b|z_b) + D_{KL}(q_{\mathbf{\phi}}(z|x_b) \parallel p(z)))\]
 Overall, while image classification models can ignore positional variation across samples, generative models must account for spatial variation, requiring to balance information retention and regularization. \newline
 However, since (variational) autoencoders tend to perform poorly on image generation tasks, many modern models only use the encoder module for feature compression, whereas the decoder module is replaced by a diffusion model for generation.
@@ -1473,9 +1473,9 @@ A network can be formally represented as a graph $\displaystyle G = (V, E)$ that
     \label{fig:bowtie_graph}
 \end{figure}
 \noindent A graph is said to be ``undirected'' if its edges represent unordered pairs, which means that
-\[E = \{\{u, v\}: u, v \in V, u \neq v\} \text{ and } \{u, v\} \in E \Leftrightarrow \{v, u\} \in E\]
+\[E = \{\{u, v\}: u, v \in V, u \neq v\} \text{ and $\{u, v\} \in E \Leftrightarrow \{v, u\} \in E$.}\]
 By contrast, a graph is said to be ``directed'' if its edges indicate ordered pairs, which means that
-\[E = \{(u, v): u, v \in V, u \neq v\} \text{ and } (u, v) \in E \not\Rightarrow (v, u) \in E\]
+\[E = \{(u, v): u, v \in V, u \neq v\} \text{ and $(u, v) \in E \not\Rightarrow (v, u) \in E$.}\]
 \subsection{Visualizing a network using an edge list}
 A network can be represented using an edge list in which each tuple represents a connection between two endpoints in the graph.
 \begin{lstlisting}[
@@ -1617,7 +1617,7 @@ Since this distribution is typically discrete, it can be defined using raw frequ
 \end{figure}
 \noindent In fact, using the (complementary) cumulative distribution function reveals that the (discrete) degree distribution of many real-world networks can be approximated using a continuous power law distribution that, for a constant $\displaystyle C$ and an exponent $\displaystyle \gamma > 0$, is defined as $\displaystyle p(x) = Cx^{-\gamma}\mathbb{I}_{\mathbb{R}^+}(x)$. \newline
 Since the power law distribution belongs to the family of heavy-tailed distributions, its (sample) mean is often a non-representative value for the typical behaviour of the distribution. \newline
-In a more general sense, if a power law is defined over the interval $\displaystyle [x_{\min}, +\infty)$, its $\displaystyle m^{th}$ momentum is defined as
+In a more general sense, if a power law is defined over the interval $\displaystyle [x_{\min}, +\infty)$, its $\displaystyle m^{th}$ moment is defined as
 \begin{align*}
     \langle x^m \rangle
         &= \int_{-\infty}^{+\infty} x^mp(x) \ dx \\
@@ -1628,7 +1628,7 @@ In particular, one can estimate the exponent of a power law distribution by fitt
 \section{Bipartite networks}
 A bipartite network consists of two distinct types of nodes, with edges connecting only nodes belonging to different groups.
 \begin{examplebox}[Using bipartite networks for recommendation systems]
-    A bipartite network showing the users that are subscribed to certain subreddits can be used to implement a collaborative-filtering-based recommendation system that suggests new content to users based on the preferences shown by similar users.
+    A bipartite network showing the users that are subscribed to certain subreddits can be used to implement a recommendation system that uses collaborative filtering to suggest new content to users based on the preferences shown by similar users.
 \end{examplebox}
 \noindent Assuming the two node groups are represented using two disjoint sets $\displaystyle V_i$ and $\displaystyle V_j$, a bipartite network can be formally represented as an undirected graph $\displaystyle G = (V, E)$, with $\displaystyle V = V_i \cup V_j$ and $\displaystyle E \subseteq V_i \times V_j$.
 \begin{figure}[H]
@@ -1656,7 +1656,7 @@ This procedure, known as ``one-mode projection'', can be performed by computing 
 \noindent Generally speaking, performing one-mode projection on a bipartite network always returns an undirected graph, which, however, is not guaranteed to be simple or unweighted. \newline
 However, one can retrieve the corresponding adjacency matrix by simplifying the network and, if necessary, removing the weights obtained during the projection. \newline
 Overall, the main issue of one-mode projection lies in the fact that it becomes too computationally expensive on large networks. \newline
-For this reason, common optimization strategies include block-matrix multiplication, which consists of using matrix algebra con smaller sub-matrices for which the overall computational cost is acceptable, or the clique algorithm, which treats projection as a union of cliques formed by groups of nodes that share a common neighbour from the other partition.
+For this reason, common optimization strategies include block-matrix multiplication, which consists of using matrix algebra on smaller sub-matrices for which the overall computational cost is acceptable, or the clique algorithm, which treats projection as a union of cliques formed by groups of nodes that share a common neighbour from the other partition.
 \section{Paths in networks}
 For a network $\displaystyle G = (V, E)$, a path is a sequence of distinct nodes in which each node is adjacent to the next one.
 \begin{figure}[H]
@@ -1825,7 +1825,7 @@ In general, the coefficient $\displaystyle \alpha$ can be estimated through line
 \end{figure}
 \noindent
 For this reason, the coefficient is typically estimated using the logarithmic binning method, which groups observations into bins whose sizes increase exponentially, allowing for a more reliable fit. \newline
-In fact, if the fitted linear model is expressed as $\displaystyle \hat{y} = a + bx$, it can be shown that the estimated coefficient $\displaystyle \hat{\alpha}$ satisfies $\displaystyle \hat{\alpha} = \alpha - 1$.
+In fact, it can be shown that the coefficient $\displaystyle \hat{\alpha}$ of the power law estimated by the linear model $\displaystyle \hat{y} = a + bx$ satisfies $\displaystyle \hat{\alpha} = \alpha - 1$.
 \subsection{Analysing components in a Barabási-Albert network}
 Generally speaking, the diameter of a Barabási-Albert network is given by
 \[d_{\max} \approx \frac{\ln(n)}{\ln(\ln(n))}\]
