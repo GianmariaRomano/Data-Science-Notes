@@ -64,6 +64,7 @@
 | December 14 | Variational autoencoders. |
 | December 17 | **Project Presentations** |
 | December 18 | **Project Presentations** |
+| December 21 | **Project Presentations** |
 
 </details>
 
