@@ -58,6 +58,7 @@
 | December 15 | How to implement recommender systems. |
 | December 17 | Local sensitivity hashing. |
 | ~~December 21~~ | This lecture was cancelled. |
+| ~~December 22~~ | This lecture was cancelled. |
 
 </details>
 
