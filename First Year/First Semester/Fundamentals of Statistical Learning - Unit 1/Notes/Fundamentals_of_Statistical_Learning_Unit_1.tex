@@ -290,7 +290,7 @@ More specifically, the conditional odds of event $\displaystyle A$ given that a 
 The multiplication rule allows to reformulate the joint probability of two events $\displaystyle A$ and $\displaystyle B$ according to the following equation:
 \[\mathbb{P}(A \cap B) = \mathbb{P}(A|B)\mathbb{P}(B) = \mathbb{P}(B|A)\mathbb{P}(A)\]
 In particular, repeatedly applying the multiplication rule to a sequence of events $\displaystyle \{A_1, \dots, A_n\}$ results in the chain rule, which can be formulated as
-\[\mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg) = \mathbb{P}(A_1)\cdot\mathbb{P}(A_2|A_1)\cdot\dots\cdot\mathbb{P}(A_n|A_1 \cap \dots \cap A_{n + 1})\]
+\[\mathbb{P}\Bigg(\bigcap_{i = 1}^n A_i\Bigg) = \mathbb{P}(A_1)\cdot\mathbb{P}(A_2|A_1)\cdot\dots\cdot\mathbb{P}(A_n|A_1 \cap \dots \cap A_{n - 1})\]
 \section{Defining event independence}
 Two events $\displaystyle A$ and $\displaystyle B$ on a sample space $\displaystyle \Omega$ are said to be independent if knowing that $\displaystyle B$ occurred does not add information about the probability of $\displaystyle A$ occurring, resulting in
 \[A \bot B \Leftrightarrow \mathbb{P}(A|B) = \mathbb{P}(A) \text{ and } \mathbb{P}(B|A) = \mathbb{P}(B) \text{, resulting in $\mathbb{P}(A \cap B) = \mathbb{P}(A)\mathbb{P}(B)$.}\]
@@ -829,7 +829,7 @@ In particular, assuming $\displaystyle X$ is the discrete component while $\disp
 \section{The joint cumulative distribution function}
 The joint cumulative distribution function of any bivariate random vector can be defined as
 \[F_{X, Y}(x, y) = \mathbb{P}(\{X \leq x\} \cap \{Y \leq y\}) \text{ } \forall (x, y) \in S_X \times S_Y\]
-In this case, it is possible to retrieve the marginal cumulative distribution function function of a single variable by computing
+In this case, it is possible to retrieve the marginal cumulative distribution function of a single variable by computing
 \begin{align*}
     F_X(x) &= \lim_{y \to +\infty} F_{X, Y}(x, y) \text{ } \forall x \in S_X \\
     F_Y(y) &= \lim_{x \to +\infty} F_{X, Y}(x, y) \text{ } \forall y \in S_Y
@@ -857,7 +857,7 @@ For this reason, a probability distribution is often summarized by looking at it
 \section{The expected value of a random variable}
 Intuitively, the expected value of a random variable can be seen as a weighted average of its possible values with respect to their probabilities. \newline
 In fact, the expected value of a random variable $\displaystyle X: \Omega \to S_X$ with cumulative distribution $\displaystyle F_X$ is formally defined as
-\[\mathbb{E}(X) \int_{\mathbb{R}} x \ dF_X(x) = \begin{cases}
+\[\mathbb{E}(X) = \int_{\mathbb{R}} x \ dF_X(x) = \begin{cases}
     \sum_{x \in S_X} xp_X(x) &\quad\text{if $X$ is discrete and has PMF $p_X(x)$} \\
     \int_{S_X} xf_X(x) \ dx &\quad\text{if $X$ is continuous and has PDF $f_X(x)$} \\
 \end{cases}\]
@@ -1151,7 +1151,7 @@ Whenever the conditioning variable acts as a random object, the law of total var
 
 \chapter{Correlation and independence}
 \section{The covariance between two random variables}
-The covariance measures the direction of the relationship, if any, between two random variables. \newline
+Covariance measures the direction of the relationship, if any, between two random variables. \newline
 In fact, let $\displaystyle X$ and $\displaystyle Y$ be two random variables with (finite) means $\displaystyle \mathbb{E}(X) = \mu_X$ and $\displaystyle \mathbb{E}(Y) = \mu_Y$, respectively: the covariance between the two variables is formally defined as
 \[\sigma_{X, Y} = Cov(X, Y) = \mathbb{E}((X - \mathbb{E}(X))(Y - \mathbb{E}(Y))) = \mathbb{E}(XY) - \mathbb{E}(X)\mathbb{E}(Y) = \mathbb{E}(XY) - \mu_X\mu_Y\]
 In particular, it is possible to state that $\displaystyle X \bot Y$ implies $\displaystyle Cov(X, Y) = 0$, although the converse statement is not true in general.
@@ -1213,7 +1213,7 @@ Assuming $\displaystyle \Omega$ supports a uniform probability measure and $\dis
         &= \frac{\sum_{j} \frac{1}{k} X(\omega_j)Y(\omega_j)}{\sqrt{\sum_j \frac{1}{k} X^2(\omega_j)}\sqrt{\sum_j \frac{1}{k} Y^2(\omega_j)}} \\
         &= \frac{\sum_j x_jy_j}{\sqrt{\sum_j x_j^2}\sqrt{\sum_j y_j^2}} = \frac{\mathbf{x}^T\mathbf{y}}{\lVert \mathbf{x} \rVert\lVert \mathbf{y} \rVert} = \cos(\theta_{X, Y})
 \end{align*}
-\noindent Therefore, whenever $\displaystyle X$ and $\displaystyle Y$ are positively correlated and, at the same time, $\displaystyle Y$ and $\displaystyle Z$ are also positively correlated, if $\displaystyle \rho_{X, Y}^2 + \rho_{Y, Z}^2 > 0$, then $\displaystyle X$ and $\displaystyle Z$ will be positively correlated as well. \newline
+\noindent Therefore, whenever $\displaystyle X$ and $\displaystyle Y$ are positively correlated and, at the same time, $\displaystyle Y$ and $\displaystyle Z$ are also positively correlated, if $\displaystyle \rho_{X, Y}^2 + \rho_{Y, Z}^2 > 1$, then $\displaystyle X$ and $\displaystyle Z$ will be positively correlated as well. \newline
 In general, the correlation over three random variables $\displaystyle X$, $\displaystyle Y$ and $\displaystyle Z$ satisfies the following inequality:
 \[\rho_{X, Y}^2 + \rho_{Y, Z}^2 + \rho_{X, Z}^2 - 1 \leq 2\rho_{X, Y}\rho_{Y, Z}\rho_{X, Z}\]
 \section{Multivariate distributions}
@@ -1396,7 +1396,7 @@ For instance, Markov's inequality states that, if $\displaystyle X$ is a non-neg
     Since the quantity $\displaystyle (X - \mathbb{E}(X))^2$ can be seen as a non-negative random variable, it is possible to apply Markov's inequality to state that
     \[\mathbb{P}(|X - \mathbb{E}(X)| \ge t) = \mathbb{P}((X - \mathbb{E}(X))^2 \ge t^2) \stackrel{\text{Markov}}{\leq} \frac{\mathbb{E}((X - \mathbb{E}(X))^2)}{t^2} = \frac{\mathbb{V}(X)}{t^2}\]
 \end{proofbox}
-\noindent This inequality can be used to observe that, for a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim F_n$, each having finite mean $\displaystyle \mu$ and variance $\displaystyle \sigma^2$, the sampling distribution of their sample mean $\displaystyle \overline{X}_n$ satisfies
+\noindent This inequality can be used to observe that, for a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim F$, each having finite mean $\displaystyle \mu$ and variance $\displaystyle \sigma^2$, the sampling distribution of their sample mean $\displaystyle \overline{X}_n$ satisfies
 \[\mathbb{P}(|\overline{X}_n - \mu| \ge t) \leq \frac{\sigma^2}{nt^2} \Rightarrow \mathbb{P}(|\overline{X}_n - \mu| \ge t) = O(n^{-1})\]
 Additionally, a sharper bound for convergence can be obtained through Chernoff's method. \newline
 In fact, for a sequence of independent and identically distributed random variables $\displaystyle X_1, \dots, X_n \sim F$, which are almost surely bounded in some interval $\displaystyle [a, b]$, Hoeffding's inequality states that, for any threshold $\displaystyle t > 0$, the sampling distribution of their sample mean $\displaystyle \overline{X}_n$ satisfies
@@ -1734,7 +1734,7 @@ Therefore, it is possible to draw samples from $\displaystyle R = \mathbb{Q}(U) 
 
 \chapter{Graphical models}
 \section{The Markov assumption}
-Generally speaking, the joint distribution $\displaystyle p_{\mathbf{X}}(\mathbf{x})$ of a discrete random vector $\displaystyle \mathbf{x} \in \mathbb{R}^D$ can be described using the chain rule, resulting in
+Generally speaking, the joint distribution $\displaystyle p_{\mathbf{X}}(\mathbf{x})$ of a discrete random vector $\displaystyle \mathbf{X} \in \mathbb{R}^D$ can be described using the chain rule, resulting in
 \[p_{\mathbf{X}}(\mathbf{x}) = p_{X_1, \dots, X_D}(x_1, \dots, x_D) = \mathbb{P}(x_1)\mathbb{P}(x_2|x_1)\mathbb{P}(x_3|x_1, x_2)\dots\mathbb{P}(x_D|x_1, \dots, x_{D - 1})\]
 However, as the number of components in the random vector increases, modelling this distribution becomes computationally and statistically unviable. \newline
 In fact, assuming each variable in the random vector can take $\displaystyle J$ possible values, the conditional probability table that describes the factor $\displaystyle \mathbb{P}(x_d|x_1, \dots, x_{d - 1})$ requires $\displaystyle O(J^d)$ values, meaning that a total of $\displaystyle O(J^D)$ parameters would be needed to represent the full joint distribution. \newline
@@ -2156,7 +2156,7 @@ Moreover, the pointwise estimator converges in probability to the true parameter
 Lastly, it is possible to observe that the empirical cumulative distribution represents a scaled binomial distribution that is asymptotically normal because, by the studentized formulation of the central limit theorem, one has $\displaystyle \hat{\theta}_n^{(0)} \stackrel{.}{\sim} \mathcal{N}(\theta^{(0)}, se^2(\hat{\theta}_n^{(0)}))$. \newline
 When considering the uniform formulation of the problem, the model instead aims to learn a curve
 \[\hat{\theta}_n = \hat{F}_n(x) \in \{\text{All cumulative distribution functions}\} = \Theta\]
-It is possible to observe that this estimator is also risk consistent because the Glivenko-Cantelli ensures that
+It is possible to observe that this estimator is also risk consistent because the Glivenko-Cantelli theorem ensures that
 \[\sup_{\hat{F}_n \in \Theta}\sup_{x \in \mathbb{R}} |\hat{F}_n(x) - F_X(x)| \to 0 \text{ with probability $1$.}\]
 This theorem implies that a discrete distribution is able to learn any distribution with probability $\displaystyle 1$.
 \begin{figure}[H]
@@ -2165,7 +2165,7 @@ This theorem implies that a discrete distribution is able to learn any distribut
     \caption{Learning a distribution using the empirical cumulative distribution function.}
     \label{fig:learn_ecdf}
 \end{figure}
-\noindent A quantitative interpretation of the Glivenko-Cantelli property is provided by the Dvoretzky-Kiefer-Wolfowitz inequality, which ensures that, for any threshold $\displaystyle t > 0$, one has
+\noindent A quantitative interpretation of the Glivenko-Cantelli theorem is provided by the Dvoretzky-Kiefer-Wolfowitz inequality, which ensures that, for any threshold $\displaystyle t > 0$, one has
 \[\mathbb{P}\Bigg(\sup_{x \in \mathbb{R}} |\hat{F}_n(x) - F_X(x)| > t\Bigg) \leq 2e^{-2nt^2} \text{ uniformly over $F_X$.}\]
 \section{Set estimation}
 Set estimation aims to provide a set of plausible values for a population quantity $\displaystyle \theta \in \Theta$ from an independent and identically distributed sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim F_X$. \newline
@@ -2421,10 +2421,10 @@ Additionally, the maximum likelihood estimator is equivariant, which means that,
 Furthermore, the maximum likelihood estimator is asymptotically efficient because, among all the good estimators for a parameter vector, it has asymptotically the smallest variance.
 \subsection{The asymptotic normality of maximum likelihood estimators}
 Given a random variable $\displaystyle X \sim f(x|\theta)$, with $\displaystyle \theta \in \mathbb{R}$, the score function provides information about the parameter that makes $\displaystyle X$ most probable, meaning that
-\[s(X|\theta) ) \frac{\partial\log(f(x|\theta))}{\partial\theta}\]
+\[s(X|\theta) = \frac{\partial\log(f(x|\theta))}{\partial\theta}\]
 For an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\} \sim f(x|\theta)$, the Fisher information, which measures the amount of information the sample provides about the (unknown) parameter, is expressed as
 \[\mathcal{I}_n(\theta) = \mathbb{V}\Bigg(\sum_{i = 1}^n s(X_i|\theta)\Bigg) \stackrel{\text{IID}}{=} \sum_{i = 1}^n \mathbb{V}(s(X_i|\theta)) = n\mathbb{V}(s(X|\theta)) = n\mathcal{I}(\theta)\]
-Under a well-specified setup, the Fisher information for a single parameter can be formulated as
+Under a well-specified setup, the Fisher information for a single sample can be formulated as
 \[\mathcal{I}(\theta) = -\mathbb{E}\Bigg(\frac{\partial s(X|\theta)}{\partial\theta}\Bigg) = -\mathbb{E}\Bigg(\frac{\partial^2\log(f(X|\theta))}{\partial\theta^2}\Bigg) = -\int\Bigg(\frac{\partial^2\log(f(x|\theta))}{\partial\theta^2}\Bigg)f(x|\theta) \ d\theta\]
 Moreover, if $\displaystyle \hat{\theta}_n$ is an estimator for $\displaystyle \theta$ with standard error $\displaystyle se(\hat{\theta}_n) = \sqrt{\mathbb{V}(\hat{\theta}_n)}$, then, for large samples, one has $\displaystyle \hat{\theta}_n \stackrel{.}{\sim} \mathcal{N}(\theta, se^2(\hat{\theta}_n))$ and the asymptotic standard error can be approximated as
 \[se(\hat{\theta}_n) \approx \frac{1}{\sqrt{\mathcal{I}_n(\theta)}} \text{, which means that more information available reduces the standard error.}\]
@@ -2490,7 +2490,7 @@ Assuming $\displaystyle \hat{\nabla}h = \nabla h(\hat{\mathbf{\theta}}) \neq \ma
 \end{examplebox}
 \noindent In general, the $\displaystyle \delta$-method is implemented using iterative numerical methods, such as the Newton-Raphson method, that are provided by the \texttt{fitdistr()} function in R.
 \section{Parametric bootstrapping}
-Parametric bootstrapping provides a computationally simpler method for computing standard error and confidence intervals. \newline
+Parametric bootstrapping provides a computationally simpler method for computing standard errors and confidence intervals. \newline
 In fact, parametric bootstrapping approximates the sampling distribution of a consistent estimator $\hat{\theta}_n$ by simulating $\displaystyle B$ independent datasets of size $\displaystyle n$ from the fitted parametric model $\displaystyle F_{\hat{\theta}_n}$. \newline
 In particular, evaluating the estimator on each simulated sample yields a sequence of bootstrap replicates $\displaystyle \theta_n^*$ that are used to compute standard errors and confidence intervals. \newline
 However, even though parametric bootstrapping tends to outperform non-parametric bootstrapping on smaller sample sizes when the model is well-specified, this approach fails whenever the model is miss-specified.
@@ -2555,7 +2555,7 @@ Assuming a parametric model is well-specified, the Bayes information criterion c
 In fact, starting from a prior $\displaystyle \{\lambda_1, \dots, \lambda_k\}$ on each candidate model and a prior distribution $\displaystyle p_j(\mathbf{\theta}_j)$ on the corresponding parameter vectors, Bayes' rule allows to define the posterior probability of each candidate model as
 \[\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n) = \frac{\mathbb{P}(\mathcal{D}_n|\mathcal{M}_j)\mathbb{P}(\mathcal{M}_j)}{\sum_{s = 1}^k \mathbb{P}(\mathcal{D}_n|\mathcal{M}_s)\mathbb{P}(\mathcal{M}_s)} = \frac{\lambda_j \cdot \int \mathcal{L}_{n_j}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_j) \ d\mathbf{\theta}_j}{\sum_{s = 1}^k \lambda_s \cdot \int \mathcal{L}_{n_s}(\mathbf{\theta}_j)p_j(\mathbf{\theta}_s) \ d\mathbf{\theta}_s}\]
 In fact, it is possible to observe that $\displaystyle \log(\mathbb{P}(\mathcal{M}_j|\mathcal{D}_n)) \approx BIC_j$ for large samples. \newline
-Therefore if the true density $\displaystyle f_X$ belongs to (at least) one candidate model in $\displaystyle \mathfrak{M}$, let $\displaystyle \mathcal{M}_{j^*}$ be the fewest-parameter model containing $\displaystyle f_X$: it is possible to show that the index $\displaystyle \hat{j}$ chosen using the Bayes information criterion converges in probability to $\displaystyle j^*$.
+Therefore, if the true density $\displaystyle f_X$ belongs to (at least) one candidate model in $\displaystyle \mathfrak{M}$, let $\displaystyle \mathcal{M}_{j^*}$ be the fewest-parameter model containing $\displaystyle f_X$: it is possible to show that the index $\displaystyle \hat{j}$ chosen using the Bayes information criterion converges in probability to $\displaystyle j^*$.
 
 \chapter{Hypothesis testing}
 \section{The idea behind hypothesis testing}
@@ -2747,7 +2747,7 @@ For a parametric model $\displaystyle \mathcal{F} = \{f(x|\mathbf{\theta}) : \ma
     H_1: \mathbf{\theta} \notin \Theta_0 \\
 \end{cases}\]
 Given an independent and identically distributed random sample $\displaystyle \mathcal{D}_n = \{X_1, \dots, X_n\}$, the likelihood ratio test rejects the null hypothesis if $\displaystyle \lambda(\mathcal{D}_n) \leq c$, where
-\[\lambda(\mathcal{D}_n) = \frac{\sup_{\mathbf{\theta} \in \Theta_0} \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)}{\sup_{\mathbf{\theta} \in \Theta_0} \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)} = \frac{\mathcal{L}_n(\hat{\mathbf{\theta}}_0|\mathcal{D}_n)}{\mathcal{L}_n(\hat{\mathbf{\theta}}|\mathcal{D}_n)}\]
+\[\lambda(\mathcal{D}_n) = \frac{\sup_{\mathbf{\theta} \in \Theta_0} \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)}{\sup_{\mathbf{\theta} \in \Theta} \mathcal{L}_n(\mathbf{\theta}|\mathcal{D}_n)} = \frac{\mathcal{L}_n(\hat{\mathbf{\theta}}_0|\mathcal{D}_n)}{\mathcal{L}_n(\hat{\mathbf{\theta}}|\mathcal{D}_n)}\]
 Overall, the likelihood ratio test can be interpreted as a generalization of the Wald test. \newline
 In fact, for a scalar parameter $\displaystyle \theta \in \mathbb{R}$, under the null hypothesis it is the case that
 \[T(\mathcal{D}_n) = -2\log(\lambda(\mathcal{D}_n)) \rightsquigarrow \chi_1^2 \Rightarrow \lim_{n \to +\infty} \mathbb{P}_{\theta_0}(T(\mathcal{D}_n) > \chi_{1, \alpha}^2) = \alpha\]

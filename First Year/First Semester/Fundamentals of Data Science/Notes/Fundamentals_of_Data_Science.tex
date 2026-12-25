@@ -361,9 +361,9 @@ This means that, for an appropriate learning rate $\displaystyle \alpha$, the mo
     Principal component analysis is an unsupervised learning algorithm that is commonly used to compress high-dimensional data onto a lower-dimensional subspace while retaining data variability in order to preserve information. \newline
     While the algorithm can be optimized by maximizing data variance, one can also apply gradient descent to minimize the loss function, resulting in
     \begin{align*}
-        \min_{\mathbf{C}} L(\mathbf{C}) &= \lVert \mathbf{CC}^T\mathbf{X} - \mathbf{X} \rVert_2^2 \text{ subject to $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.} \\
-        \nabla_{\mathbf{C}}L(\mathbf{C}) &= 2(\mathbf{CC}^T\mathbf{X} - \mathbf{X})\mathbf{X}^T\mathbf{C} \\
-        \mathbf{C}_k &= \mathbf{C}_{k - 1} -\alpha\nabla_{\mathbf{C}}L(\mathbf{C}) \text{, with $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.}
+        \min_{\mathbf{C}} g(\mathbf{C}) &= \lVert \mathbf{CC}^T\mathbf{X} - \mathbf{X} \rVert_2^2 \text{ subject to $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.} \\
+        \nabla_{\mathbf{C}}g(\mathbf{C}) &= 2(\mathbf{CC}^T\mathbf{X} - \mathbf{X})\mathbf{X}^T\mathbf{C} \\
+        \mathbf{C}_k &= \mathbf{C}_{k - 1} -\alpha\nabla_{\mathbf{C}}g(\mathbf{C}) \text{, with $\mathbf{C}^T\mathbf{C} = \mathbf{I}$.}
     \end{align*}
 \end{examplebox}
 \noindent While easy to implement, gradient descent is only guaranteed to find a global minimum if $\displaystyle g$ is a convex function as its local minima correspond to the global minima. \newline
@@ -406,7 +406,7 @@ This situation becomes problematic whenever $\displaystyle g$ is not a convex fu
 
 \chapter{Principal component analysis}
 \section{Linear transformations}
-Given a matrix $\displaystyle \mathbf{A} \in \mathbb{R}^{m \times n}$, a linear transformation $\displaystyle \mathbf{y} = \mathbf{Ax}$ maps a vector $\displaystyle \mathbf{x} \in \mathbb{R}^n$ to a vector $\displaystyle \mathbf{y} \in \mathbb{R}^m$.
+Given a matrix $\displaystyle \mathbf{A} \in \mathbb{R}^{m \times n}$, a linear transformation $\displaystyle \mathbf{y} = \mathbf{Ax}$ maps a vector $\displaystyle \mathbf{x} \in \mathbb{R}^n$ to a vector $\displaystyle \mathbf{y} \in \mathbb{R}^m$ to represent one of the following operations:
 \begin{itemize}
     \item \textbf{Scaling: }If $\displaystyle \mathbf{A}$ is a diagonal matrix, then the transformation $\displaystyle \mathbf{y} = \mathbf{Ax}$ simply stretches or shrinks each axis by the corresponding factor.
     \item \textbf{Rotation: }If $\displaystyle \mathbf{A}$ is an orthonormal matrix, meaning that $\displaystyle \mathbf{A}^T\mathbf{A} = \mathbf{I}$, then the transformation $\displaystyle \mathbf{y} = \mathbf{Ax}$ represents a rotation or a reflection.
@@ -1437,7 +1437,7 @@ To allow gradient-based optimization, a variational autoencoder makes use of the
     \caption{Performing the reparametrization trick on a variational autoencoder.}
     \label{fig:vae_reparametrization}
 \end{figure}
-\noindent Since a variational autoencoder is trained on mini-batches of $\displaystyle B$ samples, where, for each sample $\displaystyle x_b$, the model draws a latent code $\displaystyle z_b \sim q_{\mathbf{\phi}}(z|x_i)$, the batch loss can be expressed as
+\noindent Since a variational autoencoder is trained on mini-batches of $\displaystyle B$ samples, where, for each sample $\displaystyle x_b$, the model draws a latent code $\displaystyle z_b \sim q_{\mathbf{\phi}}(z|x_b)$, the batch loss can be expressed as
 \[\mathcal{L}_{\text{batch}} = \frac{1}{B} \sum_{b=1}^{B} (-\log p_{\mathbf{\theta}}(x_b|z_b) + D_{KL}(q_{\mathbf{\phi}}(z|x_b) \parallel p(z)))\]
 Overall, while image classification models can ignore positional variation across samples, generative models must account for spatial variation, requiring to balance information retention and regularization. \newline
 However, since (variational) autoencoders tend to perform poorly on image generation tasks, many modern models only use the encoder module for feature compression, whereas the decoder module is replaced by a diffusion model for generation.
@@ -1834,7 +1834,7 @@ Additionally, for moderate network sizes, a Barabási-Albert network tends to be
 \[C \approx \frac{\ln^2(n)}{n} \ge p\]
 \section{The configuration model}
 A configuration model is an ensemble $\displaystyle G(n, \mathbf{k})$ that creates a random graph following a degree sequence represented by the vector $\displaystyle \mathbf{k} = \{k_i\}_{i = 1}^n$, which stores the degree of each node in non-increasing order. \newline
-Under this setting, the probability that two nodes $\displaystyle i$ and $\displaystyle j$, which have degree $\displaystyle k_i$ and $\displaystyle k_j$ respectively, is modelled as
+Under this setting, the probability that two nodes $\displaystyle i$ and $\displaystyle j$, which have degree $\displaystyle k_i$ and $\displaystyle k_j$ respectively, are connected is modelled as
 \[p_{i, j} = \frac{k_ik_j}{2|E| - k_i}\]
 \subsection{The Chung-Lu model}
 Assuming it is sufficient to resemble the target degree sequence $\displaystyle \mathbf{k}$ only in expectation, the Chung-Lu model allows to create a random graph using the same approach of the Erdős-Rényi model. \newline
@@ -1852,7 +1852,7 @@ In fact, the probability that a node $\displaystyle i$ with degree $\displaystyl
   0 &\quad\text{otherwise} \\
 \end{cases}\]
 Overall, since the Chung-Lu model resembles the degree sequence only in expectation, it is possible to observe that the degree of a specific node $\displaystyle i$ across several instances of the network will follow a Poisson distribution with rate $\displaystyle \lambda = k_i$. \newline
-Furthermore, while the Chung-Lu model is normally considered for undirected graphs, it can be extended to create undirected networks by specifying both the in-degree sequence $\displaystyle \mathbf{k}_{\text{in}}$ and the out-degree sequence $\displaystyle \mathbf{k}_{\text{out}}$ and setting
+Furthermore, while the Chung-Lu model is normally considered for undirected graphs, it can be extended to create directed networks by specifying both the in-degree sequence $\displaystyle \mathbf{k}_{\text{in}}$ and the out-degree sequence $\displaystyle \mathbf{k}_{\text{out}}$ and setting
 \[p_{i, j} \approx \frac{k_i^{\text{out}}k_j^{\text{in}}}{|E|}\]
 \subsection{The Molloy-Reed model}
 The Molloy-Reed model is defined as a ``stub matching'' model because it creates a network from an array $\displaystyle v$ of size $\displaystyle 2|E|$ where the index associated to node $\displaystyle i$ appears exactly $\displaystyle k_i$ times.
